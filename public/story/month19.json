@@ -1,0 +1,276 @@
+{
+ "month": 19,
+ "name": "March",
+ "role": "Head of Data",
+ "days": [577, 607],
+ "payday": "2028-03-31",
+ "workdays": 21,
+ "salary": 7000,
+ "calendar": ["2028-03-01", "2028-03-02", "2028-03-03", "2028-03-06", "2028-03-07", "2028-03-08", "2028-03-09", "2028-03-10", "2028-03-13", "2028-03-14", "2028-03-15", "2028-03-16", "2028-03-17", "2028-03-20", "2028-03-21", "2028-03-22", "2028-03-23", "2028-03-24", "2028-03-27", "2028-03-28", "2028-03-29", "2028-03-30"],
+ "people": {"marit": "Marit Okafor, Operations", "dexter": "Dexter Lindgren, Senior Analyst", "bram": "Bram Visser, Floor", "noor": "Noor Haddad, Analyst", "priya": "Priya Raman, Finance", "sander": "Sander de Wit, Sales", "facilities": "Facilities", "kevin": "Kevin, Normaal Brood", "everyone": "All staff (43 people)", "hr": "Human Resources, South-East", "milo": "Milo Brandt, milo.brandt@oat-and-anchor-foods.example.com", "femke": "Femke Aalders, femke.aalders@casa-morrow.example.com", "julien": "Julien Carpentier, julien.carpentier@verdel-cleaning.example.com", "ingrid": "Ingrid Solberg, ingrid.solberg@luma-nord-electronics.example.com", "boss": "Rutger van den Berg, Sales Director", "yusuf": "Yusuf Demir, IT", "callum": "Callum Reid, CTO", "canteen": "The canteen", "vos": "Margaret Vos, External Auditor", "pallet": "Pallet, Pest Control", "gerda": "Gerda Blume, gerda@gerdas-garden.example.com", "tilda": "Tilda Roos, tilda.roos@oat-and-anchor-foods.example.com", "henrik": "Henrik Dahl, henrik.dahl@luma-nord-electronics.example.com", "claes": "P. Claes, Food Safety Agency", "ines": "Ines Duarte, VP Operations", "intern": "Your intern, Junior Analyst", "astrid": "Astrid Holm, Norrgate Group", "nolan": "Nolan Blom", "suitcases": "Norrgate Internal Audit, Three people", "analyst": "An analyst, analyst@havik-logistics.example.com"},
+ "items": [
+  {
+   "id": "mr-cases",
+   "app": "Mail",
+   "from": "facilities",
+   "subject": "Three suitcases",
+   "choices": [
+    {"say": "The cold store door", "reply": "They push. It works. The one in the middle writes something down. Later you see what it says: \"Staff honest about doors.\"", "trust": {"marit": 2}, "flag": "doors"},
+    {"say": "The canteen on Thursdays", "reply": "They have the green soup. All three of them. After that they're quiet for an hour, but it's a different kind of quiet. On Friday they ask for the recipe.", "trust": {"bram": 1, "marit": 1}, "flag": "greensoup"},
+    {"say": "Nothing. Let them look at everything", "reply": "You give them the key to the archive, a login, and a chair each. \"Everything?\" asks the one on the left. \"Everything,\" you say. You notice that your heart is beating very loudly.", "trust": {"priya": 4, "marit": 2}, "flag": "everything"}
+   ],
+   "body": ["Dear {name},", "The three people from Norrgate are now in meeting room 2. They've asked for a lock, a kettle, and \"silence\". Their suitcases are exactly the same. They've already mixed them up twice.", "They'd like to speak to the person who knows where the numbers live. Everybody pointed at you. Even the cat, in a way.", "Is there something we should warn them about?", "Facilities"]
+  },
+  {
+   "id": "mr-high",
+   "app": "Mail",
+   "from": "suitcases",
+   "subject": "Question 1",
+   "main": true,
+   "needs": ["mr-cases"],
+   "file": "Compare all invoices",
+   "brief": "Every invoice next to the one rate that counted in that month. The right amount is places_used x 30 x storage_rate. Count the ones that are more than 1.2 times as high.",
+   "starter": "SELECT i.invoice_id, i.client_id, i.period, i.amount, i.report_name,\n       i.places_used * 30 * r.storage_rate AS right_amount\nFROM invoices i\nJOIN client_rates r ON r.client_id = i.client_id\n  AND i.period || '-01' >= r.valid_from\n  AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to);",
+   "trust": {"priya": 3},
+   "asks": [
+    {"id": "mr-n", "days": 2, "ask": "How many invoices are more than 20 percent too high?", "field": "Number", "kind": "int", "sql": "SELECT COUNT(*) FROM invoices i JOIN client_rates r ON r.client_id = i.client_id AND i.period || '-01' >= r.valid_from AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to) WHERE i.amount > 1.2 * i.places_used * 30 * r.storage_rate", "yes": "\"Thank you.\" You hear three pens at the same time.", "no": "\"We have a different number. All three of us have the same different number.\"", "hints": ["The query already has both amounts next to each other.", "WHERE i.amount > 1.2 * i.places_used * 30 * r.storage_rate", "SELECT COUNT(*) FROM invoices i JOIN client_rates r ON r.client_id = i.client_id AND i.period || '-01' >= r.valid_from AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to) WHERE i.amount > 1.2 * i.places_used * 30 * r.storage_rate;"], "label": "Too high"}
+   ],
+   "done": "\"Your colleague Ms Raman brought us a folder this morning,\" writes the one in the middle. \"With two rubber bands. There's a C on it. We haven't opened it yet. We're saving it.\"",
+   "body": ["Good morning,", "We have read all the contracts. We've also read all the invoices. We've put them next to each other, and then we needed the kettle.", "How many invoices in this building are more than 20 percent higher than what the contract says?", "Please don't explain. Just the number.", "Norrgate Internal Audit"]
+  },
+  {
+   "id": "mr-walk",
+   "app": "Mail",
+   "from": "bram",
+   "subject": "HOW FAR DO WE WALK",
+   "main": true,
+   "needs": ["mr-high"],
+   "python": true,
+   "map": true,
+   "file": "Build the machine",
+   "brief": "Finish distance(run). In the same corridor only the bins count: 1 metre each. To any other aisle: walk to a tunnel, through it, and on to the next bin, by the shorter of the two ways. Plus 1.5 metres per aisle number: from 2 to 5 is 3 x 1.5. draw(run) shows you the walk on the map.",
+   "starter": "RUNS = [\n    [(1, 12), (1, 15), (2, 21), (5, 44), (10, 5)],\n    [(2, 21), (5, 15)],\n    [(1, 5), (8, 45), (11, 14), (12, 33)],\n    [(1, 5), (2, 21), (4, 50), (5, 8), (5, 12), (5, 42), (7, 24), (8, 35)],\n]\nSTART = (1, 1)          # every run begins here, and ends here again\nTUNNELS = [1, 25]\nAISLE = 1.5             # metres from one aisle to the next. a bin is 1 metre\n\ndef distance(run, tunnels=TUNNELS):\n    stops = [START] + run + [START]\n    metres = 0\n    for (aisle, place), (next_aisle, next_place) in zip(stops, stops[1:]):\n        pass            # from this stop to the next one. how far is that?\n    return metres\n\ndraw(RUNS[0])\nprint(distance(RUNS[0]))\n",
+   "trust": {"bram": 10, "marit": 3, "dexter": 1},
+   "asks": [
+    {"id": "mr-w1", "days": 1, "ask": "FIRST AN EASY ONE. [(1, 12), (2, 21)] AND BACK TO THE COFFEE. HOW MANY METRES", "field": "Metres", "kind": "percent", "sql": "SELECT 40.0", "yes": "\"40. I HAVE WALKED IT WITH A TAPE MEASURE. IT IS CORRECT.\"", "no": "\"THE TAPE MEASURE SAYS SOMETHING ELSE. YOU DON'T NEED A TUNNEL FOR THAT.\"", "hints": ["It all stays in the first corridor. So only the bins count: from 1 to 12, from 12 to 21, and from 21 back to 1.", "Two aisles share a corridor if (aisle + 1) // 2 is the same for both. And abs() makes every difference positive.", "same corridor: metres += abs(place - next_place)"], "show": "def distance(run, tunnels=TUNNELS):\n    stops = [START] + run + [START]\n    metres = 0\n    for (aisle, place), (next_aisle, next_place) in zip(stops, stops[1:]):\n        # 1 and 2 share a corridor, 3 and 4 do as well\n        if (aisle + 1) // 2 == (next_aisle + 1) // 2:\n            metres += abs(place - next_place)\n        else:\n            pass        # through a tunnel. this one's yours\n    return metres\n\nprint(distance([(1, 12), (2, 21)]))", "py": "RUNS = [\n    [(1, 12), (1, 15), (2, 21), (5, 44), (10, 5)],\n    [(2, 21), (5, 15)],\n    [(1, 5), (8, 45), (11, 14), (12, 33)],\n    [(1, 5), (2, 21), (4, 50), (5, 8), (5, 12), (5, 42), (7, 24), (8, 35)],\n]\nSTART = (1, 1)          # every run begins here, and ends here again\nTUNNELS = [1, 25]\nAISLE = 1.5             # metres from one aisle to the next. a bin is 1 metre\n\ndef distance(run, tunnels=TUNNELS):\n    stops = [START] + run + [START]\n    metres = 0\n    for (aisle, place), (next_aisle, next_place) in zip(stops, stops[1:]):\n        if (aisle + 1) // 2 == (next_aisle + 1) // 2:\n            metres += abs(place - next_place)\n        else:\n            # to the tunnel, and from the tunnel. try both, keep the shorter one\n            along = min(abs(place - t) + abs(next_place - t) for t in tunnels)\n            metres += along + abs(aisle - next_aisle) * AISLE\n    return metres\nprint(distance([(1, 12), (2, 21)]))", "label": "The easy run"},
+    {"id": "mr-w2", "days": 2, "ask": "NOW A REAL ONE. RUNS[0]. WITH TUNNELS", "field": "Metres", "kind": "percent", "sql": "SELECT 111.5", "yes": "\"111 AND A HALF. THE HALF IS THE CORNER BY THE FIRE EXTINGUISHER.\"", "no": "\"NO. DRAW IT. LOOK WHERE THE PERSON WALKS.\"", "hints": ["Going through tunnel t costs abs(place - t) + abs(next_place - t). Work that out for both tunnels.", "min() over all tunnels gives you the shorter way. And don't forget the aisles: abs(aisle - next_aisle) * 1.5.", "along = min(abs(place - t) + abs(next_place - t) for t in tunnels)"], "show": "def distance(run, tunnels=TUNNELS):\n    stops = [START] + run + [START]\n    metres = 0\n    for (aisle, place), (next_aisle, next_place) in zip(stops, stops[1:]):\n        if (aisle + 1) // 2 == (next_aisle + 1) // 2:\n            metres += abs(place - next_place)\n        else:\n            # to the tunnel, and from the tunnel. try both, keep the shorter one\n            along = min(abs(place - t) + abs(next_place - t) for t in tunnels)\n            metres += along + abs(aisle - next_aisle) * AISLE\n    return metres\n\ndraw(RUNS[0])\nprint(distance(RUNS[0]))", "py": "RUNS = [\n    [(1, 12), (1, 15), (2, 21), (5, 44), (10, 5)],\n    [(2, 21), (5, 15)],\n    [(1, 5), (8, 45), (11, 14), (12, 33)],\n    [(1, 5), (2, 21), (4, 50), (5, 8), (5, 12), (5, 42), (7, 24), (8, 35)],\n]\nSTART = (1, 1)          # every run begins here, and ends here again\nTUNNELS = [1, 25]\nAISLE = 1.5             # metres from one aisle to the next. a bin is 1 metre\n\ndef distance(run, tunnels=TUNNELS):\n    stops = [START] + run + [START]\n    metres = 0\n    for (aisle, place), (next_aisle, next_place) in zip(stops, stops[1:]):\n        if (aisle + 1) // 2 == (next_aisle + 1) // 2:\n            metres += abs(place - next_place)\n        else:\n            # to the tunnel, and from the tunnel. try both, keep the shorter one\n            along = min(abs(place - t) + abs(next_place - t) for t in tunnels)\n            metres += along + abs(aisle - next_aisle) * AISLE\n    return metres\ndraw(RUNS[0])\nprint(distance(RUNS[0]))", "label": "RUNS[0]"},
+    {"id": "mr-w3", "days": 0, "ask": "AND ALL FOUR RUNS TOGETHER", "field": "Metres", "kind": "percent", "sql": "SELECT 533.5", "yes": "\"HALF A KILOMETRE. FOR FOUR RUNS. WE DO HUNDREDS OF THEM. NOW I UNDERSTAND MY KNEES.\"", "no": "\"FOUR RUNS. ALL OF THEM.\"", "hints": ["The machine's finished. Now let it run four times.", "sum(... for run in RUNS)", "print(sum(distance(run) for run in RUNS))"], "py": "RUNS = [\n    [(1, 12), (1, 15), (2, 21), (5, 44), (10, 5)],\n    [(2, 21), (5, 15)],\n    [(1, 5), (8, 45), (11, 14), (12, 33)],\n    [(1, 5), (2, 21), (4, 50), (5, 8), (5, 12), (5, 42), (7, 24), (8, 35)],\n]\nSTART = (1, 1)          # every run begins here, and ends here again\nTUNNELS = [1, 25]\nAISLE = 1.5             # metres from one aisle to the next. a bin is 1 metre\n\ndef distance(run, tunnels=TUNNELS):\n    stops = [START] + run + [START]\n    metres = 0\n    for (aisle, place), (next_aisle, next_place) in zip(stops, stops[1:]):\n        if (aisle + 1) // 2 == (next_aisle + 1) // 2:\n            metres += abs(place - next_place)\n        else:\n            # to the tunnel, and from the tunnel. try both, keep the shorter one\n            along = min(abs(place - t) + abs(next_place - t) for t in tunnels)\n            metres += along + abs(aisle - next_aisle) * AISLE\n    return metres\nprint(sum(distance(r) for r in RUNS))", "label": "All four runs"},
+    {"id": "mr-w4", "days": 1, "ask": "THIS IS WHAT I REALLY WANTED TO ASK. I AM ALLOWED TO CUT ONE MORE TUNNEL. AT BIN 10, 18, 35 OR 45. WITH WHICH ONE DO WE WALK THE LEAST", "field": "Bin", "kind": "int", "sql": "SELECT 18", "yes": "\"18? EVERYBODY SAID 45. EVEN I SAID 45. BECAUSE IT IS SO FAR AWAY THERE.\" He's quiet for a while. \"IF YOU HAVE TO COME BACK ANYWAY, A TUNNEL AT THE END HELPS NOBODY.\"", "no": "\"THAT ONE SAVES NOTHING. NOT ONE METRE. I WOULD HAVE CUT IT FOR NOTHING.\"", "hints": ["distance() takes a second argument: the list of tunnels.", "Try [1, 25, 10], [1, 25, 18] and so on, each time for all four runs together.", "for t in [10, 18, 35, 45]: print(t, sum(distance(r, [1, 25, t]) for r in RUNS))"], "py": "RUNS = [\n    [(1, 12), (1, 15), (2, 21), (5, 44), (10, 5)],\n    [(2, 21), (5, 15)],\n    [(1, 5), (8, 45), (11, 14), (12, 33)],\n    [(1, 5), (2, 21), (4, 50), (5, 8), (5, 12), (5, 42), (7, 24), (8, 35)],\n]\nSTART = (1, 1)          # every run begins here, and ends here again\nTUNNELS = [1, 25]\nAISLE = 1.5             # metres from one aisle to the next. a bin is 1 metre\n\ndef distance(run, tunnels=TUNNELS):\n    stops = [START] + run + [START]\n    metres = 0\n    for (aisle, place), (next_aisle, next_place) in zip(stops, stops[1:]):\n        if (aisle + 1) // 2 == (next_aisle + 1) // 2:\n            metres += abs(place - next_place)\n        else:\n            # to the tunnel, and from the tunnel. try both, keep the shorter one\n            along = min(abs(place - t) + abs(next_place - t) for t in tunnels)\n            metres += along + abs(aisle - next_aisle) * AISLE\n    return metres\nprint(min([10, 18, 35, 45], key=lambda t: sum(distance(r, TUNNELS + [t]) for r in RUNS)))", "label": "The new tunnel at bin"},
+    {"id": "mr-w5", "days": 2, "ask": "ONE MORE. DAAN SAYS THE ORDER OF THE PICKS IS ALSO WRONG. TAKE RUNS[2], WITH THE TWO OLD TUNNELS. IF YOU MAY PICK IN ANY ORDER YOU LIKE, HOW SHORT CAN IT GET", "field": "Metres", "kind": "percent", "sql": "SELECT 135.5", "yes": "\"22 METRES LESS. FOR THE SAME BOXES. BECAUSE SOMEBODY SWAPPED TWO OF THEM.\"", "no": "\"DAAN SAYS IT CAN BE SHORTER. OR IT CAN'T BE THAT SHORT. HE IS EATING.\"", "hints": ["Four picks can be done in 24 different orders. A computer doesn't mind trying all of them.", "from itertools import permutations gives you every order. Turn each one into a list first: list(order).", "from itertools import permutations; print(min(distance(list(p)) for p in permutations(RUNS[2])))"], "py": "RUNS = [\n    [(1, 12), (1, 15), (2, 21), (5, 44), (10, 5)],\n    [(2, 21), (5, 15)],\n    [(1, 5), (8, 45), (11, 14), (12, 33)],\n    [(1, 5), (2, 21), (4, 50), (5, 8), (5, 12), (5, 42), (7, 24), (8, 35)],\n]\nSTART = (1, 1)          # every run begins here, and ends here again\nTUNNELS = [1, 25]\nAISLE = 1.5             # metres from one aisle to the next. a bin is 1 metre\n\ndef distance(run, tunnels=TUNNELS):\n    stops = [START] + run + [START]\n    metres = 0\n    for (aisle, place), (next_aisle, next_place) in zip(stops, stops[1:]):\n        if (aisle + 1) // 2 == (next_aisle + 1) // 2:\n            metres += abs(place - next_place)\n        else:\n            # to the tunnel, and from the tunnel. try both, keep the shorter one\n            along = min(abs(place - t) + abs(next_place - t) for t in tunnels)\n            metres += along + abs(aisle - next_aisle) * AISLE\n    return metres\nfrom itertools import permutations\nbest = min(permutations(RUNS[2]), key=lambda p: distance(list(p)))\ndraw(best)\nprint(distance(list(best)))", "label": "RUNS[2], in the best order"}
+   ],
+   "done": "On Saturday Bram cuts the tunnel himself, at bin 18, with a mask on, singing. On Monday there's a sign above it. It says: \"SHORTCUT. MADE BY A SNAKE.\" The suitcases walk through it one after the other, all three. The one in the middle writes something down. This time Bram gets to see it. It says: \"Knees.\"",
+   "body": ["THE SUITCASES ASKED ME HOW FAR MY PEOPLE WALK. I SAID: FAR. THEY WROTE THAT DOWN. THEN THEY LOOKED AT ME.", "HERE IS THE FLOOR FROM ABOVE. A PICK IS AN AISLE AND A BIN. (5, 44) IS AISLE 5, BIN 44. A RUN IS A LIST OF PICKS. EVERYBODY STARTS AT (1, 1) AND COMES BACK TO (1, 1). THERE IS THE COFFEE.", "AISLE 1 AND 2 LOOK AT EACH OTHER. YOU STAND IN THE MIDDLE AND YOU CAN PICK FROM BOTH. THE SAME FOR 3 AND 4, 5 AND 6. TO ANY OTHER AISLE YOU MUST GO THROUGH A TUNNEL. THERE ARE TWO. AT BIN 1 AND AT BIN 25. PEOPLE TAKE THE SHORTER WAY. PEOPLE ARE NOT STUPID.", "I WANT A MACHINE THAT TELLS ME HOW FAR A RUN IS. THEN I WANT TO ASK IT SOMETHING ELSE.", "BRAM"]
+  },
+  {
+   "id": "mr-views",
+   "app": "Mail",
+   "from": "suitcases",
+   "subject": "Question 2",
+   "main": true,
+   "needs": ["mr-high"],
+   "file": "Who has seen it?",
+   "brief": "report_views has one line per visit. Version 63 is the one with Nolan's comment.",
+   "starter": "SELECT *\nFROM report_views\nORDER BY seen_at;",
+   "trust": {"marit": 2, "priya": 2},
+   "asks": [
+    {"id": "mr-seen", "days": 1, "ask": "How many different people have seen version 63?", "field": "Number", "kind": "int", "sql": "SELECT COUNT(DISTINCT who) FROM report_views WHERE version = 63", "yes": "\"That's rather a lot of people,\" writes the one on the right. You count them on your fingers. Your own finger is one of them.", "no": "\"Every person only once. And only version 63.\"", "hints": ["Some people came more than once.", "COUNT(DISTINCT who)", "SELECT COUNT(DISTINCT who) FROM report_views WHERE version = 63;"], "label": "Have seen it"},
+    {"id": "mr-first", "days": 1, "ask": "Who was the first to see it, after Nolan Blom?", "field": "First and last name", "kind": "text", "sql": "SELECT who FROM report_views WHERE version = 63 AND who <> 'Nolan Blom' ORDER BY seen_at LIMIT 1", "yes": "\"One week later,\" writes the one in the middle. \"At a quarter past eight in the morning. And then once more, one minute later. As if to check.\"", "no": "\"Somebody was earlier than that.\"", "hints": ["Sort by seen_at.", "Leave out Nolan Blom.", "SELECT who, seen_at FROM report_views WHERE version = 63 AND who <> 'Nolan Blom' ORDER BY seen_at LIMIT 1;"], "label": "The first"}
+   ],
+   "done": "\"The list only goes back to January 2025,\" writes the one on the left. \"What happened before that, nobody has kept. A pity. We like beginnings.\"",
+   "body": ["Good morning,", "An amount is one thing. We're also interested in people.", "Your IT department has given us a list of everybody who ever opened the source of that report. In version 63 there's a warning. It's a clear sentence: \"This has to change!\" Whoever has seen version 63 has seen that sentence.", "How many different people were that? And who was the first, apart from the person who wrote it?", "Norrgate Internal Audit"]
+  },
+  {
+   "id": "mr-point",
+   "app": "Mail",
+   "from": "callum",
+   "subject": "To the management: Norrgate audit",
+   "needs": ["mr-views"],
+   "choices": [
+    {"say": "Reply to all: \"Five is right. They're mine.\"", "reply": "You write: \"Five is right. They have my number on them, I've calculated what was wrong with them, and here's the list.\" You press Send. It's quiet on the whole floor. Then Bram replies to all: \"THAT IS HOW YOU DO IT.\"", "trust": {"bram": 8, "priya": 5, "marit": 4, "dexter": 2}, "flag": "fivemine"},
+    {"say": "Reply to all: \"21 August 2025, 08:15.\"", "reply": "That's all you write. Nobody understands it, except for one person, and three people with suitcases. After that Callum's door stays closed for the rest of the day.", "trust": {"priya": 6, "dexter": 3}, "flag": "quarterpast"},
+    {"say": "Don't answer. Go to Dexter", "reply": "He's sitting at his desk with the mail in front of him. \"He's right about one thing,\" says Dexter. \"It was my team.\" You stay until the lamp on the car park goes on.", "trust": {"dexter": 7}, "flag": "wenttodexter"}
+   ],
+   "body": ["All,", "To be clear about responsibilities: the report in question belonged to Dexter Lindgren's team. It was built by an employee who's no longer with us. And five of the invoices carry the number of our Head of Data.", "I was informed about this at a late stage.", "I trust that those concerned will take the consequences.", "Callum Reid<br>CTO"]
+  },
+  {
+   "id": "mr-hint",
+   "app": "Mail",
+   "from": "analyst",
+   "subject": "(no subject)",
+   "needs": ["mr-point"],
+   "choices": [
+    {"say": "\"Who are you?\"", "reply": "\"somebody who reads things to the end,\" comes the answer. \"i learned that from somebody.\"", "flag": "hint1"},
+    {"say": "\"Why are you helping me?\"", "reply": "It takes an hour. \"because nobody helped the last one,\" it says. \"and because you'd do it too.\"", "flag": "hint1"},
+    {"say": "Ask Yusuf to find out who it is", "reply": "\"It really does come from Havik,\" says Yusuf. \"More than that I can't see. Whoever it is, they never use capital letters. That's all I've got.\"", "trust": {"marit": 1}, "flag": "hint1"}
+   ],
+   "body": ["hello", "you don't know me. i'm the new analyst at Havik Logistics. yes, the competitor. sorry about that", "somebody here has told me about an old report of yours. there are five invoices with your name on them, aren't there. i think you're in more trouble than you know. the last time that people were looking for somebody to blame, they took the one who couldn't defend himself", "so be careful. and ask yourself something that nobody in your building ever asks: everybody says who FOUND it. nobody says who MADE it", "please don't tell anybody that i wrote. i'm not allowed to"],
+   "if": {"not": "noor_lost"}
+  },
+  {
+   "id": "mr-dex",
+   "app": "Chat",
+   "from": "dexter",
+   "pop": true,
+   "subject": "My name in that mail",
+   "needs": ["mr-point"],
+   "body": ["I've read it eleven times. There's a comma missing.", "I should tell the suitcases what I know. About Callum and the count. I've been standing in front of that door since nine."],
+   "steps": {
+    "start": [
+     {"say": "Go in. I'll wait outside.", "reply": ["(He goes in. It takes forty minutes. When he comes out he's holding a cup of tea that isn't his.)", "I've told them about Callum, and about the summer. All of it."], "trust": {"dexter": 6}, "to": "two"},
+     {"say": "What are you afraid of?", "reply": ["That they'll ask one more question.", "(Then he goes in. It takes forty minutes.) I've told them about Callum. They didn't ask one more question."], "trust": {"dexter": 3}, "flag": "onemore", "to": "two"}
+    ],
+    "two": [
+     {"say": "All of it?", "reply": ["(Dexter is typing)", "(Dexter has stopped typing)", "All of it about the summer."], "flag": "aboutsummer", "to": "done"},
+     {"say": "I'm proud of you.", "reply": ["Don't be. Not yet.", "But thank you."], "trust": {"dexter": 4}, "flag": "notyet", "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "mr-saved",
+   "app": "Mail",
+   "from": "priya",
+   "subject": "What I've kept",
+   "needs": ["mr-point"],
+   "choices": [
+    {"say": "\"Thank you for keeping things.\"", "reply": "\"Somebody has to,\" she says. Then she takes a biscuit out of her drawer, breaks it in two, and gives you the bigger half. You know what that means.", "trust": {"priya": 5}, "flag": "biggerhalf"},
+    {"say": "Go to the suitcases yourself and tell them", "reply": "You tell them about May, and about the button. It takes ten minutes. The one on the right asks if you've been sleeping well. It's the first question that isn't on the list.", "trust": {"priya": 5, "marit": 2}, "flag": "toldcases"},
+    {"say": "Ask her how she's doing", "reply": "Nobody has asked her that this month. \"I've paid out wrong money for two years,\" says Priya. \"I checked every single one. I checked if it was added up correctly. It always was.\"", "trust": {"priya": 8}, "flag": "askedpriya"}
+   ],
+   "body": ["Dear {name},", "They asked me about you. I have a habit of keeping things. I've given them everything.", {"if": {"flag": "feb_honest"}, "text": "There's a mail from February last year. I asked you why there was too much money, and you wrote that you didn't know yet. I've always liked that mail. \"Yet\" is a beautiful word."}, {"if": {"flag": "feb_prices"}, "text": "There's a mail from February last year in which you wrote \"probably new prices\". I've put it in as well. I'm sorry. I put everything in."}, {"if": {"flag": "reported_own"}, "text": "And there's a form from October, with two stamps. The one in the middle held it up to the light. \"Somebody has reported themselves?\" she said. \"We've never seen that.\""}, {"if": {"flag": "drawer_form"}, "text": "And there's a form from October that was lying under a gnome. It's signed, and it was never handed in. I've handed it in. I've written the real date on it."}, {"if": {"flag": "waited"}, "text": "There's no form from October. They asked about it. I said: \"Ask that yourselves.\""}, "Whatever happens: you're in my folder without a rubber band.", "Priya"]
+  },
+  {
+   "id": "mr-owe",
+   "app": "Mail",
+   "from": "priya",
+   "subject": "What we owe",
+   "main": true,
+   "needs": ["mr-high"],
+   "python": true,
+   "file": "Work out the letters",
+   "brief": "owed(4) gives you what client 4 gets back. Now do it for everybody in the list clients.",
+   "starter": "def owed(client_id):\n    rows = ask(f'''SELECT i.amount, i.places_used * 30 * r.storage_rate\n                   FROM invoices i JOIN client_rates r ON r.client_id = i.client_id\n                    AND i.period || '-01' >= r.valid_from\n                    AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to)\n                   WHERE i.client_id = {client_id}''')\n    return round(sum(paid - right for paid, right in rows), 2)\n\nclients = ask('SELECT client_id, client_name FROM clients')\n\nprint(owed(4))\n\n# now for every client. who gets the most?\n",
+   "trust": {"priya": 6},
+   "asks": [
+    {"id": "mr-who", "days": 2, "ask": "Which client gets back the most?", "field": "Name of the client", "kind": "text", "sql": "SELECT c.client_name FROM invoices i JOIN client_rates r ON r.client_id = i.client_id AND i.period || '-01' >= r.valid_from AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to) JOIN clients c ON c.client_id = i.client_id GROUP BY c.client_id ORDER BY SUM(i.amount - i.places_used * 30 * r.storage_rate) DESC LIMIT 1", "yes": "\"I'll write that letter by hand,\" says Priya.", "no": "\"My calculator says somebody else.\"", "hints": ["for client_id, name in clients: print(name, owed(client_id))", "max(clients, key=lambda c: owed(c[0])) finds the client with the highest amount.", "print(max(clients, key=lambda c: owed(c[0]))[1])"], "py": "def owed(client_id):\n    rows = ask(f'''SELECT i.amount, i.places_used * 30 * r.storage_rate\n                   FROM invoices i JOIN client_rates r ON r.client_id = i.client_id\n                    AND i.period || '-01' >= r.valid_from\n                    AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to)\n                   WHERE i.client_id = {client_id}''')\n    return round(sum(paid - right for paid, right in rows), 2)\n\nclients = ask('SELECT client_id, client_name FROM clients')\nprint(max(clients, key=lambda c: owed(c[0]))[1])", "label": "The biggest letter"},
+    {"id": "mr-much", "days": 0, "ask": "And how much is that?", "field": "Euros", "kind": "money", "sql": "SELECT ROUND(SUM(i.amount - i.places_used * 30 * r.storage_rate), 2) FROM invoices i JOIN client_rates r ON r.client_id = i.client_id AND i.period || '-01' >= r.valid_from AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to) GROUP BY i.client_id ORDER BY 1 DESC LIMIT 1", "yes": "She writes the number down, first in figures and then in words. It takes two lines.", "no": "\"To the cent, please. It's their money.\"", "hints": ["You've already got it: it's the highest value of owed().", "max(owed(c[0]) for c in clients)", "print(max(owed(c[0]) for c in clients))"], "py": "def owed(client_id):\n    rows = ask(f'''SELECT i.amount, i.places_used * 30 * r.storage_rate\n                   FROM invoices i JOIN client_rates r ON r.client_id = i.client_id\n                    AND i.period || '-01' >= r.valid_from\n                    AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to)\n                   WHERE i.client_id = {client_id}''')\n    return round(sum(paid - right for paid, right in rows), 2)\n\nclients = ask('SELECT client_id, client_name FROM clients')\nprint(max(owed(c[0]) for c in clients))", "label": "In that letter"}
+   ],
+   "done": "\"The letters are lying in my drawer,\" says Priya. \"With stamps on them. I only need somebody who says: now.\"",
+   "body": ["Dear {name},", "Whatever they decide up north: I'd like to have the letters ready. One per client, with the amount. I've already bought the envelopes.", "Could your snake do that for all the clients in one go? And who gets back the most?", "Priya"]
+  },
+  {
+   "id": "mr-int",
+   "app": "Chat",
+   "from": "intern",
+   "pop": true,
+   "subject": "Suitcases",
+   "needs": ["mr-views"],
+   "body": ["One of the suitcases asked me if I'd ever noticed anything. I said: in my first week, that every client has two prices.", "They wrote that down, and then they looked at each other. Did I do something wrong?"],
+   "steps": {
+    "start": [
+     {"say": "You asked the right question in your first week.", "reply": ["And you said that I should write it down, with the date.", "I did. I still have the note. I've given it to them."], "trust": {"intern": 5}, "to": "done"},
+     {"say": "No. We did. We didn't listen well enough.", "reply": ["You went a bit pale, that day. I wanted to get you some water. I've thought about that since then."], "trust": {"intern": 4}, "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "mr-case",
+   "app": "Mail",
+   "from": "julien",
+   "subject": "Life goes on ({left_order})",
+   "facts": true,
+   "needs": ["mr-high"],
+   "file": "Check the log",
+   "brief": "Order {left_order}, {left_qty} x {left_sku}. Something completely normal.",
+   "starter": "SELECT *\nFROM v_transactions\nWHERE sku = '{left_sku}'\nORDER BY transaction_at DESC\nLIMIT 20;",
+   "trust": {"marit": 1},
+   "asks": [
+    {"id": "mr-case-right", "days": 0, "ask": "Was it left behind?", "kind": "choice", "options": [{"say": "Yes, it was left behind", "right": true}, {"say": "No, everything was in the box", "no": "\"Then I'll have to say no to somebody today. I'd rather count paperclips.\""}], "yes": "\"See? The world's still turning.\"", "hints": ["What came in after the order went out?", "An ADJUST, same product, same quantity, a few days later.", "SELECT transaction_at, transaction_type, quantity, to_location FROM v_transactions WHERE sku = '{left_sku}' AND transaction_type = 'ADJUST' ORDER BY transaction_at DESC;"], "check": {"sql": "SELECT COUNT(*) > 0 FROM v_transactions t JOIN v_order_lines ol USING (sku) WHERE ol.order_number = '{left_order}' AND t.sku = '{left_sku}' AND t.transaction_type = 'ADJUST' AND t.to_location IS NOT NULL AND t.quantity = ol.qty_picked AND t.transaction_at > ol.shipped_at", "is": true}, "label": "Was it left behind?"},
+    {"id": "mr-case-refund", "days": 1, "ask": "How much is the refund, in euros?", "field": "Amount", "kind": "money", "sql": "SELECT ROUND(qty_ordered * unit_price, 2) FROM v_order_lines WHERE order_number = '{left_order}' AND sku = '{left_sku}'", "yes": "\"Lovely. Chin up. It's only suitcases.\"", "no": "\"Hm, that's not what it says here. You're distracted, I get it.\"", "hints": ["What does one piece cost on the order line?", "Times {left_qty}.", "SELECT qty_ordered * unit_price FROM v_order_lines WHERE order_number = '{left_order}' AND sku = '{left_sku}';"], "label": "Refund, in euros"}
+   ],
+   "done": "\"I've kept one paperclip from back then. It's a good one. I'm sending it to you.\"",
+   "taken": "Good morning Julien, this is Mo again. I've been here for six months. It was left behind, and I've sent the amount. Thank you for the paperclip, it's on the desk of our boss now.",
+   "takenBy": "intern",
+   "body": ["Hi,", "I hear that you've got auditors in the house. We had them once. They counted my paperclips. There were too many.", "To cheer you up, something completely normal: {left_customer}, order {left_order}, {left_qty} x {left_name} ({left_sku}), not in the box. Left behind? And how much?", "Julien", {"if": {"flag": "selfrefund"}, "text": "P.S. Your portal has paid back 41 of these by itself this month. This one came by phone. He doesn't believe in buttons."}]
+  },
+  {
+   "id": "mr-help",
+   "app": "Chat",
+   "from": "intern",
+   "pop": true,
+   "subject": "Mo",
+   "needs": ["read:mr-case"],
+   "helps": "mr-case",
+   "body": ["Mo is asking if he can do Julien. He's been here for half a year, so he says that he's got rights."],
+   "steps": {
+    "start": [
+     {"say": "He has.", "reply": ["I'll tell him. He'll put it on his wall."], "trust": {"intern": 4}, "solves": "mr-case", "to": "done"},
+     {"say": "I need something completely normal today.", "reply": ["I understand. I'll bring you a completely normal coffee."], "trust": {"intern": 3}, "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "mr-list",
+   "app": "Mail",
+   "from": "everyone",
+   "subject": "Everybody: whose suitcase is this",
+   "needs": ["mr-owe"],
+   "choices": [
+    {"say": "Leave Pallet in the suitcase", "reply": "He sleeps in it for two days. On the third day the suitcases ask very politely if they could possibly take a picture. It's the only photo in the final report.", "trust": {"marit": 2, "bram": 2}, "flag": "catreport"},
+    {"say": "Find out who owns it", "reply": "It's Dexter's. There's a pair of pyjamas in it, a book about the sea, and a plant. \"Just in case,\" he says. He carries it back home again that evening.", "trust": {"dexter": 5}, "flag": "packed"},
+    {"say": "Make a bed out of it", "reply": "Bram puts wheels on it. Pallet has a car now. He doesn't drive it himself, he's got people for that.", "trust": {"bram": 3}, "flag": "catcar"}
+   ],
+   "body": ["<b>Facilities:</b> There's a suitcase in the canteen. It isn't one of ours.", "<b>Yusuf:</b> It isn't one of THEIRS either. They've got all three.", "<b>Bram:</b> A FOURTH SUITCASE.", "<b>Mila:</b> Something's purring in it.", "<b>Astrid:</b> Please don't close it. That's a serious request from Norrgate."]
+  },
+  {
+   "id": "mr-pack",
+   "app": "Chat",
+   "from": "bram",
+   "pop": true,
+   "subject": "THEY ARE WATCHING",
+   "needs": ["mr-list"],
+   "file": "Pack, and look relaxed",
+   "rules": ["OVER 20 KG: IRONROUTE", "EXPRESS: QUICKFOLD", "UNDER 1 KG: BLUEBARROW", "ALL THE REST: PARCELWING"],
+   "game": {"n": 24, "seconds": 50, "need": 19},
+   "trust": {"bram": 5},
+   "win": "\"THE ONE IN THE MIDDLE SAID \\\"HM\\\". THAT IS THE HIGHEST MARK, I ASKED.\"",
+   "lose": "\"THEY WROTE DOWN: HUMAN. I THINK THAT IS GOOD.\"",
+   "body": ["THE SUITCASES WANT TO SEE HOW WE PACK. ALL THREE. WITH CLIPBOARDS.", "I NEED SOMEBODY WHOSE HANDS DON'T SHAKE."]
+  },
+  {
+   "id": "mr-final",
+   "app": "Mail",
+   "from": "suitcases",
+   "subject": "The last question",
+   "main": true,
+   "crisis": true,
+   "snapshot": 2,
+   "minutes": 15,
+   "needs": ["mr-high", "mr-views", "mr-owe"],
+   "clock": "The suitcases leave",
+   "hush": "Three pens are waiting.",
+   "bonus": "the auditors had everything before they left",
+   "good": "It's in the report",
+   "bad": "It's in the report, with a note",
+   "call": "Three people are sitting next to each other. Callum is by the window. Ines Duarte is standing. \"Three numbers,\" says the one in the middle, \"and one question.\"",
+   "friends": {"noor": "Your phone buzzes. It's a number that you don't know. \"breathe,\" it says. \"only say what you know. you know enough.\"", "dexter": "Dexter has asked if he may sit in. He's sitting right at the back, very straight.", "bram": "Bram is standing in front of the door, so that nobody disturbs you. NOBODY.", "priya": "Priya is sitting next to you, with her folder. She's taken off the rubber bands."},
+   "brief": "Everything from storage_invoice_FINAL_2 in this building. How much too much, how many went out under user 19, and how many under your own number.",
+   "starter": "SELECT i.sent_by, COUNT(*) AS invoices\nFROM invoices i\nWHERE i.report_name = 'storage_invoice_FINAL_2'\nGROUP BY i.sent_by;",
+   "trust": {"priya": 7, "marit": 5, "bram": 3},
+   "asks": [
+    {"id": "mr-x1", "days": 0, "ask": "How much too much did the clients of this building pay, all together?", "field": "Euros", "kind": "money", "sql": "SELECT ROUND(SUM(i.amount - i.places_used * 30 * r.storage_rate), 2) FROM invoices i JOIN client_rates r ON r.client_id = i.client_id AND i.period || '-01' >= r.valid_from AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to) WHERE i.report_name = 'storage_invoice_FINAL_2'", "yes": "\"The same as ours.\" The one on the left adds it to a long column. There's one line per branch. At the bottom it says 1.3 million.", "no": "\"That isn't our number.\"", "hints": ["You worked this one out in December, for Priya.", "Join on the dates, so that there's one rate per month.", "SELECT ROUND(SUM(i.amount - i.places_used * 30 * r.storage_rate), 2) FROM invoices i JOIN client_rates r ON r.client_id = i.client_id AND i.period || '-01' >= r.valid_from AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to) WHERE i.report_name = 'storage_invoice_FINAL_2';"]},
+    {"id": "mr-x2", "days": 0, "ask": "How many of those invoices were sent by user 19?", "field": "Invoices", "kind": "int", "sql": "SELECT COUNT(*) FROM invoices WHERE report_name = 'storage_invoice_FINAL_2' AND sent_by = 19", "yes": "\"And user 19 has been gone since August 2026?\" asks the one on the right. \"Yet he's still sending some.\" Nobody says anything.", "no": "\"Only number 19.\"", "hints": ["The query in your window shows it per number.", "sent_by = 19", "SELECT COUNT(*) FROM invoices WHERE report_name = 'storage_invoice_FINAL_2' AND sent_by = 19;"]},
+    {"id": "mr-x3", "days": 0, "ask": "And how many by you?", "field": "Invoices", "kind": "int", "sql": "SELECT COUNT(*) FROM invoices WHERE report_name = 'storage_invoice_FINAL_2' AND sent_by = 907", "yes": "You say it before they've found it on their list.", "no": "\"We have something else. Number 907.\"", "hints": ["Your number is 907.", "sent_by = 907", "SELECT COUNT(*) FROM invoices WHERE report_name = 'storage_invoice_FINAL_2' AND sent_by = 907;"]},
+    {"id": "mr-x4", "days": 0, "ask": "\"The last question,\" says the one in the middle. \"Who knew?\" Callum looks out of the window. \"Ask Dexter,\" he says.", "kind": "choice", "options": [{"say": "\"It's in report_views. With dates. My name is there too.\"", "right": true, "trust": {"priya": 3}, "flag": "gavelist", "yes": "Three heads go down over the list at the same time. Then three heads come up, and look at the window."}, {"say": "\"More than one of us. And I sent five of them myself.\"", "right": true, "trust": {"dexter": 4, "priya": 2}, "flag": "moreofus", "yes": "\"Thank you,\" says the one in the middle. \"People don't usually begin with themselves.\""}, {"say": "\"It was Nolan Blom.\"", "no": "It would be easy. He isn't here. That's what they must have thought the last time too. The one on the right looks at you over her glasses. \"He wrote the comment,\" she says. \"Did he keep quiet about it?\"", "note": "Tried to blame somebody who wasn't there."}], "yes": "Three suitcases click shut.", "hints": ["Look at the dates in report_views.", "Whoever isn't in the room can't defend himself.", "SELECT who, MIN(seen_at) FROM report_views WHERE version = 63 GROUP BY who;"]}
+   ],
+   "made": "At three o'clock three suitcases roll across the car park, all at the same speed. 1.3 million euros, 40 branches, seven people who'd seen it. Ines Duarte stays behind in the room. \"I saw it once,\" she says. \"In June 2026, for four minutes. I believed what he told me about it.\" She isn't looking at Callum when she says it. \"Find everything,\" she says. \"Old mails too. I want to know who said what, and when.\"",
+   "missed": "The suitcases miss their train and don't complain, which is worse. 1.3 million euros, 40 branches, seven people who'd seen it. Ines Duarte stays behind in the room. \"I saw it once,\" she says. \"In June 2026, for four minutes. I believed what he told me about it.\" She isn't looking at Callum when she says it. \"Find everything,\" she says. \"Old mails too. I want to know who said what, and when.\"",
+   "body": ["We are leaving at three o'clock. The report must be finished by then.", "Please come to meeting room 2, and bring the numbers. Mr Reid and Ms Duarte are already here.", "Norrgate Internal Audit"]
+  }
+ ],
+ "photos": {"marit": "marit.jpg", "callum": "callum.jpg", "dexter": "dexter.jpg", "noor": "noor.jpg", "priya": "priya.jpg", "sander": "sander.jpg", "pallet": "pallet.jpg", "astrid": "astrid.jpg", "femke": "femke.jpg", "ines": "ines.jpg", "ingrid": "ingrid.jpg", "julien": "julien.jpg", "vos": "vos.jpg", "nolan": "nolan.jpg", "yusuf": "yusuf.jpg"},
+ "gifts": {"plant": "A plant, from Noor", "coffee": "Good coffee, from Priya", "bowl": "A bowl for the cat, from Facilities", "headphones": "Headphones like Dexter's. Nothing is playing", "socks": "Wool socks. Nobody can see them, but you know", "slippers": "Slippers, from somebody who might be Kevin", "present": "A present that everybody signed", "card": "A card with a cat on it: \"Best colleague I've had in years. Don't tell the cat. D.\"", "gnome": "A gnome. He looks worried", "drawing": "A drawing by Mats (7): a warehouse with a heart on the roof", "cardboard": "A cardboard badge with glitter. It opens hearts", "valentine": "A card without a sender: \"Your joins are always right.\"", "box": "A box that says N. Blom, with a yellow note in it", "bread": "A bread, slightly burnt, from Kevin", "rose": "A rose in a glass of water. B-01-0003, reason: friend", "snake": "A very small wooden snake, from Dexter. It doesn't bite", "napkin": "A napkin: two tables, one thing they both know", "lunchbox": "A lunchbox with a diplodocus, from your mum", "cape": "A photo of you in a cape, from Aunt Rita", "triangle": "A triangle, from the band", "horn": "A horn that moos", "basket": "A lilac basket, from Bram's mother", "wrap": "A piece of bubble wrap, slept on once", "curtains": "Curtains with dinosaurs"},
+ "night": {"date": "2028-04-01", "time": "02:00", "from": "report-server", "subject": "Job finished", "body": ["report: storage_invoice_FINAL_2", "started by: nblom (user 19)", "status: OK", "sent to: 1 client"], "line": "Everybody who has seen it is on a list now. The list begins in January 2025. The report doesn't."},
+ "end": {"date": "2028-04-03", "time": "08:42", "from": "yusuf", "text": "I've found Nolan's old mailbox. It was never deleted. It says 'to be deleted', since August 2026. Do you want it?", "think": ""},
+ "urgent": {"bonus": 25, "five": "Five minutes left for {who}. Shall I take it from here?", "one": "One minute. I have my fingers on the keyboard.", "offer": "I can finish this one for you. No drama. But the client will remember who solved it, and it won't be you.", "early": "Got it. Good that you said something in time. That's worth more than you think.", "out": "Time's up, so I've sent the answer myself. The client is fine. HR counts these, I'm afraid. Next time, shout a little earlier."},
+ "boards": true
+}

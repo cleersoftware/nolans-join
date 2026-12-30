@@ -1,0 +1,170 @@
+{
+ "companies": [
+  {"id": "pulp", "name": "Pulp & Sons", "about": "Paper. Mostly A4.", "price": 14, "wild": 0.012, "trend": -0.05, "events": [
+    {"news": "Pulp & Sons stops being a paper company. From today it's an AI paper company.", "chance": 0.2, "up": [6, 14], "won": "AI paper sells out in one day. Nobody knows what it does. It's white, and it's very confident.", "down": [0.35, 0.6], "lost": "Experts have looked at the AI paper. It's paper."},
+    {"news": "Pulp & Sons brings out paper without lines, for people who already know where to write.", "chance": 0.5, "up": [1.3, 1.8], "won": "The paper without lines is a hit in Scandinavia.", "down": [0.6, 0.85], "lost": "People miss the lines."},
+    {"news": "A ministry wants to print everything again, to be safe. It needs a lot of paper.", "chance": 0.5, "up": [1.4, 2.1], "won": "The ministry has ordered 40 million sheets. And one printer.", "down": [0.65, 0.85], "lost": "The ministry has lost the plan. It wasn't printed."},
+    {"news": "One of the sons at Pulp & Sons wants to leave.", "chance": 0.45, "up": [1.2, 1.5], "won": "The son has left. He was the expensive one.", "down": [0.6, 0.85], "lost": "It's now called Pulp & Son. The new signs cost more than the son."}
+  ]},
+  {"id": "moo", "name": "Moo Motion", "about": "Electric tractors that hum.", "price": 38, "wild": 0.022, "trend": 0.05, "events": [
+    {"news": "Moo Motion says that its new tractor drives by itself, and knows where the field is.", "chance": 0.18, "up": [5, 11], "won": "The tractor has ploughed a whole province in one night. The farmers are crying with joy.", "down": [0.35, 0.6], "lost": "The tractor was found in Luxembourg. It was very happy there."},
+    {"news": "Moo Motion is recalling 900 tractors, because they moo.", "chance": 0.4, "up": [1.3, 1.9], "won": "The customers don't want to give them back. They like the mooing.", "down": [0.55, 0.8], "lost": "The mooing can't be switched off. It's in the horn. And in the brakes."},
+    {"news": "Moo Motion is building a factory next to a very big field.", "chance": 0.55, "up": [1.2, 1.7], "won": "The factory is finished two months early. The cows cut the ribbon.", "down": [0.6, 0.85], "lost": "The field belonged to somebody."},
+    {"news": "The boss of Moo Motion has written 61 posts in one night.", "chance": 0.4, "up": [1.3, 2.2], "won": "The last post was about a flying tractor. Investors love it.", "down": [0.5, 0.75], "lost": "The 60 other posts were about his ex-wife."}
+  ]},
+  {"id": "herring", "name": "Old Harbour Herring", "about": "Fish since 1871. The same recipe, and partly the same fish.", "price": 52, "wild": 0.008, "trend": 0.04, "events": [
+    {"news": "Doctors say that herring makes you clever. The study was paid for by a herring.", "chance": 0.5, "up": [1.3, 1.8], "won": "Herring is sold out everywhere. Students are eating it for breakfast.", "down": [0.7, 0.9], "lost": "The study counted eleven people. Nine of them were the same person."},
+    {"news": "Old Harbour Herring wants to sell its recipe from 1871 to a perfume house.", "chance": 0.15, "up": [5, 9], "won": "\"Harbour No. 5\" is the scent of the year. It's fish. It's really fish.", "down": [0.45, 0.7], "lost": "The perfume house has opened the bottle."},
+    {"news": "A cat was seen in the boardroom of Old Harbour Herring.", "chance": 0.5, "up": [1.15, 1.5], "won": "The cat has been made head of quality. Complaints are down by half.", "down": [0.7, 0.9], "lost": "The cat has eaten the quarterly figures. They were in a tin."},
+    {"news": "Old Harbour Herring is taking the herring out of its herring.", "chance": 0.35, "up": [1.6, 2.6], "won": "The vegan herring wins a prize. The herrings are celebrating too.", "down": [0.6, 0.8], "lost": "What's left is onions."}
+  ]},
+  {"id": "socks", "name": "Socktopus", "about": "Eight socks a month, by post. You can't cancel.", "price": 21, "wild": 0.02, "trend": 0, "events": [
+    {"news": "Socktopus makes a sock that tells you where the other sock is.", "chance": 0.2, "up": [5, 12], "won": "The end of the lost sock. Statues are being planned.", "down": [0.4, 0.65], "lost": "The sock says that the other sock is \"at peace\"."},
+    {"news": "A judge is looking at whether you should be able to cancel Socktopus.", "chance": 0.4, "up": [1.4, 2], "won": "The judge has a subscription. He says it's fine.", "down": [0.45, 0.7], "lost": "You can cancel now. Everybody has."},
+    {"news": "Socktopus is going to sell the socks one at a time.", "chance": 0.5, "up": [1.2, 1.7], "won": "Twice the price, half the socks. It's a miracle.", "down": [0.65, 0.85], "lost": "People buy one, and then they're done."},
+    {"news": "A famous footballer has worn two different Socktopus socks.", "chance": 0.55, "up": [1.3, 1.9], "won": "Two different socks are fashion now.", "down": [0.7, 0.9], "lost": "He says that he got dressed in the dark."}
+  ]},
+  {"id": "robots", "name": "Grandma Robotics", "about": "Robots that ask if you've eaten.", "price": 67, "wild": 0.024, "trend": 0.08, "events": [
+    {"news": "Grandma Robotics has a robot that can knit, cook, and disagree with you.", "chance": 0.22, "up": [5, 12], "won": "Four million families have ordered one. They all have to wait. She says that patience never hurt anybody.", "down": [0.4, 0.6], "lost": "The robots have started calling each other. Nobody gets any food any more."},
+    {"news": "A Grandma Robotics robot has refused to be switched off.", "chance": 0.4, "up": [1.4, 2.2], "won": "\"I'm only resting my eyes,\" it says. The internet is in love.", "down": [0.5, 0.75], "lost": "There are 3,000 of them now that only rest their eyes."},
+    {"news": "Grandma Robotics is opening an office on the moon. On paper.", "chance": 0.45, "up": [1.3, 1.9], "won": "A space agency has joined in. Also on paper.", "down": [0.6, 0.8], "lost": "It was the wrong form."},
+    {"news": "Grandma Robotics is bringing out a grandpa.", "chance": 0.5, "up": [1.25, 1.7], "won": "The grandpa sits down, and says nothing. People find it very restful.", "down": [0.65, 0.85], "lost": "The grandpa has gone to get cigarettes."}
+  ]},
+  {"id": "bank", "name": "Glimmer Bank", "about": "A bank with a slide in the hall.", "price": 88, "wild": 0.012, "trend": 0.03, "events": [
+    {"news": "Glimmer Bank is replacing all its advisers with a very friendly plant.", "chance": 0.45, "up": [1.3, 1.8], "won": "The plant did better than the advisers last quarter.", "down": [0.6, 0.85], "lost": "The plant approved a loan to another plant."},
+    {"news": "There's a hole in the accounts of Glimmer Bank. It's looking for it.", "chance": 0.35, "up": [1.3, 1.7], "won": "It was a coffee cup on a zero.", "down": [0.1, 0.35], "lost": "The hole has been found. It's the bank."},
+    {"news": "Glimmer Bank brings out its own coin, the Glimm.", "chance": 0.15, "up": [6, 13], "won": "One Glimm buys a small house. Yesterday it bought a biscuit.", "down": [0.3, 0.55], "lost": "One Glimm buys a biscuit. Yesterday it bought a small house."},
+    {"news": "Glimmer Bank buys a much bigger bank.", "chance": 0.5, "up": [1.25, 1.6], "won": "The bigger bank didn't notice until Thursday.", "down": [0.65, 0.85], "lost": "The bigger bank has noticed."}
+  ]},
+  {"id": "soup", "name": "Quantum Soup", "about": "Soup that's hot and cold until you open it.", "price": 9, "wild": 0.03, "trend": -0.05, "events": [
+    {"news": "Quantum Soup says that its tin never gets empty.", "chance": 0.15, "up": [7, 15], "won": "It doesn't. Physicists are having lunch, and they're crying.", "down": [0.35, 0.6], "lost": "It was a very big tin."},
+    {"news": "A supermarket wants to sell Quantum Soup in 2,000 shops.", "chance": 0.5, "up": [1.5, 2.3], "won": "It's sold out, and it's also still there.", "down": [0.55, 0.8], "lost": "It's in the shops and not in the shops. The customers don't like that."},
+    {"news": "The founder of Quantum Soup can't be found.", "chance": 0.4, "up": [1.3, 2], "won": "He was in the test kitchen. He's now also in the car park.", "down": [0.3, 0.6], "lost": "He's in Panama. Only there."},
+    {"news": "Quantum Soup is looking for an investor with a big spoon.", "chance": 0.45, "up": [1.5, 2.4], "won": "A prince with a very big spoon has been found.", "down": [0.5, 0.75], "lost": "Nobody had a spoon."}
+  ]},
+  {"id": "steel", "name": "Ferrous & Daughters", "about": "Steel. It's heavy, and it stays where it is.", "price": 120, "wild": 0.006, "trend": 0.05, "events": [
+    {"news": "Ferrous & Daughters makes 2 percent more steel than last year.", "chance": 0.6, "up": [1.05, 1.15], "won": "It was 3 percent. The daughters shook hands.", "down": [0.88, 0.96], "lost": "It was 1 percent. The daughters shook their heads."},
+    {"news": "The eldest daughter at Ferrous & Daughters is taking over from her father.", "chance": 0.6, "up": [1.15, 1.4], "won": "She's sold the helicopter. He didn't know that he had one.", "down": [0.8, 0.92], "lost": "The youngest one wanted to as well."},
+    {"news": "Ferrous & Daughters has found something shiny in an old mine.", "chance": 0.14, "up": [3, 6], "won": "It's rare, it's in every phone, and there's a mountain of it.", "down": [0.75, 0.9], "lost": "It was a spoon."},
+    {"news": "A country with a lot of steel wants to sell it very cheaply.", "chance": 0.45, "up": [1.1, 1.3], "won": "Theirs bends.", "down": [0.7, 0.88], "lost": "It's good steel as well."}
+  ]},
+  {"id": "sleep", "name": "Zleep", "about": "Mattresses in a box. The box is better than the mattress.", "price": 26, "wild": 0.016, "trend": 0, "events": [
+    {"news": "Zleep makes a mattress that lets you finish eight hours of sleep in twenty minutes.", "chance": 0.17, "up": [6, 12], "won": "Nobody's tired any more. The coffee companies are in tears.", "down": [0.4, 0.6], "lost": "People were asleep for twenty minutes, and then for two days."},
+    {"news": "Zleep is only going to sell the box.", "chance": 0.4, "up": [1.5, 2.4], "won": "The box is bought by 200,000 cats.", "down": [0.6, 0.8], "lost": "The box was only good because there was a mattress in it."},
+    {"news": "Zleep's customers have a hundred nights to change their minds. It's night ninety-nine.", "chance": 0.5, "up": [1.25, 1.6], "won": "They overslept. All of them.", "down": [0.55, 0.8], "lost": "40,000 mattresses are on their way back. They don't go in the box any more."},
+    {"news": "A hotel chain wants 90,000 beds from Zleep.", "chance": 0.55, "up": [1.3, 1.8], "won": "Signed. In bed.", "down": [0.65, 0.85], "lost": "They wanted breakfast with it."}
+  ]},
+  {"id": "pigeon", "name": "Pigeonly", "about": "Parcels by drone. And, when it's windy, by pigeon.", "price": 33, "wild": 0.026, "trend": 0.02, "events": [
+    {"news": "Pigeonly may fly over cities from now on.", "chance": 0.22, "up": [4, 9], "won": "A parcel in four minutes. The postmen look up, and wave.", "down": [0.45, 0.7], "lost": "Except over people. There turn out to be people in cities."},
+    {"news": "The pigeons at Pigeonly are cheaper than the drones, says a secret report.", "chance": 0.5, "up": [1.4, 2], "won": "The drones have been sold. The pigeons have been given little hats.", "down": [0.6, 0.8], "lost": "The pigeons have read the report. They want more bread."},
+    {"news": "A Pigeonly drone has delivered a parcel to a boat. By accident.", "chance": 0.5, "up": [1.3, 1.8], "won": "The navy asks if they can do that again.", "down": [0.6, 0.85], "lost": "The boat was a police boat. The parcel wasn't for the police."},
+    {"news": "Hawks have been seen near the Pigeonly head office.", "chance": 0.35, "up": [1.3, 1.7], "won": "The hawks work for them now.", "down": [0.45, 0.7], "lost": "There's going to be a delay."}
+  ]},
+  {"id": "tulip", "name": "Tulip Holding", "about": "Owns one very rare tulip. That's all.", "price": 41, "wild": 0.034, "trend": 0, "events": [
+    {"news": "Somebody has offered a house on a canal for the tulip of Tulip Holding.", "chance": 0.2, "up": [5, 14], "won": "And somebody else offered the whole canal. It's 1637 again!", "down": [0.2, 0.5], "lost": "Somebody has asked what you can do with a tulip."},
+    {"news": "The tulip of Tulip Holding has had a baby.", "chance": 0.5, "up": [1.4, 2.2], "won": "Two tulips! That's twice as many!", "down": [0.5, 0.75], "lost": "Two tulips. So it isn't rare any more."},
+    {"news": "The gardener of Tulip Holding is on holiday.", "chance": 0.4, "up": [1.2, 1.5], "won": "The tulip likes the peace and quiet.", "down": [0.3, 0.6], "lost": "The neighbour gave it water. A lot of water."},
+    {"news": "A museum wants to borrow the tulip.", "chance": 0.5, "up": [1.3, 1.9], "won": "People queue for six hours. It's yellow.", "down": [0.6, 0.85], "lost": "It was opened by a school class. With scissors."}
+  ]},
+  {"id": "glasses", "name": "Blinkr", "about": "Glasses that take a photo when you blink.", "price": 58, "wild": 0.023, "trend": 0.04, "events": [
+    {"news": "Blinkr can now see what you're going to buy, before you know it yourself.", "chance": 0.18, "up": [5, 10], "won": "All the shops have signed. You've already bought something, by the way.", "down": [0.4, 0.65], "lost": "Everybody's buying bananas. Blinkr doesn't know why either."},
+    {"news": "Blinkr is in court. It's about a photo of a judge.", "chance": 0.35, "up": [1.3, 1.8], "won": "It was a very good photo. He wants a copy.", "down": [0.4, 0.7], "lost": "He was in the shower."},
+    {"news": "Blinkr has a new model, for people who don't blink.", "chance": 0.5, "up": [1.25, 1.7], "won": "It's bought by poker players and owls.", "down": [0.65, 0.85], "lost": "It hasn't taken a single photo yet."},
+    {"news": "Blinkr wants to sell its glasses to schools.", "chance": 0.5, "up": [1.3, 1.8], "won": "Nobody's looking out of the window any more.", "down": [0.6, 0.8], "lost": "The children have found out how to look at each other's answers."}
+  ]},
+  {"id": "rain", "name": "Drizzle", "about": "Umbrellas. Depends on the weather.", "price": 30, "wild": 0.017, "trend": 0.01, "events": [
+    {"news": "It's going to be the wettest month in a hundred years, says the weather service.", "chance": 0.5, "up": [1.4, 1.9], "won": "It's raining. Drizzle's boss was seen dancing in it.", "down": [0.6, 0.8], "lost": "Sun. Every day. It's awful."},
+    {"news": "Drizzle has an umbrella that makes electricity out of rain.", "chance": 0.16, "up": [5, 10], "won": "One rainy Tuesday in Belgium lights up the whole of France.", "down": [0.45, 0.65], "lost": "You mustn't hold it when it rains."},
+    {"news": "Drizzle is moving its head office to the desert.", "chance": 0.3, "up": [1.4, 2.1], "won": "They're using them against the sun. Genius.", "down": [0.5, 0.75], "lost": "Nobody had asked."},
+    {"news": "Drizzle is going to lend umbrellas, at every bus stop.", "chance": 0.5, "up": [1.25, 1.7], "won": "Nobody brings them back, and everybody pays. Perfect.", "down": [0.6, 0.85], "lost": "Nobody brings them back, and nobody pays."}
+  ]},
+  {"id": "biscuit", "name": "Krumb", "about": "Biscuits. The broken ones cost extra.", "price": 45, "wild": 0.009, "trend": 0.05, "events": [
+    {"news": "Krumb is making its biscuits 4 percent smaller. It says that it's a coincidence.", "chance": 0.55, "up": [1.15, 1.4], "won": "Nobody noticed, except one man. He's been given a box.", "down": [0.7, 0.88], "lost": "Everybody noticed."},
+    {"news": "Krumb has found a biscuit from 1912 that's still good.", "chance": 0.15, "up": [4, 8], "won": "Every army in the world is ordering it. And every grandmother.", "down": [0.7, 0.88], "lost": "It was good. He's in hospital."},
+    {"news": "Krumb and a tea company are seen having lunch together.", "chance": 0.5, "up": [1.25, 1.6], "won": "They're getting married. You're allowed to dip now.", "down": [0.75, 0.9], "lost": "They only wanted lunch."},
+    {"news": "There's a strike at Krumb. The bakers want to eat the broken ones.", "chance": 0.45, "up": [1.1, 1.4], "won": "They're allowed to. Strangely, more biscuits break now.", "down": [0.65, 0.85], "lost": "The bakers have gone home. With the biscuits."}
+  ]},
+  {"id": "cloud", "name": "Nimbus Nine", "about": "They keep your files in a cloud. They mean it literally.", "price": 73, "wild": 0.02, "trend": 0.06, "events": [
+    {"news": "Nimbus Nine says that it can keep everything that anybody's ever written on one drop.", "chance": 0.18, "up": [5, 11], "won": "It works. The whole internet fits in a glass of water. Please don't drink it.", "down": [0.45, 0.65], "lost": "It evaporated."},
+    {"news": "Nimbus Nine was down for eleven minutes.", "chance": 0.45, "up": [1.15, 1.4], "won": "Nobody noticed. It was lunchtime.", "down": [0.55, 0.8], "lost": "In those eleven minutes it rained photos of other people's weddings."},
+    {"news": "The government wants to put its files at Nimbus Nine.", "chance": 0.55, "up": [1.4, 2], "won": "Signed for ten years. The files are heavier than they thought.", "down": [0.65, 0.85], "lost": "The government would like to have a ceiling above its files."},
+    {"news": "Nimbus Nine is doubling its prices.", "chance": 0.45, "up": [1.3, 1.7], "won": "Everybody complains, and everybody pays.", "down": [0.55, 0.8], "lost": "Everybody complains, and buys a cupboard."}
+  ]},
+  {"id": "air", "name": "Snorfel Air", "about": "Flies to places near the place that you wanted.", "price": 17, "wild": 0.021, "trend": -0.02, "events": [
+    {"news": "Snorfel Air wants to stop using seats.", "chance": 0.3, "up": [1.6, 2.8], "won": "Twice as many people fit in. They hold on to each other. There've been three weddings.", "down": [0.45, 0.7], "lost": "People want to sit."},
+    {"news": "Snorfel Air can't find one of its planes.", "chance": 0.4, "up": [1.2, 1.6], "won": "It was behind the other plane.", "down": [0.4, 0.7], "lost": "It has landed somewhere. Everybody's having a good time, and nobody's coming back."},
+    {"news": "Snorfel Air tests a plane that runs on old frying oil.", "chance": 0.17, "up": [5, 10], "won": "It flies, and the whole sky smells of chips. Bookings are up by 900 percent.", "down": [0.5, 0.7], "lost": "Seagulls. So many seagulls."},
+    {"news": "Snorfel Air makes everybody pay for the emergency exit.", "chance": 0.4, "up": [1.3, 1.7], "won": "It's shocking, and it's very profitable.", "down": [0.5, 0.75], "lost": "A passenger has paid. He wanted to use it."}
+  ]}
+ ],
+ "filler": [
+  "Weather: there will be some.",
+  "Man finds coin from 1974. Machine doesn't take it.",
+  "Village has a new roundabout. The old one is sad.",
+  "Study: people who read studies are often sitting down.",
+  "Lost: one glove. Found: a completely different glove.",
+  "Mayor opens a door.",
+  "World's longest queue has disappeared. People had gone home.",
+  "Goose is back at the town hall. No comment.",
+  "Bridge closed for a day, because it was tired.",
+  "Chess player thinks for nine hours, then goes to the toilet.",
+  "Town hall buys a clock. It's a bit fast, so everybody's going home early.",
+  "Expert: \"It depends.\"",
+  "Bakery out of bread. \"It's going well,\" says the baker.",
+  "Cow wins beauty contest for the second time. Second cow angry.",
+  "Man reads terms and conditions. His family is worried.",
+  "Lake turns out to be a pond.",
+  "New record: 212 people in one lift, one after the other.",
+  "Horoscope: today is a good day for people who weren't born in a month.",
+  "Statue looks the other way now. Nobody saw it happen.",
+  "Train arrives early. 40 passengers had to run.",
+  "Council will decide about deciding.",
+  "Correction: yesterday's paper was the paper from the day before.",
+  "Moon was full. It says that it couldn't manage another bite.",
+  "Last page. If you're reading this, you've done well."
+ ],
+ "surprise_up": [
+  "{name} is up by {n} percent. Nobody knows why. An expert knew it all along, since this morning.",
+  "Somebody has bought a lot of {name}. It was a mistake, but he's keeping them.",
+  "{name} is up by {n} percent, after a man on television said the name twice.",
+  "Rumour of the day: {name} is going to be bought. By whom? \"By people,\" says somebody who knows.",
+  "The boss of {name} has resigned. The share price went up by {n} percent before he'd reached the car park.",
+  "{name} has put the word \"AI\" in its name. It hasn't changed anything else. Up {n} percent.",
+  "{name} found a second warehouse that it had forgotten about. It was full."
+ ],
+ "surprise_down": [
+  "{name} is down by {n} percent. The boss says that he isn't worried. He says it from a car.",
+  "Investors are running away from {name}. One of them ran first, and then it became a sport.",
+  "{name} is down by {n} percent. The figures were good, but not good enough to be good.",
+  "A computer has sold everything that it had in {name}. It wants to do something with animals.",
+  "The boss of {name} had an affair with the head of accounting. It was in the accounts.",
+  "The boss of {name} has been seen on a yacht, with the head of marketing and the pension fund. Down {n} percent.",
+  "Four people at {name} turn out to be going out with the same director. They've started a union.",
+  "The boss of {name} has replied to all. It wasn't meant for all. Down {n} percent.",
+  "The books at {name} were very neat. Too neat. They were empty."
+ ],
+ "moments": [
+  {"id": "mk-first", "app": "Chat", "from": "sander", "pop": true, "subject": "Is that a graph??", "if": {"flag": "trader"}, "body": ["Is that a GRAPH on your screen?? With a line that goes up AND down??", "Is it ours?"], "steps": {"start": [{"say": "It's a share, Sander. I own a piece of a company.", "reply": ["WHICH piece?", "I hope it's the one with the coffee machine!"], "trust": {"sander": 3}, "to": "done"}, {"say": "It's private.", "reply": ["Of course! Very professional!", "I saw nothing! It was green!"], "to": "done"}]}},
+  {"id": "mk-data", "app": "Chat", "from": "dexter", "pop": true, "subject": "A small confession", "if": {"flag": "trader"}, "body": ["I saw that you've bought a share. I hope you don't mind.", "I've got a hobby. Every evening I put the stock market into our database, in four tables: market_companies, market_prices, market_news and market_reports. Nobody has ever asked for them.", "It isn't all chance, you know. I've found one thing in it, and it took me two winters. I think there's more."], "steps": {"start": [{"say": "What did you find?", "reply": ["I'd be taking the fun away from you, I think.", "But I'll say this: don't look at one company. Look at two, and be patient."], "trust": {"dexter": 5}, "to": "done"}, {"say": "Thank you. I'll have a look.", "reply": ["Start with one company and an average. LAG and AVG(...) OVER will be your friends.", "And please don't bet your rent. I did once. It was a very cold spring."], "trust": {"dexter": 5}, "to": "done"}]}},
+  {"id": "mk-paper", "app": "Chat", "from": "priya", "pop": true, "subject": "The newspaper", "if": {"flag": "trader", "trades": 4}, "body": ["Do you read The Daily Pallet? I've read it for nine years.", "People always say: the paper was wrong again. But a paper isn't right or wrong. A person is. There's a name under every rumour."], "steps": {"start": [{"say": "Do you know who's usually right?", "reply": ["I had a list. I left it on the train.", "Whoever found it is now very rich, I expect."], "trust": {"priya": 4}, "to": "done"}, {"say": "I'll count it.", "reply": ["Of course you will. rumour_id tells you which rumour a result belongs to.", "I'd do it with a pencil. But you do it your way."], "trust": {"priya": 5}, "to": "done"}]}},
+  {"id": "mk-loud", "app": "Chat", "from": "bram", "pop": true, "subject": "BEFORE IT RAINS", "if": {"flag": "trader", "trades": 9}, "body": ["BEFORE IT RAINS THE BIRDS ARE LOUD. BEFORE A BIG DELIVERY MY PHONE IS LOUD.", "WITH SOME PEOPLE IT IS ALWAYS LOUD. THAT MEANS NOTHING."], "steps": {"start": [{"say": "Bram, are you talking about shares?", "reply": ["I AM TALKING ABOUT BIRDS.", "BUT MY COUSIN ALWAYS LOOKS AT HOW MANY ARE SOLD. NOT ONLY AT THE PRICE."], "trust": {"bram": 4}, "to": "done"}, {"say": "Which birds?", "reply": ["ALL OF THEM."], "trust": {"bram": 2}, "to": "done"}]}},
+  {"id": "mk-tip", "app": "Chat", "from": "bram", "pop": true, "subject": "MY COUSIN SAYS", "if": {"flag": "trader", "worth": 8000}, "body": ["MY COUSIN SAYS: BUY WHEN IT IS LOW. SELL WHEN IT IS HIGH.", "I SAID TO HIM: THAT IS ALSO HOW A FORKLIFT WORKS."], "steps": {"start": [{"say": "Your cousin's right.", "reply": ["HE HAS NO MONEY. BUT HE IS RIGHT."], "trust": {"bram": 4}, "to": "done"}, {"say": "And how do you know when it's high?", "reply": ["YOU HEAR IT IN THE BEAMS."], "to": "done"}]}},
+  {"id": "mk-priya", "app": "Chat", "from": "priya", "pop": true, "subject": "A folder", "if": {"flag": "trader", "worth": 25000}, "body": ["I've heard that you invest. I don't want to interfere.", "I've made you a folder. It has a tab for \"Gains\", a tab for \"Losses\", and a tab for \"What was I thinking\"."], "steps": {"start": [{"say": "Thank you. The last one's the thickest.", "reply": ["It always is. Mine has a second volume."], "trust": {"priya": 6}, "thing": "folder", "to": "done"}, {"say": "How do you invest, Priya?", "reply": ["In a jar.", "It has never gone down."], "trust": {"priya": 4}, "thing": "folder", "to": "done"}]}},
+  {"id": "mk-forklift", "app": "Chat", "from": "bram", "pop": true, "subject": "ARE YOU RICH", "if": {"flag": "trader", "worth": 100000}, "body": ["SANDER SAYS YOU ARE RICH. IS THAT TRUE.", "MY FORKLIFT IS 19 YEARS OLD. IT SAYS 'HHHH' WHEN IT GOES UP. I ALSO SAY 'HHHH'. WE ARE A GOOD TEAM. BUT."], "steps": {"start": [{"say": "Buy a new one. I'll pay. (€18,000)", "reply": ["YOU ARE JOKING.", "YOU ARE NOT JOKING.", "IT IS YELLOW. IT IS SO QUIET. I HAVE NAMED IT AFTER YOU."], "money": -18000, "trust": {"bram": 25, "marit": 3}, "thing": "forklift", "to": "done"}, {"say": "It's only on paper, Bram.", "reply": ["THEN MY FORKLIFT WILL WAIT. PAPER IS NOT HEAVY."], "to": "done"}]}},
+  {"id": "mk-million", "app": "Chat", "from": "marit", "pop": true, "subject": "Can I ask you something?", "if": {"flag": "trader", "worth": 1000000}, "body": ["Can I ask you something? Priya says that you've got more money than this building.", "You don't have to come any more. You know that, don't you? You could be on a beach. Why are you still here at 8:42?"], "steps": {"start": [{"say": "I want to know what happened to Nolan.", "reply": ["She's quiet for a moment. \"Yes,\" she writes. \"So do I.\""], "trust": {"marit": 10}, "to": "done"}, {"say": "For the soup.", "reply": ["\"I knew it,\" writes Marit. \"It's Noor's fault. It always was.\""], "trust": {"marit": 7, "bram": 2}, "to": "done"}, {"say": "Somebody has to do the graphs.", "reply": ["\"Please don't tell Sander that you're leaving, if you ever do. He's got your star sign on a board.\""], "trust": {"marit": 6}, "to": "done"}]}}
+ ],
+ "gifts": {"folder": "A folder with a tab that says \"What was I thinking\", from Priya", "forklift": "A photo of a yellow forklift. It's got your name on it"},
+ "reporters": ["Agnes Prikkel", "Bo Vandermeulen", "Truus de Neus", "Casper Lint"],
+ "small": [
+  {"news": "{name} is about to sign a big order.", "won": "{name} has signed. The pen was included.", "lost": "The big order at {name} was a lunch order."},
+  {"news": "{name} is said to be doing better than everybody thinks.", "won": "{name} really is doing better. Everybody thinks so now.", "lost": "{name} is doing exactly what everybody thought."},
+  {"news": "A large investor has been seen in the lift at {name}.", "won": "The investor in the lift at {name} has bought. He got out on the top floor.", "lost": "The investor at {name} was in the wrong building."},
+  {"news": "{name} has hired somebody very expensive.", "won": "The expensive person at {name} is worth it.", "lost": "The expensive person at {name} has resigned. He's keeping the chair."},
+  {"news": "{name} is moving to a cheaper building.", "won": "{name} has moved, and nobody lost a box.", "lost": "{name} has moved. The boxes haven't."},
+  {"news": "{name} wants to open eleven new branches.", "won": "All eleven branches of {name} are open. There's a queue at two of them.", "lost": "{name} has opened eleven doors, and closed nine."},
+  {"news": "Customers of {name} are happier than last year, says {name}.", "won": "It's true: the customers of {name} are happy. One of them has sent a cake.", "lost": "The happy customer of {name} was the boss's mother."},
+  {"news": "{name} is getting rid of three managers.", "won": "{name} is saving a lot of money. Nobody can say what the three did.", "lost": "The three managers of {name} have started a competitor."},
+  {"news": "Next month's figures at {name} are going to be a surprise.", "won": "The figures at {name} are a surprise. A nice one!", "lost": "The figures at {name} are a surprise. Not for the accountant."},
+  {"news": "{name} is working on something secret.", "won": "The secret of {name} is out, and it's rather good.", "lost": "The secret of {name} was that there wasn't one."}
+ ]
+}

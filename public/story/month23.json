@@ -1,0 +1,274 @@
+{
+ "month": 23,
+ "name": "July",
+ "role": "VP Technology",
+ "days": [701, 729],
+ "payday": "2028-07-31",
+ "workdays": 18,
+ "salary": 9000,
+ "calendar": ["2028-07-03", "2028-07-04", "2028-07-05", "2028-07-06", "2028-07-07", "2028-07-10", "2028-07-11", "2028-07-12", "2028-07-13", "2028-07-14", "2028-07-17", "2028-07-18", "2028-07-19", "2028-07-20", "2028-07-24", "2028-07-25", "2028-07-26", "2028-07-27", "2028-07-28"],
+ "people": {"marit": "Marit Okafor, Operations", "dexter": "Dexter Lindgren, Senior Analyst", "bram": "Bram Visser, Floor", "noor": "Noor Haddad, Analyst", "priya": "Priya Raman, Finance", "sander": "Sander de Wit, Sales", "facilities": "Facilities", "kevin": "Kevin, Normaal Brood", "everyone": "All staff (43 people)", "hr": "Human Resources, South-East", "milo": "Milo Brandt, milo.brandt@oat-and-anchor-foods.example.com", "femke": "Femke Aalders, femke.aalders@casa-morrow.example.com", "julien": "Julien Carpentier, julien.carpentier@verdel-cleaning.example.com", "ingrid": "Ingrid Solberg, ingrid.solberg@luma-nord-electronics.example.com", "boss": "Rutger van den Berg, Sales Director", "yusuf": "Yusuf Demir, IT", "callum": "Callum Reid, CTO", "canteen": "The canteen", "vos": "Margaret Vos, External Auditor", "pallet": "Pallet, Pest Control", "gerda": "Gerda Blume, gerda@gerdas-garden.example.com", "tilda": "Tilda Roos, tilda.roos@oat-and-anchor-foods.example.com", "henrik": "Henrik Dahl, henrik.dahl@luma-nord-electronics.example.com", "claes": "P. Claes, Food Safety Agency", "ines": "Ines Duarte, VP Operations", "intern": "Your intern, Junior Analyst", "astrid": "Astrid Holm, Norrgate Group", "nolan": "Nolan Blom", "suitcases": "Norrgate Internal Audit, Three people", "lawyer": "Prof. Dr. A. Van Acker, Attorney at law"},
+ "items": [
+  {
+   "id": "jl-chair",
+   "app": "Mail",
+   "from": "ines",
+   "subject": "The chair",
+   "choices": [
+    {"say": "Go to Dexter. Today", "reply": "You print out one page. Version 1. You carry it through the whole office, with the text facing inwards. Then you ask him if he's got a minute. \"I've got more than that,\" he says.", "trust": {"dexter": 5}, "flag": "talked"},
+    {"say": "Write it down for the board", "reply": "You write four sentences. Every one of them is true. You read them out loud, and in the third one your voice does something strange. You put the page into your bag.", "trust": {"priya": 2}, "flag": "letter"},
+    {"say": "Put the page in a drawer", "reply": "It's lying under the mint, the framed photo of the cat, and a card. You look at the card for a moment. \"Best colleague I've had in years.\" Then you push the drawer shut. It sticks. You have to push.", "flag": "drawer"}
+   ],
+   "body": ["The board meets on the 31st. You're the only candidate that I've proposed. Luma Nord's claim is on the table as well.", {"if": {"flag": "noor_lost"}, "text": "There's still the inquiry about your five invoices. I've told them what I think of it. They want to hear it from you."}, "At the end they always ask the same question. \"Is there anything else that we should know?\"", "Think about what you'll say.", "I. Duarte"]
+  },
+  {
+   "id": "jl-noor",
+   "app": "Mail",
+   "from": "noor",
+   "subject": "it was me",
+   "needs": ["jl-chair"],
+   "choices": [
+    {"say": "\"You got me out of trouble. All that time.\"", "reply": "\"you'd have done it for me,\" she writes. \"behind the pillar. without saying anything.\" And a minute later: \"well? is it nice, being rescued? i was always the one who had to be rescued.\"", "trust": {"noor": 12}, "flag": "knowsnoor"},
+    {"say": "\"'You were always quick.' I should have known.\"", "reply": "\"I KNOW,\" she writes. In capitals. \"i saw it a second after i'd pressed send. i had to go and lie down behind the pillar. i was the worst spy in the world for four months, and you didn't notice ANYTHING. you find a line in six steps, but not me.\"", "trust": {"noor": 12}, "flag": "knowsnoor"},
+    {"say": "\"Do you still like me, then?\"", "reply": "The three dots come and go for a while. \"i never stopped,\" she writes. \"not even in january. that's what was so annoying about it.\"", "trust": {"noor": 18}, "flag": "stilllikes"}
+   ],
+   "body": ["hey. it's me. of course it's me. nobody else writes without capitals. i was sure you'd notice in march", "the company that i'm not allowed to name is Havik. i'm the new analyst. and in my first week somebody put a piece of cake on my desk, and i looked up, and there was Nolan. he sits across from me", "he told me everything in the second week. he didn't want to make trouble for anybody, not even for Dexter. but i thought: last time they needed somebody to blame, they took Nolan. and this time there are five invoices with YOUR name on them", "i couldn't just sit there and eat cake", "so i wrote to you. i wasn't allowed to, so i didn't sign", "are you ok?", "Noor"],
+   "if": {"not": "noor_lost"}
+  },
+  {
+   "id": "jl-noor2",
+   "app": "Mail",
+   "from": "noor",
+   "subject": "it was me",
+   "needs": ["jl-chair"],
+   "if": {"flag": "noor_lost"},
+   "choices": [
+    {"say": "\"You were right not to warn me. I'd done the same to you.\"", "reply": "It takes until the evening. \"yes,\" she writes. And then: \"thank you for not writing 'but'.\" And then, much later, when you're already in bed: \"how's the plant\"", "trust": {"noor": 25}, "flag": "madeup"},
+    {"say": "\"I'm sorry, Noor. For April, for January, for all of it.\"", "reply": "\"i know,\" she writes. \"i was sorry as well. i nearly drove back three times. once i was already in the car park. Bram waved.\"", "trust": {"noor": 22}, "flag": "madeup"},
+    {"say": "\"You could have said something.\"", "reply": "\"so could you,\" she writes. It's the last mail that you get from her. The full stop isn't there, and you notice how much you'd have liked one.", "trust": {"noor": -10}, "flag": "noor_gone"}
+   ],
+   "body": ["hey. it's me", "you'll have worked it out by now. i'm at Havik. Nolan sits across from me. he told me everything, and we went to luma nord's attorneys with it. together", "i saw your name on those five invoices. i could have warned you. i thought about it for a whole evening. i had the mail finished. it said \"be careful\". i didn't send it", "i thought: you'd say that it was the correct thing to do. to report it. without talking to somebody first. that's how you do it, isn't it", {"if": {"flag": "wrotenoor"}, "text": "and then your mail came. the one about january. it was four months too late, and i've read it eleven times"}, {"if": {"flag": "angrynoor"}, "text": "and then your mail came. the angry one. so then i knew that i'd been right"}, "i've told the attorneys now that you only pressed the button. because it's true. i wanted you to know that", "Noor"]
+  },
+  {
+   "id": "jl-talk",
+   "app": "Chat",
+   "from": "dexter",
+   "pop": true,
+   "subject": "Version 1",
+   "needs": ["jl-chair"],
+   "if": {"flag": "talked"},
+   "body": ["(Dexter's back. He's lost weight. You've closed the door of your office. The page is lying on the table. He sees it, and doesn't pick it up.)", "Ah."],
+   "steps": {
+    "start": [
+     {"say": "You wrote it.", "reply": ["Yes. In March 2021. I was in a hurry.", "Every client had one rate. I even wrote down that somebody would have to think of it if that ever changed. And then it changed, and I'd forgotten. Nolan hadn't. He told me on the very same day."], "to": "two"},
+     {"say": "Why did you never say anything?", "reply": ["I said it to Callum. Straight away. I said that it was mine and that I could repair it. He said: leave it.", "And then they had Nolan in a room, and I was sitting at my desk, twelve metres away. I thought: I'll put that right tomorrow. It got harder every week. That isn't an excuse. It's only what happened."], "to": "two"}
+    ],
+    "two": [
+     {"say": "He lost his job, Dexter.", "reply": ["I know. I put a plant in the box. I've thought about that plant every single day."], "trust": {"dexter": 1}, "to": "three"},
+     {"say": "You could have told me. On the balcony, or in December.", "reply": ["I tried. Eleven times, I think. You always looked at me so kindly.", "It would've been easier if you'd been a bit less nice."], "trust": {"dexter": 3}, "to": "three"}
+    ],
+    "three": [
+     {"say": "What do you want to do?", "reply": ["I'd like to do it myself. Not by mail.", "Will you give me until the 31st? If I'm not there, you do it. That's all right. I mean that."], "trust": {"dexter": 4}, "flag": "hisweek", "to": "done"},
+     {"say": "I'm not going to lie for you.", "reply": ["No. I'd never ask you to.", "I'd like to do it myself. Give me until the 31st. If I'm not there, you do it."], "trust": {"dexter": 2}, "flag": "hisweek", "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "jl-nolan",
+   "app": "Mail",
+   "from": "nolan",
+   "subject": "From across the desk",
+   "needs": ["jl-chair", "jl-state"],
+   "choices": [
+    {"say": "\"What would you want, if you could choose?\"", "reply": "\"I don't want him to lose his job,\" he writes. \"I know what that's like. I'd only like somebody to say it out loud, once, in a room with people in it.\"", "trust": {"marit": 1}, "flag": "outloud"},
+    {"say": "\"Why didn't you say whose it was?\"", "reply": "\"Because he gave me socks,\" he writes. \"It's a stupid reason. It was the only one I had.\"", "trust": {"dexter": 1}, "flag": "socksreason"},
+    {"say": "\"I'm sorry, Nolan.\"", "reply": "\"You're the first one,\" he writes. \"No, that's not true. There's a mail without a subject from the seventh of August. It only has one word in it. I just never answered it.\"", "trust": {"marit": 1}, "flag": "firstsorry"}
+   ],
+   "body": ["Hello 907,", "I was user 19. Noor's told me so much about you that I'm nearly embarrassed. She's sitting across from me, pretending that she isn't reading along.", "So you've scrolled.", "I found it on a Thursday, in the evening. I told Dexter first, because it was his, and because I liked him. Then I told Callum. Three times. After a year I said that I'd ring the client myself. You know the rest. It was very quick.", "In room 2 they asked me if I'd got anything to say. I said that the report wasn't mine. Nobody asked whose it was. I could have said it anyway. I didn't. You see, everybody in this story's good at that.", "You don't have to do anything for me. I've got a desk, and cake.", "Nolan"]
+  },
+  {
+   "id": "jl-state",
+   "app": "Mail",
+   "from": "marit",
+   "subject": "Two years",
+   "main": true,
+   "needs": ["jl-chair"],
+   "file": "One number",
+   "brief": "On time means: shipped_at is not later than ship_by. All orders shipped between 1 August 2026 and 30 June 2028.",
+   "starter": "SELECT order_number, ship_by, shipped_at,\n       shipped_at <= ship_by AS on_time\nFROM orders\nWHERE shipped_at >= '2026-08-01' AND shipped_at < '2028-07-01'\nLIMIT 20;",
+   "trust": {"marit": 6, "bram": 4},
+   "asks": [
+    {"id": "jl-time", "days": 1, "ask": "What percentage left on time, since August 2026?", "field": "Percent", "kind": "percent", "sql": "SELECT ROUND(100.0 * AVG(shipped_at <= ship_by), 1) FROM orders WHERE shipped_at >= '2026-08-01' AND shipped_at < '2028-07-01'", "yes": "\"Oh,\" says Marit. She writes it on a piece of paper, and holds the paper for a while. \"I'm going to laminate that.\"", "no": "\"Really? Bram says that it's a different number. He had tears in his eyes, so I believe him.\"", "hints": ["on_time is 1 or 0. The average of that is exactly the share.", "100.0 * AVG(shipped_at <= ship_by), rounded to one decimal.", "SELECT ROUND(100.0 * AVG(shipped_at <= ship_by), 1) FROM orders WHERE shipped_at >= '2026-08-01' AND shipped_at < '2028-07-01';"], "label": "On time"}
+   ],
+   "done": "\"The website says 150 products again, by the way,\" says Marit. \"Hugo changed it back. He said that some things should stay.\"",
+   "body": ["Hi {name},", "For the board they want one number about us. Only one! I said: then it has to be a good one.", "In all the time that you've been here, since August 2026: what percentage of the orders left on time? Until the end of June. I know that you like decimals. You may have one.", "Do you remember your first week? You called it \"exact, and a bit rude\".", "Marit"]
+  },
+  {
+   "id": "jl-one",
+   "app": "Mail",
+   "from": "astrid",
+   "subject": "One language",
+   "main": true,
+   "needs": ["jl-chair"],
+   "file": "Make one out of two",
+   "brief": "The table north_orders. First see which ways of writing there are. Then translate them all into one: with CASE WHEN, or with a list. 1 lb is 0.4536 kg, and 1000 g is 1 kg.",
+   "starter": "SELECT country, unit, COUNT(*) AS orders\nFROM north_orders\nGROUP BY country, unit\nORDER BY country;",
+   "trust": {"marit": 3, "priya": 2},
+   "asks": [
+    {"id": "jl-o1", "days": 1, "ask": "How many of the 300 orders went to Belgium, no matter how it's written?", "field": "Number", "kind": "int", "sql": "SELECT COUNT(*) FROM north_orders WHERE country IN ('BE', 'Belgium', 'Belgie', 'BEL', 'belgium')", "yes": "\"So many! In our report it says that Belgium is our smallest country. It was only our most creative one.\"", "no": "\"I think that there's one more way of writing it.\"", "hints": ["Have a look at all the different countries first: SELECT DISTINCT country.", "There are five ways for Belgium. One has a small letter.", "SELECT COUNT(*) FROM north_orders WHERE country IN ('BE', 'Belgium', 'Belgie', 'BEL', 'belgium');"], "label": "To Belgium"},
+    {"id": "jl-o2", "days": 2, "ask": "And how heavy are all 300 together, in kilos? One decimal.", "field": "Kilos", "kind": "percent", "sql": "SELECT ROUND(SUM(CASE unit WHEN 'g' THEN weight / 1000.0 WHEN 'lb' THEN weight * 0.4536 ELSE weight END), 1) FROM north_orders", "yes": "\"In our books it says more than three hundred tons,\" writes Astrid. \"We've been paying for those trucks. I have to make a phone call.\"", "no": "\"Have the pounds been turned into kilos as well?\"", "hints": ["Every line needs its own sum, depending on the unit.", "CASE unit WHEN 'g' THEN weight / 1000.0 WHEN 'lb' THEN weight * 0.4536 ELSE weight END", "SELECT ROUND(SUM(CASE unit WHEN 'g' THEN weight / 1000.0 WHEN 'lb' THEN weight * 0.4536 ELSE weight END), 1) FROM north_orders;"], "label": "All together, in kilos"},
+    {"id": "jl-o3", "days": 0, "ask": "And what do we write into the new handbook, on page 1?", "kind": "choice", "options": [{"say": "Everybody writes it their own way, and we translate it every month", "no": "\"That's what we've got now,\" writes Astrid. \"I'm the translation.\""}, {"say": "Two letters for a country, kilos for a weight, and the form doesn't accept anything else", "right": true}, {"say": "South-East's way, because we're right", "no": "\"That's what our side says too,\" writes Astrid. \"Only the other way round.\""}], "yes": "\"The form doesn't accept anything else,\" she repeats. \"That's the most beautiful sentence I've ever read in a handbook.\"", "hints": ["Where's the best place to stop a mistake?", "At the front door. Not in the report.", "SELECT 'BE, kg';"], "label": "Page 1"}
+   ],
+   "done": "The handbook has one page. It's hanging in {branch}, up north, and next to every keyboard in between. Under it somebody's written in pencil: \"What about Bram's capitals?\" And below that, in capitals: \"THEY ARE THE STANDARD.\"",
+   "body": ["Dear {name},", "We've been one company for a while now, on paper. In the tables we're two. You write BE. We write Belgium, Belgie, BEL, and on Fridays belgium, with a small b.", "And our weights! Kilos, grams, and pounds, because in 2019 we had somebody from Ohio. On Tuesday the system thought that a teapot weighed four tons.", "I've been asked to standardise it. That's a nice word for: somebody has to decide, and then nobody's happy. I've put 300 of our orders into a table for you. Will you do it with me?", "Astrid"]
+  },
+  {
+   "id": "jl-line",
+   "app": "Mail",
+   "from": "sander",
+   "subject": "ONE LINE FOR TWO YEARS!!",
+   "main": true,
+   "needs": ["jl-chair"],
+   "file": "Draw two years",
+   "brief": "Shipped orders per month, from August 2026 to June 2028. As a line on a board.",
+   "starter": "SELECT strftime('%Y-%m', shipped_at) AS month, COUNT(*) AS orders\nFROM orders\nWHERE shipped_at IS NOT NULL\nGROUP BY month;",
+   "trust": {"sander": 6},
+   "asks": [
+    {"id": "jl-two", "days": 1, "ask": "Shipped orders per month, from August 2026 up to and including June 2028.", "field": "Number", "kind": "board", "sql": "SELECT strftime('%Y-%m', shipped_at) AS month, COUNT(*) AS orders FROM orders WHERE shipped_at >= '2026-08-01' AND shipped_at < '2028-07-01' GROUP BY month ORDER BY month", "yes": "\"You can see everything in it! There's Black Friday! There's the other Black Friday!! There's the strike! That's US!\"", "no": "\"Is that from August 2026 to June 2028?\"", "hints": ["WHERE shipped_at >= '2026-08-01' AND shipped_at < '2028-07-01'", "One line per month, sorted.", "SELECT strftime('%Y-%m', shipped_at) AS month, COUNT(*) AS orders FROM orders WHERE shipped_at >= '2026-08-01' AND shipped_at < '2028-07-01' GROUP BY month ORDER BY month;"], "title": "Two years", "chart": "line", "shape": "Two years are a line. You can see it go up.", "label": "The line"}
+   ],
+   "done": "\"I've got no more questions,\" writes Sander. There isn't a single exclamation mark in it. You read it twice, and then you go and see if he's all right. He's crying a bit. He says it's the graph.",
+   "body": ["Hi hi!", "I'm allowed to show ONE picture to the board! I want all of us in it! Every order we've shipped since you started, per month!", "As a line! It can be in any colour! (Blue.)", "Sander"]
+  },
+  {
+   "id": "jl-code",
+   "app": "Mail",
+   "from": "intern",
+   "subject": "I've made something for you",
+   "main": true,
+   "needs": ["jl-state", "jl-line"],
+   "python": true,
+   "file": "Open the present",
+   "brief": "It's a list of numbers. 1 is a, 2 is b, and so on. 0 is a space. chr() turns a number into a letter: chr(97) is 'a'.",
+   "starter": "codes = [25, 15, 21, 0, 18, 5, 1, 4, 0, 5, 22, 5, 18, 25, 20, 8]\ncodes += [9, 14, 7, 0, 20, 15, 0, 20, 8, 5, 0, 5, 14, 4]\n\n# 1 is a, 2 is b, 3 is c. 0 is a space. chr(97) gives you 'a'\n\nprint(chr(97))\n",
+   "trust": {"intern": 8},
+   "asks": [
+    {"id": "jl-secret", "days": 1, "ask": "What does it say?", "field": "The message", "kind": "text", "sql": "SELECT 'you read everything to the end'", "yes": "{intern} has been standing behind you the whole time.", "no": "\"Nearly! Don't forget the spaces.\"", "hints": ["Go through codes with a loop. For every n: chr(n + 96).", "If n is 0, take a space instead. ''.join(...) glues letters together.", "print(''.join(' ' if n == 0 else chr(n + 96) for n in codes))"], "py": "codes = [25, 15, 21, 0, 18, 5, 1, 4, 0, 5, 22, 5, 18, 25, 20, 8]\ncodes += [9, 14, 7, 0, 20, 15, 0, 20, 8, 5, 0, 5, 14, 4]\n\n# 1 is a, 2 is b, 3 is c. 0 is a space. chr(97) gives you 'a'\nprint(''.join(' ' if n == 0 else chr(n + 96) for n in codes))", "label": "It says"}
+   ],
+   "done": "\"I thought about it for a long time,\" says {intern}. \"I even asked Noor.\" You look up. \"She writes to me sometimes,\" says {intern}, and turns red. \"First it was 'thank you'. But everybody writes that.\"",
+   "body": ["Hi {name},", "It's been two years, almost. Everybody was allowed to put something into a box for you. I've put in a program that isn't finished. You always say: don't just fix it, let them find it.", "I hope that you like it. It isn't very difficult. It's only true.", "{intern}"]
+  },
+  {
+   "id": "jl-other",
+   "app": "Mail",
+   "from": "facilities",
+   "subject": "A visitor with a very white smile",
+   "needs": ["jl-state"],
+   "choices": [
+    {"say": "Show him round", "reply": "He says \"exciting\" about everything: the cold store, the soup, the puddle. When Pallet sits down on his shoe, he says \"exciting\" as well, but with a different face.", "trust": {"marit": 1, "bram": 1}, "flag": "exciting"},
+    {"say": "Leave him to Bram", "reply": "Bram shows him the conveyor belt, and explains for an hour and a half how you know that it's happy. Afterwards the man with the teeth sits in his car for quite a while before he drives off.", "trust": {"bram": 4}, "flag": "teethbelt"},
+    {"say": "Look after the plant", "reply": "You carry it over to your own office before he gets there. It gets half a cup. It's a good plant. It can't help it.", "trust": {"dexter": 3}, "flag": "plant"}
+   ],
+   "body": ["Dear {name},", "There's somebody in the reception who's come to look at Callum's old office. He says that he's \"also in the race\". He's from outside. He has very white teeth. He asked if the plant's included.", "He called me \"team\". There's only one of me.", "Facilities"]
+  },
+  {
+   "id": "jl-case",
+   "app": "Mail",
+   "from": "julien",
+   "subject": "The last one before the summer ({left_order})",
+   "facts": true,
+   "needs": ["jl-chair"],
+   "file": "Check the log",
+   "brief": "Order {left_order}, {left_qty} x {left_sku}.",
+   "starter": "SELECT *\nFROM v_transactions\nWHERE sku = '{left_sku}'\nORDER BY transaction_at DESC\nLIMIT 20;",
+   "trust": {"marit": 1},
+   "asks": [
+    {"id": "jl-case-right", "days": 0, "ask": "Was it left behind?", "kind": "choice", "options": [{"say": "Yes, it was left behind", "right": true}, {"say": "No, everything was in the box", "no": "\"Oh dear. Then I'll have to write a long mail with one foot in the sand.\""}], "yes": "\"I can hear the sea already.\"", "hints": ["What came in after the order went out?", "An ADJUST, same product, same quantity, a few days later.", "SELECT transaction_at, transaction_type, quantity, to_location FROM v_transactions WHERE sku = '{left_sku}' AND transaction_type = 'ADJUST' ORDER BY transaction_at DESC;"], "check": {"sql": "SELECT COUNT(*) > 0 FROM v_transactions t JOIN v_order_lines ol USING (sku) WHERE ol.order_number = '{left_order}' AND t.sku = '{left_sku}' AND t.transaction_type = 'ADJUST' AND t.to_location IS NOT NULL AND t.quantity = ol.qty_picked AND t.transaction_at > ol.shipped_at", "is": true}, "label": "Was it left behind?"},
+    {"id": "jl-case-refund", "days": 1, "ask": "How much is the refund, in euros?", "field": "Amount", "kind": "money", "sql": "SELECT ROUND(qty_ordered * unit_price, 2) FROM v_order_lines WHERE order_number = '{left_order}' AND sku = '{left_sku}'", "yes": "\"Empty inbox! See you in August. Whoever you'll be by then.\"", "no": "\"I've got something else here. Have another look, I've still got ten minutes.\"", "hints": ["What does one piece cost on the order line?", "Times {left_qty}.", "SELECT qty_ordered * unit_price FROM v_order_lines WHERE order_number = '{left_order}' AND sku = '{left_sku}';"], "label": "Refund, in euros"}
+   ],
+   "done": "\"Out of office: Julien is on a beach. If it's urgent, ask Mo.\"",
+   "taken": "Dear Julien, this is Mo. It was left behind, the amount is attached. I'm going to do your refunds from now on. I've asked, and I'm allowed to.",
+   "takenBy": "intern",
+   "body": ["Hi,", "I'm going to the sea again. Same beach, same chair. This is the last one in my inbox: {left_customer}, order {left_order}, {left_qty} x {left_name} ({left_sku}). Left behind? How much?", "I've heard that you may become the boss of everything. Then who's going to do my refunds?", "Julien", {"if": {"flag": "selfrefund"}, "text": "P.S. Your portal has paid back 41 of these by itself this month. This one came by phone. He doesn't believe in buttons."}]
+  },
+  {
+   "id": "jl-help",
+   "app": "Chat",
+   "from": "intern",
+   "pop": true,
+   "subject": "Who does the refunds",
+   "needs": ["read:jl-case"],
+   "helps": "jl-case",
+   "body": ["If you're going to be CTO, somebody has to do Julien. Mo has asked if he can have him. As if he were a cat."],
+   "steps": {
+    "start": [
+     {"say": "Mo can have him.", "reply": ["I'll tell him. He's going to be so careful with him."], "trust": {"intern": 4}, "solves": "jl-case", "to": "done"},
+     {"say": "One last time, I'll do it myself.", "reply": ["That's what I told Mo. He understands. He'll watch."], "trust": {"intern": 3}, "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "jl-list",
+   "app": "Mail",
+   "from": "everyone",
+   "subject": "Everybody: a box",
+   "needs": ["jl-line"],
+   "choices": [
+    {"say": "\"I've seen nothing.\"", "reply": "Forty-two thumbs up. For the rest of the week everybody stops talking whenever you walk into a room, and looks at the ceiling. They're terrible at it. You love them.", "trust": {"marit": 2, "bram": 2, "priya": 2, "noor": 2}, "flag": "seennothing"},
+    {"say": "\"What box?\"", "reply": "\"GOOD,\" writes Bram. \"SAY IT LIKE THAT ALL WEEK.\"", "trust": {"bram": 4}, "flag": "seennothing"},
+    {"say": "Remove yourself from the list", "reply": "It doesn't work. It has never worked. You laugh so loudly that Marit comes to see what's going on.", "trust": {"marit": 3, "noor": 1}, "flag": "neverworks"}
+   ],
+   "body": ["<b>Hugo:</b> This thread's secret. {name} isn't on it. We're collecting something for a box.", "<b>Mila:</b> Hugo. You've added everybody.", "<b>Hugo:</b> Oh.", "<b>Bram:</b> {name}. YOU HAVE SEEN NOTHING.", "<b>Priya:</b> I've put something in the box as well. It isn't a biscuit. It's nearly a biscuit."]
+  },
+  {
+   "id": "jl-pack",
+   "app": "Chat",
+   "from": "bram",
+   "pop": true,
+   "subject": "ONE MORE TIME",
+   "needs": ["jl-list"],
+   "file": "Pack with Bram",
+   "rules": ["OVER 20 KG: IRONROUTE", "EXPRESS: QUICKFOLD", "UNDER 1 KG: BLUEBARROW", "ALL THE REST: PARCELWING"],
+   "game": {"n": 25, "seconds": 50, "need": 20},
+   "trust": {"bram": 8},
+   "win": "\"IN YOUR FIRST NOVEMBER YOU HAD FOURTEEN. I WROTE IT DOWN. I WRITE EVERYTHING DOWN.\"",
+   "lose": "\"IT DOESN'T MATTER. YOU CAME DOWN.\"",
+   "body": ["IF YOU GO UP THERE, YOU WON'T COME DOWN HERE SO OFTEN. THEY NEVER DO.", "SO. ONE MORE TIME. LIKE IN THE BEGINNING."]
+  },
+  {
+   "id": "jl-question",
+   "app": "Mail",
+   "from": "ines",
+   "subject": "Come in",
+   "main": true,
+   "crisis": true,
+   "snapshot": 2,
+   "minutes": 15,
+   "needs": ["jl-state", "jl-line", "jl-code", "jl-one"],
+   "clock": "The board is waiting",
+   "hush": "Twelve people are looking at the door.",
+   "bonus": "you were on time for the board",
+   "good": [{"if": {"flag": "silent"}, "text": "\"Thank you. That was all\""}, {"text": "You've said it out loud"}],
+   "bad": [{"if": {"flag": "silent"}, "text": "\"Thank you. That was all\""}, {"text": "You've said it out loud"}],
+   "call": "It's a long table. There are twelve people, and a plate of sandwiches that nobody has touched. Ines Duarte is sitting on the left. There's one empty chair next to yours.",
+   "friends": {"noor": "Noor's sent you a photo. She and Nolan are sitting at one desk, with their thumbs up. Below it says: \"two tables, one thing they both know\".", "dexter": "This morning Dexter had put a cup of coffee on your desk. It was still hot. For once.", "bram": "Bram has ironed his shirt, and is standing in the corridor. He doesn't say why.", "priya": "Priya has given you a pencil. \"For feelings,\" she said."},
+   "brief": "Two numbers for the board. And then the question.",
+   "starter": "SELECT COUNT(*) AS orders\nFROM orders\nWHERE shipped_at >= '2026-08-01';",
+   "trust": {"marit": 5},
+   "asks": [
+    {"id": "jl-x1", "days": 0, "ask": "\"How many orders have left this building since you've been here?\" Since 1 August 2026, until this morning.", "field": "Orders", "kind": "int", "sql": "SELECT COUNT(*) FROM orders WHERE shipped_at >= '2026-08-01'", "yes": "Somebody whistles softly through their teeth.", "no": "\"I have a different number in front of me.\"", "hints": ["Everything with a shipped_at since 1 August 2026.", "COUNT(*).", "SELECT COUNT(*) FROM orders WHERE shipped_at >= '2026-08-01';"]},
+    {"id": "jl-x2", "days": 0, "ask": "\"And how much did this building charge too much, with that report?\"", "field": "Euros", "kind": "money", "sql": "SELECT ROUND(SUM(i.amount - i.places_used * 30 * r.storage_rate), 2) FROM invoices i JOIN client_rates r ON r.client_id = i.client_id AND i.period || '-01' >= r.valid_from AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to) WHERE i.report_name = 'storage_invoice_FINAL_2'", "yes": "You know that number by heart.", "no": "\"That isn't what the auditors wrote.\"", "hints": ["You've worked it out in December, and in March.", "Join on the dates, only FINAL_2.", "SELECT ROUND(SUM(i.amount - i.places_used * 30 * r.storage_rate), 2) FROM invoices i JOIN client_rates r ON r.client_id = i.client_id AND i.period || '-01' >= r.valid_from AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to) WHERE i.report_name = 'storage_invoice_FINAL_2';"]},
+    {"id": "jl-x3", "days": 0, "ask": "The chairwoman takes off her glasses. \"Is there anything else that we should know?\"", "kind": "choice", "options": [{"say": "\"Yes. It wasn't Nolan's join. Dexter Lindgren wrote it, in March 2021.\"", "right": true, "trust": {"dexter": -20, "priya": 4}, "flag": "board_told", "yes": "It's very quiet. You hear your own voice in the room for a while after you've finished."}, {"say": "\"Yes. And somebody's waiting outside who'd like to tell you himself.\"", "right": true, "trust": {"dexter": 10, "marit": 4, "bram": 3}, "flag": "dexter_told", "yes": "The door opens. He's wearing a tie. He sits down on the empty chair, next to you, very straight.", "if": {"flag": "talked", "trust": ["dexter", 150]}}, {"say": "\"Yes. He'd wanted to tell you himself.\" You look at the empty chair", "right": true, "trust": {"marit": 2}, "flag": "dexter_letter", "yes": "The chair stays empty. Then Ines Duarte puts an envelope on the table. \"It was on my desk this morning,\" she says. \"It's from him.\"", "if": {"flag": "talked", "less": ["dexter", 150]}}, {"say": "\"Yes. But somebody has to hear it from me first. Give me until tomorrow.\"", "right": true, "trust": {"dexter": 8, "marit": 3}, "flag": "dexter_told", "yes": "\"Until nine o'clock,\" says the chairwoman.", "if": {"not": "talked"}}, {"say": "\"No.\"", "right": true, "trust": {"priya": -3}, "flag": "silent", "yes": "It's one word. You've sent it before, on a form."}], "yes": "Twelve people are looking at you.", "hints": ["Everybody in this story once waited for a better moment.", "There isn't one.", "SELECT 'what you can live with';"]}
+   ],
+   "made": [{"if": {"flag": "board_told"}, "text": "They ask you three questions, and you answer all three. Nobody raises their voice. After ten minutes the chairwoman puts her glasses back on. \"You could have left that out,\" she says. \"Nobody would ever have known.\" \"Somebody always scrolls,\" you say. Outside in the corridor Dexter's coming towards you, with two cups. He looks at your face, and stops. He nods. He puts down one of the cups next to you, and goes to get his jacket."}, {"if": {"flag": "talked", "not": ["silent", "dexter_letter"]}, "text": "\"In March 2021 I was in a hurry,\" says Dexter. It takes him four minutes. He doesn't leave anything out: not the join, not Nolan, not the box with the plant in it, not the two years in which he said nothing. His voice is very calm. Only his hands aren't. When he's finished, nobody says anything. Then he looks at you, and you see what he must have looked like before all of this. \"I'm sorry,\" he says to the room. And then, more quietly, only to you: \"It wasn't even that hard.\""}, {"if": {"flag": "dexter_letter"}, "text": "Ines reads out the letter. It's one page long, and nothing has been left out: not the join, not Nolan, not the box with the plant in it. \"I'd wanted to be there,\" it says at the end. \"I've been standing in front of that door since eight. I'm sorry. I'm better on paper.\" When you come out the corridor's empty. There's a cup of coffee standing on the floor next to the door. It's still warm."}, {"if": {"flag": "dexter_told"}, "text": "You find him behind the server room. You show him the page, and he doesn't have to read it. \"Tomorrow, at nine,\" you say. \"You or me.\" The next morning he's standing outside the door at half past eight, in a tie. He goes in alone. It takes four minutes, and he doesn't leave anything out. When he comes out again he sits down next to you on the bench. \"It wasn't even that hard,\" he says. \"That's the terrible thing about it.\""}, {"text": "\"Good,\" says the chairwoman. \"Then that's everything.\" Twelve people get up, and suddenly everybody's hungry. In the evening there's a mail. The board has chosen somebody from outside. He has a very white smile. \"Your answer was a bit short,\" writes Ines Duarte. When you come out of your office Dexter's standing there. He's understood right away. He doesn't say thank you. He says: \"You shouldn't have done that.\" And he looks as if you've given him something very heavy."}],
+   "missed": [{"if": {"flag": "silent"}, "text": "It took too long, and it was a short answer in the end. In the evening there's a mail. The board has chosen somebody from outside. He has a very white smile. When you come out of your office Dexter's standing there. He's understood right away. He doesn't say thank you. He says: \"You shouldn't have done that.\" And he looks as if you've given him something very heavy."}, {"if": {"flag": "board_told"}, "text": "It took you a long time to say it, and nobody interrupted you. In the end the chairwoman puts her glasses back on. \"You could have left that out,\" she says. \"Nobody would ever have known.\" \"Somebody always scrolls,\" you say. Outside in the corridor Dexter's coming towards you, with two cups. He looks at your face, and stops. He nods. He puts down one of the cups next to you, and goes to get his jacket."}, {"if": {"flag": "dexter_letter"}, "text": "It gets late. Then Ines reads out the letter. It's one page long, and nothing has been left out: not the join, not Nolan, not the box with the plant in it. \"I'd wanted to be there,\" it says at the end. \"I'm sorry. I'm better on paper.\" When you come out the corridor's empty. There's a cup of coffee standing on the floor next to the door. It's gone cold."}, {"text": "It gets late, but nobody leaves. In the end it's Dexter who tells them, himself, in a tie. It takes him four minutes, and he doesn't leave anything out: not the join, not Nolan, not the box with the plant in it, not the two years in which he said nothing. When he comes out again he sits down next to you on the bench. \"It wasn't even that hard,\" he says. \"That's the terrible thing about it.\""}],
+   "body": ["They're ready for you.", "I. Duarte"]
+  }
+ ],
+ "photos": {"marit": "marit.jpg", "callum": "callum.jpg", "dexter": "dexter.jpg", "noor": "noor.jpg", "priya": "priya.jpg", "sander": "sander.jpg", "pallet": "pallet.jpg", "astrid": "astrid.jpg", "femke": "femke.jpg", "ines": "ines.jpg", "ingrid": "ingrid.jpg", "julien": "julien.jpg", "vos": "vos.jpg", "nolan": "nolan.jpg", "yusuf": "yusuf.jpg"},
+ "gifts": {"plant": "A plant, from Noor", "coffee": "Good coffee, from Priya", "bowl": "A bowl for the cat, from Facilities", "headphones": "Headphones like Dexter's. Nothing is playing", "socks": "Wool socks. Nobody can see them, but you know", "slippers": "Slippers, from somebody who might be Kevin", "present": "A present that everybody signed", "card": "A card with a cat on it: \"Best colleague I've had in years. Don't tell the cat. D.\"", "gnome": "A gnome. He looks worried", "drawing": "A drawing by Mats (7): a warehouse with a heart on the roof", "cardboard": "A cardboard badge with glitter. It opens hearts", "valentine": "A card without a sender: \"Your joins are always right.\"", "box": "A box that says N. Blom, with a yellow note in it", "bread": "A bread, slightly burnt, from Kevin", "rose": "A rose in a glass of water. B-01-0003, reason: friend", "snake": "A very small wooden snake, from Dexter. It doesn't bite", "napkin": "A napkin: two tables, one thing they both know", "lunchbox": "A lunchbox with a diplodocus, from your mum", "cape": "A photo of you in a cape, from Aunt Rita", "triangle": "A triangle, from the band", "horn": "A horn that moos", "basket": "A lilac basket, from Bram's mother", "wrap": "A piece of bubble wrap, slept on once", "curtains": "Curtains with dinosaurs"},
+ "night": {"date": "2028-08-01", "time": "02:00", "from": "report-server", "subject": "Job finished", "body": ["report: storage_invoice_FINAL_2", "started by: nblom (user 19)", "status: OK", "sent to: 1 client"], "line": [{"if": {"flag": "silent"}, "text": "You're the only one now who knows it and says nothing. No. There are two of you."}, {"text": "Everybody knows it now. Nobody has told the report."}]},
+ "end": [{"if": {"flag": "board_told"}, "date": "2028-08-01", "time": "08:42", "from": "marit", "text": "He was here very early. His desk is empty. He's left the headphones.", "think": ""}, {"if": {"flag": "dexter_letter"}, "date": "2028-08-01", "time": "08:42", "from": "marit", "text": "He's packing his things. He asked me if there was a box. I said that we don't do that any more.", "think": ""}, {"if": {"flag": "dexter_told"}, "date": "2028-08-01", "time": "08:42", "from": "dexter", "text": "Good morning. I slept. Nine hours. I'd forgotten that you can do that.", "think": ""}, {"date": "2028-08-01", "time": "08:42", "from": "facilities", "text": "Dear {name}, the new CTO has arrived. He says 'exciting'. He'd like the plant back.", "think": ""}],
+ "urgent": {"bonus": 25, "five": "Five minutes left for {who}. Shall I take it from here?", "one": "One minute. I have my fingers on the keyboard.", "offer": "I can finish this one for you. No drama. But the client will remember who solved it, and it won't be you.", "early": "Got it. Good that you said something in time. That's worth more than you think.", "out": "Time's up, so I've sent the answer myself. The client is fine. HR counts these, I'm afraid. Next time, shout a little earlier."},
+ "promotion": [{"if": {"not": "silent"}, "role": "CTO", "text": "From August: €12,000 a month. Two years ago you were asked how many products we store, and you were wrong by one.", "button": "Put on your last badge"}],
+ "boards": true
+}

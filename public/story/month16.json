@@ -1,0 +1,245 @@
+{
+ "month": 16,
+ "name": "December",
+ "role": "Platform Manager",
+ "days": [486, 515],
+ "payday": "2027-12-30",
+ "workdays": 19,
+ "salary": 5600,
+ "calendar": ["2027-12-01", "2027-12-02", "2027-12-03", "2027-12-06", "2027-12-07", "2027-12-08", "2027-12-09", "2027-12-10", "2027-12-13", "2027-12-14", "2027-12-15", "2027-12-16", "2027-12-17", "2027-12-20", "2027-12-21", "2027-12-22", "2027-12-23", "2027-12-27", "2027-12-28", "2027-12-29"],
+ "people": {"marit": "Marit Okafor, Operations", "dexter": "Dexter Lindgren, Senior Analyst", "bram": "Bram Visser, Floor", "noor": "Noor Haddad, Analyst", "priya": "Priya Raman, Finance", "sander": "Sander de Wit, Sales", "facilities": "Facilities", "kevin": "Kevin, Normaal Brood", "everyone": "All staff (43 people)", "hr": "Human Resources, South-East", "milo": "Milo Brandt, milo.brandt@oat-and-anchor-foods.example.com", "femke": "Femke Aalders, femke.aalders@casa-morrow.example.com", "julien": "Julien Carpentier, julien.carpentier@verdel-cleaning.example.com", "ingrid": "Ingrid Solberg, ingrid.solberg@luma-nord-electronics.example.com", "boss": "Rutger van den Berg, Sales Director", "yusuf": "Yusuf Demir, IT", "callum": "Callum Reid, CTO", "canteen": "The canteen", "vos": "Margaret Vos, External Auditor", "pallet": "Pallet, Pest Control", "gerda": "Gerda Blume, gerda@gerdas-garden.example.com", "tilda": "Tilda Roos, tilda.roos@oat-and-anchor-foods.example.com", "henrik": "Henrik Dahl, henrik.dahl@luma-nord-electronics.example.com", "claes": "P. Claes, Food Safety Agency", "ines": "Ines Duarte, VP Operations", "intern": "Your intern, Junior Analyst", "astrid": "Astrid Holm, Norrgate Group"},
+ "items": [
+  {
+   "id": "dc-hello",
+   "app": "Chat",
+   "from": "dexter",
+   "pop": true,
+   "subject": "December again",
+   "body": ["Good morning. There are two gnomes on the reception desk this year. I didn't ask.", "The count is on the 29th. Last year we were a few pieces short, and everybody was so proud."],
+   "steps": {
+    "start": [
+     {"say": "You said you'd tell me the rest.", "reply": ["I did. I will. With pizza, on the night of the count. It's easier when there's something to do with your hands."], "trust": {"dexter": 2}, "to": "two"},
+     {"say": "What if it's exactly right this year?", "reply": ["Then nobody will believe us.", "Something that is right makes people nervous here. I've noticed that."], "trust": {"dexter": 2}, "to": "two"}
+    ],
+    "two": [
+     {"say": "I'm bringing the pizza. No pineapple.", "reply": ["Thank you.", "One with pineapple. For me. I've never told anybody that."], "trust": {"dexter": 5}, "flag": "pineapple", "to": "done"},
+     {"say": "Is it bad, the rest?", "reply": ["(Dexter is typing)", "It's big. That isn't the same thing. Perhaps it is."], "flag": "itsbig", "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "dc-quiet",
+   "app": "Mail",
+   "from": "marit",
+   "subject": "Counting, but smarter",
+   "main": true,
+   "needs": ["dc-hello"],
+   "file": "Find the quiet shelves",
+   "brief": "Places in inventory that don't appear in the log since 1 November 2027, neither as from_location nor as to_location.",
+   "starter": "SELECT transaction_at, transaction_type, from_location, to_location\nFROM transactions\nWHERE transaction_at >= '2027-11-01'\nLIMIT 20;",
+   "trust": {"marit": 4, "bram": 3},
+   "asks": [
+    {"id": "dc-still", "days": 3, "ask": "How many places with stock have been completely quiet since 1 November?", "field": "Number", "kind": "int", "sql": "SELECT COUNT(DISTINCT v.location_code) FROM inventory v WHERE v.location_code NOT IN (SELECT from_location FROM transactions WHERE from_location IS NOT NULL AND transaction_at >= '2027-11-01') AND v.location_code NOT IN (SELECT to_location FROM transactions WHERE to_location IS NOT NULL AND transaction_at >= '2027-11-01')", "yes": "\"So many! We're skipping all of those. I'm going to tell my bed.\"", "no": "\"Yusuf gets something else. Have you looked at both sides, in and out?\"", "hints": ["First the places with stock: DISTINCT location_code from inventory.", "Then take away the ones that are in from_location, and the ones in to_location. Careful: NOT IN goes wrong if there's a NULL in the list.", "SELECT COUNT(DISTINCT v.location_code) FROM inventory v WHERE v.location_code NOT IN (SELECT from_location FROM transactions WHERE from_location IS NOT NULL AND transaction_at >= '2027-11-01') AND v.location_code NOT IN (SELECT to_location FROM transactions WHERE to_location IS NOT NULL AND transaction_at >= '2027-11-01');"], "traps": [{"sql": "SELECT COUNT(DISTINCT v.location_code) FROM inventory v WHERE v.location_code NOT IN (SELECT from_location FROM transactions WHERE from_location IS NOT NULL AND transaction_at >= '2027-11-01')", "say": "\"And the ones where something was put away?\"", "may_match": true}], "label": "Shelves we can skip"}
+   ],
+   "done": "\"Bram doesn't trust it. He's going to look at every quiet shelf anyway. He calls it: visiting them.\"",
+   "body": ["Hi {name},", "Last year we counted until half past four in the morning. This year I'd like to be in bed at one. I'm getting married to my bed.", "Yusuf says: if nothing has moved on a shelf since the last time we looked, we don't have to look again. We went through all the shelves at the end of October. So how many places with stock on them have had no movement at all since 1 November? Nothing in, nothing out.", "Marit"]
+  },
+  {
+   "id": "dc-size",
+   "app": "Mail",
+   "from": "priya",
+   "subject": "Before the count",
+   "main": true,
+   "needs": ["dc-quiet"],
+   "file": "How big is it?",
+   "brief": "All invoices of storage_invoice_FINAL_2, all clients. The right amount is places_used x 30 x the rate that counted on the first day of that month.",
+   "starter": "SELECT i.client_id, i.period, i.places_used, i.amount, r.storage_rate, r.valid_from, r.valid_to\nFROM invoices i\nJOIN client_rates r ON r.client_id = i.client_id\nWHERE i.report_name = 'storage_invoice_FINAL_2'\nORDER BY i.client_id, i.period;",
+   "trust": {"priya": 7},
+   "asks": [
+    {"id": "dc-big", "days": 3, "ask": "How much too much did all clients of this building pay, all together?", "field": "Euros", "kind": "money", "sql": "SELECT ROUND(SUM(i.amount - i.places_used * 30 * r.storage_rate), 2) FROM invoices i JOIN client_rates r ON r.client_id = i.client_id AND i.period || '-01' >= r.valid_from AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to) WHERE i.report_name = 'storage_invoice_FINAL_2'", "yes": "She writes it on a piece of paper, and turns the paper over. After a while she turns it back.", "no": "\"I have something else. Is there exactly one rate for each month?\"", "hints": ["Join on the dates: i.period || '-01' has to lie between valid_from and valid_to.", "valid_to can be empty: AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to)", "SELECT ROUND(SUM(i.amount - i.places_used * 30 * r.storage_rate), 2) FROM invoices i JOIN client_rates r ON r.client_id = i.client_id AND i.period || '-01' >= r.valid_from AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to) WHERE i.report_name = 'storage_invoice_FINAL_2';"], "label": "Too much, in this building"}
+   ],
+   "done": "\"That's us,\" says Priya. \"One building.\" Neither of you says how many buildings there are. You both look at the map on the wall. There are little flags on it.",
+   "body": ["Dear {name},", {"if": {"flag": "deal"}, "text": "I know that you've promised Callum something. I haven't promised anybody anything."}, {"if": {"flag": "nodeal"}, "text": "I heard what you said to Callum. The wall is thin. I had to sit down for a moment, because I was so happy."}, "I'd like to know how big it is. Here, in this building. Everything that came out of storage_invoice_FINAL_2, since the very first line in that table: what they paid, minus what they should have paid.", "Be careful with the rates. Each month has its own. You know that better than anybody.", "Priya", {"if": {"flag": "checkedview"}, "text": "P.S. I've already tried it with v_checked_invoices. It took me one line. I still want to know if you get the same."}]
+  },
+  {
+   "id": "dc-dent",
+   "app": "Chat",
+   "from": "bram",
+   "pop": true,
+   "subject": "I HAVE TOUCHED YOUR CAR",
+   "needs": ["dc-size"],
+   "if": {"ride": ["lease", "sport"]},
+   "body": ["I HAVE TOUCHED YOUR CAR. WITH THE FORKLIFT. A LITTLE.", "IT IS NOW SHORTER. ON ONE SIDE. I WANTED TO SAY IT MYSELF."],
+   "steps": {
+    "start": [
+     {"say": "It's all right. I'll pay for it. (€600)", "reply": ["NO ONE HAS EVER DONE THAT FOR ME. I HAVE TO GO AND LOOK AT A SHELF NOW."], "money": -600, "trust": {"bram": 14}, "to": "done"},
+     {"say": "Let's share it. (€300)", "reply": ["GOOD. HALF YOU, HALF ME. THE LEFT HALF IS MINE."], "money": -300, "trust": {"bram": 7}, "to": "done"},
+     {"say": "I have to report this, Bram.", "reply": ["YES. THAT IS THE RULE. I WROTE THE RULE."], "trust": {"bram": -8, "marit": 1}, "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "dc-mats",
+   "app": "Mail",
+   "from": "femke",
+   "subject": "A letter from Mats (8)",
+   "facts": true,
+   "needs": ["dc-quiet"],
+   "file": "Find grandma's present",
+   "brief": "Order {left_order}, {left_qty} x {left_sku}. He isn't worried.",
+   "starter": "SELECT *\nFROM v_transactions\nWHERE sku = '{left_sku}'\nORDER BY transaction_at DESC\nLIMIT 20;",
+   "trust": {"marit": 4, "bram": 2},
+   "asks": [
+    {"id": "dc-mats-1", "days": 0, "ask": "Was grandma's present left behind?", "kind": "choice", "options": [{"say": "Yes, it's still here", "right": true}, {"say": "No, it was in the box", "no": "\"I can't write that to him. Please look again.\""}], "yes": "\"Oh, thank goodness.\"", "hints": ["What came back into the building after the order had left?", "An ADJUST, same product, same quantity.", "SELECT transaction_at, transaction_type, quantity, to_location FROM v_transactions WHERE sku = '{left_sku}' AND transaction_type = 'ADJUST' ORDER BY transaction_at DESC;"], "check": {"sql": "SELECT COUNT(*) > 0 FROM v_transactions t JOIN v_order_lines ol USING (sku) WHERE ol.order_number = '{left_order}' AND t.sku = '{left_sku}' AND t.transaction_type = 'ADJUST' AND t.to_location IS NOT NULL AND t.quantity = ol.qty_picked AND t.transaction_at > ol.shipped_at", "is": true}, "label": "Still here?"},
+    {"id": "dc-mats-2", "days": 1, "ask": "On which shelf was it put? Bram is already wearing his coat.", "field": "000-00-0000", "kind": "text", "sql": "SELECT to_location FROM v_transactions WHERE sku = '{left_sku}' AND transaction_type = 'ADJUST' AND to_location IS NOT NULL AND quantity = {left_qty} AND transaction_at > (SELECT shipped_at FROM v_order_lines WHERE order_number = '{left_order}' AND sku = '{left_sku}') ORDER BY transaction_at LIMIT 1", "yes": "\"BRAM HAS IT,\" writes Bram, from Femke's account. Nobody knows how he got there.", "no": "\"Bram is standing there, and there's nothing. Only a gnome.\"", "hints": ["The ADJUST has a to_location.", "That's where they put it.", "SELECT to_location, transaction_at FROM v_transactions WHERE sku = '{left_sku}' AND transaction_type = 'ADJUST' AND to_location IS NOT NULL ORDER BY transaction_at DESC;"], "label": "The shelf"}
+   ],
+   "done": "Bram drives there himself, two hours each way. He comes back with a drawing for you. It's a big building, with a tiny person at every window. One of them has your hair.",
+   "taken": "dear Mats, this is Noor. we found it, it was still with us and it was fine. Bram is bringing it himself. he has a big car and a loud voice but he's nice. say hi to your grandma. you were right not to be worried",
+   "takenBy": "noor",
+   "body": ["Good morning {name},", "Look who has written again.", "<q>Dear people of the boxes. I am 8 now. Last year you found my present. This year it is for my grandma. It is {left_qty} x {left_name}. It is not there. I am not worried because I know you.</q>", "Order {left_order}, {left_sku}, on the name of {left_customer}. I'm a bit worried, because he isn't.", "Femke"]
+  },
+  {
+   "id": "dc-vos",
+   "app": "Mail",
+   "from": "vos",
+   "subject": "I'm back",
+   "main": true,
+   "needs": ["dc-quiet"],
+   "python": true,
+   "file": "Repeat after me",
+   "brief": "The same question eleven times, once per month. That's what a loop is for. late('2027-01') gives you the percentage of one month.",
+   "starter": "months = [f'2027-{m:02d}' for m in range(1, 12)]\n\ndef late(month):\n    sent, too_late = ask(f'''SELECT COUNT(*), SUM(shipped_at > ship_by) FROM orders\n                             WHERE strftime('%Y-%m', shipped_at) = '{month}' ''')[0]\n    return round(100 * too_late / sent, 3)\n\nprint(late('2027-01'))\n\n# now for every month in months, and which one is the highest?\n",
+   "trust": {"priya": 2},
+   "asks": [
+    {"id": "dc-worst", "days": 2, "ask": "In which month did the biggest share of orders leave too late? Like 2027-03.", "field": "2027-00", "kind": "text", "sql": "SELECT strftime('%Y-%m', shipped_at) FROM orders WHERE shipped_at >= '2027-01-01' AND shipped_at < '2027-12-01' GROUP BY 1 ORDER BY AVG(shipped_at > ship_by) DESC LIMIT 1", "yes": "\"Thank you. My assistant had that one too, but he also had 'Thursday'.\"", "no": "\"No. That was a rather good month.\"", "hints": ["for m in months: print(m, late(m)) shows all of them.", "max(months, key=late) finds the month with the highest value.", "print(max(months, key=late))"], "py": "months = [f'2027-{m:02d}' for m in range(1, 12)]\n\ndef late(month):\n    sent, too_late = ask(f'''SELECT COUNT(*), SUM(shipped_at > ship_by) FROM orders\n                             WHERE strftime('%Y-%m', shipped_at) = '{month}' ''')[0]\n    return round(100 * too_late / sent, 3)\nprint(max(months, key=late))", "label": "The worst month"}
+   ],
+   "done": "\"Good,\" says Ms Vos. She closes her folder, and doesn't get up. \"If there's something you want to tell me one day,\" she says, \"you don't need a form for it.\"",
+   "body": ["Good morning,", "Same time, same question: where does this number come from? This year I'm also asking on behalf of Norrgate. They've sent me a form with a sunrise on it.", {"if": {"flag": "vos_told"}, "text": "Last year you told me something that wasn't about stock. I wrote it down. I've been thinking about it for a year."}, {"if": {"not": "vos_told"}, "text": "Last year I had the feeling that you wanted to tell me something that wasn't about stock. I wrote that down too. I write down feelings, but in pencil."}, "For the file: in which month of this year did the most orders leave too late, as a percentage? January to November. My assistant did it by hand and had to lie down.", "M. Vos"]
+  },
+  {
+   "id": "dc-noor",
+   "app": "Chat",
+   "from": "noor",
+   "pop": true,
+   "subject": "party",
+   "needs": ["dc-size"],
+   "body": ["marit asked me to organise the party. ME. last year i sat behind the tree", "i've made a list of people who don't like parties so they can have their own party behind the tree"],
+   "steps": {
+    "start": [
+     {"say": "Am I on the list?", "reply": ["you're on both"], "trust": {"noor": 4}, "to": "two"},
+     {"say": "Who's on it?", "reply": ["me. Priya. Yusuf. Hugo. Dexter from ten o'clock on. there's a waiting list"], "trust": {"noor": 3}, "to": "two"}
+    ],
+    "two": [
+     {"say": "That's the best idea anybody's had all year.", "reply": ["there's going to be a small lamp and no music", "Hugo is bringing cards"], "trust": {"noor": 5}, "flag": "treeparty", "to": "done"},
+     {"if": {"flag": "compete"}, "say": "I'm glad you're still here, Noor.", "reply": ["i thought about leaving in april. you didn't know that", "then somebody put soup on my desk. was that you"], "trust": {"noor": 4}, "flag": "almostleft", "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "dc-tree",
+   "app": "Mail",
+   "from": "facilities",
+   "subject": "Behind the tree",
+   "needs": ["dc-noor"],
+   "choices": [
+    {"say": "\"Why did you go?\"", "reply": "\"Because I'd laughed as well,\" he says. Hugo puts down a card and says \"Unsubscribe\". It turns out that he's won.", "trust": {"dexter": 4}, "flag": "laughedtoo"},
+    {"say": "Deal him some cards", "reply": "He looks at them. \"What are the rules?\" \"Nobody knows,\" says Priya. \"It's very restful.\" He stays until one o'clock.", "trust": {"dexter": 4, "priya": 3, "noor": 2}, "flag": "stayed"},
+    {"say": "\"Do you ever hear from him?\"", "reply": "\"No,\" says Dexter. He puts a piece of cheese on your plate. \"I've written to him four times. I've never sent it.\"", "trust": {"dexter": 2}, "flag": "fourletters"}
+   ],
+   "body": ["<i>It's ten o'clock. In front of the tree somebody is singing. It's Sander. Behind the tree there's a small lamp, and six people, and a game of cards that nobody knows the rules of.</i>", "<i>Dexter sits down next to you with a plate of cheese. He looks at the people for a long time.</i>", "<i>\"Last year I went home early,\" he says. \"Do you remember? Somebody had made a joke about Nolan.\"</i>"]
+  },
+  {
+   "id": "dc-santa",
+   "app": "Mail",
+   "from": "everyone",
+   "subject": "Everybody: Secret Santa",
+   "needs": ["dc-size"],
+   "choices": [
+    {"say": "Swap with Astrid", "reply": "You buy a small snow globe for somebody you hardly know. There's a warehouse in it. No, it's a church. Astrid looks at it for a long time. \"Nobody up north gives presents,\" she says. \"We give each other feedback.\"", "money": -10, "trust": {"marit": 3}, "flag": "astridglobe"},
+    {"say": "Tell Astrid to buy something really nice", "reply": "Astrid buys a day off, and takes it. In the north they have to look up how to enter that.", "trust": {"noor": 1, "marit": 1}, "flag": "astridday"},
+    {"say": "Give everybody a gnome", "reply": "Gerda is overjoyed. For weeks people find gnomes in places where they hadn't put them. Remember that.", "money": -40, "trust": {"bram": 2, "intern": 2}, "flag": "gnomes_everywhere"}
+   ],
+   "body": ["<b>Mila:</b> Names have been drawn! Ten euros at most, and nothing alive.", "<b>Bram:</b> A ROSE IS ALIVE.", "<b>Mila:</b> A rose is allowed.", "<b>Astrid:</b> I've drawn myself. What's the procedure?", "<b>Hugo:</b> That's never happened before.", "<b>Sander:</b> THAT'S SO SAD. OR SO NICE??"]
+  },
+  {
+   "id": "dc-callum",
+   "app": "Mail",
+   "from": "callum",
+   "subject": "Year end",
+   "needs": ["dc-size"],
+   "choices": [
+    {"say": "\"And if the count is right this year?\"", "reply": "There's no answer for two days. Then: \"It won't be.\"", "trust": {"dexter": 1, "bram": 1}, "flag": "ifright"},
+    {"say": "Forward it to Bram", "reply": "\"IT WILL BE RIGHT,\" writes Bram. He copies in the whole floor. That evening forty people practise counting, of their own free will.", "trust": {"bram": 6}, "flag": "ifright"},
+    {"say": "Put it in the folder with the C on it", "reply": "Priya makes room. The folder doesn't close any more. She puts a rubber band around it, and a small bow, because it's December.", "trust": {"priya": 4}, "flag": "folder"}
+   ],
+   "body": ["{name},", {"if": {"flag": "deal"}, "text": "You've kept your word. I appreciate that. Two more weeks."}, {"if": {"not": "deal"}, "text": "I hear that Priya has a piece of paper. Pieces of paper get lost at this time of year. It's the confetti."}, "The count will be off, as always. When people ask why the numbers from the past look strange: it's the count. Everybody knows that. It's practically a tradition.", "CR"]
+  },
+  {
+   "id": "dc-help",
+   "app": "Chat",
+   "from": "noor",
+   "pop": true,
+   "subject": "mats",
+   "needs": ["read:dc-mats"],
+   "helps": "dc-mats",
+   "body": ["is that MATS. from last year. with the drawing", "can i do him. please. i've got the drawing on my wall"],
+   "steps": {
+    "start": [
+     {"say": "He's yours.", "reply": ["i'm going to write him a real letter. with a stamp"], "trust": {"noor": 5}, "solves": "dc-mats", "to": "done"},
+     {"say": "Let's look for it together.", "reply": ["ok i'll bring the lamp from behind the tree"], "trust": {"noor": 4}, "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "dc-warm",
+   "app": "Chat",
+   "from": "bram",
+   "pop": true,
+   "subject": "TRAINING",
+   "needs": ["dc-callum"],
+   "file": "Train with Bram",
+   "game": {"type": "count", "n": 12, "seconds": 60, "need": 10},
+   "trust": {"bram": 5},
+   "win": "\"YOU ARE READY. GO HOME AND SLEEP. DO NOT COUNT SHEEP. SAVE YOUR EYES.\"",
+   "lose": "\"THE CATS ARE NOT BOXES. SAY IT TO YOURSELF IN BED.\"",
+   "body": ["THIS YEAR WE COUNT EVERYTHING RIGHT. EVERYBODY TRAINS. YOU TOO.", "TWELVE SHELVES. THE CAT HAS BROUGHT A FRIEND."]
+  },
+  {
+   "id": "dc-final",
+   "app": "Mail",
+   "from": "vos",
+   "subject": "Before I sign, again",
+   "main": true,
+   "crisis": true,
+   "snapshot": 2,
+   "minutes": 15,
+   "needs": ["dc-quiet", "dc-size", "dc-vos"],
+   "clock": "Ms Vos has to catch her train",
+   "hush": "Ms Vos is looking at her watch.",
+   "bonus": "the count was signed on time",
+   "good": "She has signed",
+   "bad": "She missed her train",
+   "call": "\"My train leaves at five past three,\" says Ms Vos. \"Last year you were a few pieces short. How many is it this time?\"",
+   "friends": {"noor": "Noor has typed over all the lists. She hasn't blinked for two hours.", "dexter": "Dexter puts the pizza in the server room, because it's warm there. He keeps looking at you.", "bram": "Bram is standing in front of the shelves with his arms spread out. NOBODY TOUCHES ANYTHING.", "priya": "Priya has brought Ms Vos a cup of tea, and they're talking about pencils."},
+   "brief": "The table stock_count has a new round: SECOND, from 29 December 2027. system_qty is what we thought, counted_qty is what's really there.",
+   "starter": "SELECT *\nFROM stock_count\nWHERE count_round = 'SECOND'\nLIMIT 20;",
+   "trust": {"bram": 6, "marit": 5, "priya": 3},
+   "asks": [
+    {"id": "dc-f1", "days": 0, "ask": "In how many places does the count differ from the system?", "field": "Places", "kind": "int", "sql": "SELECT COUNT(*) FROM stock_count WHERE count_round = 'SECOND' AND counted_qty <> system_qty", "yes": "It's so quiet that you can hear the conveyor belt not running. \"One?\" says Ms Vos.", "no": "\"I'd like to see the difference between those two columns.\"", "hints": ["Compare counted_qty with system_qty.", "Only the round SECOND.", "SELECT COUNT(*) FROM stock_count WHERE count_round = 'SECOND' AND counted_qty <> system_qty;"]},
+    {"id": "dc-f2", "days": 0, "ask": "Where?", "field": "000-00-0000", "kind": "text", "sql": "SELECT location_code FROM stock_count WHERE count_round = 'SECOND' AND counted_qty <> system_qty", "yes": "Bram is already running. You hear him laughing before you see him. He comes back with a gnome. It had been standing between the boxes, very straight, and somebody had counted it.", "no": "\"Bram says that everything's right there.\"", "hints": ["The same line, but now the place.", "location_code.", "SELECT location_code, system_qty, counted_qty FROM stock_count WHERE count_round = 'SECOND' AND counted_qty <> system_qty;"]},
+    {"id": "dc-f3", "days": 0, "ask": "How many places did you count tonight, all together?", "field": "Places", "kind": "int", "sql": "SELECT COUNT(*) FROM stock_count WHERE count_round = 'SECOND'", "yes": "\"And every single one was right,\" says Ms Vos. \"I've been doing this for thirty-one years.\" She takes off her glasses, and cleans them for a while.", "no": "\"Only from tonight, please.\"", "hints": ["Count the lines of the round SECOND.", "COUNT(*).", "SELECT COUNT(*) FROM stock_count WHERE count_round = 'SECOND';"]},
+    {"id": "dc-f4", "days": 0, "ask": "Callum is standing in the door. \"That can't be right,\" he says. \"The count is never right. Count again.\"", "kind": "choice", "options": [{"say": "\"It's right. So it can't explain anything any more.\"", "right": true}, {"say": "\"Maybe we should count again\"", "no": "\"NO,\" says a voice from aisle 4. Then forty people say it. It's the first time that you've heard forty people agree."}], "yes": "Callum looks at the list, and at the gnome, and at you. Then he goes home.", "hints": ["Everybody blames everything on the count.", "What's left, if the count is right?", "SELECT 'it is right';"]}
+   ],
+   "made": "Ms Vos signs at one minute to three in the morning. When everybody has gone you're sitting on the floor of the server room with Dexter, and with cold pizza. \"It's every branch,\" he says. \"Not only ours. All of them had that report. One point three million.\" He says it quickly, the way you pull off a plaster. \"I worked it out myself, in the summer when Nolan left. I showed it to Callum. He said: after the count.\" He eats a piece with pineapple. He looks ten years younger. You think that that was everything.",
+   "missed": "Ms Vos signs after all, and takes the night bus. When everybody has gone you're sitting on the floor of the server room with Dexter, and with cold pizza. \"It's every branch,\" he says. \"Not only ours. All of them had that report. One point three million.\" He says it quickly, the way you pull off a plaster. \"I worked it out myself, in the summer when Nolan left. I showed it to Callum. He said: after the count.\" He eats a piece with pineapple. He looks ten years younger. You think that that was everything.",
+   "body": ["It's the night of 29 December, and the last list has just come in.", "I need the result before I can sign. I've brought my own pen.", "M. Vos"]
+  }
+ ],
+ "photos": {"marit": "marit.jpg", "callum": "callum.jpg", "dexter": "dexter.jpg", "noor": "noor.jpg", "priya": "priya.jpg", "sander": "sander.jpg", "pallet": "pallet.jpg", "astrid": "astrid.jpg", "femke": "femke.jpg", "ines": "ines.jpg", "ingrid": "ingrid.jpg", "julien": "julien.jpg", "vos": "vos.jpg", "nolan": "nolan.jpg", "yusuf": "yusuf.jpg"},
+ "gifts": {"plant": "A plant, from Noor", "coffee": "Good coffee, from Priya", "bowl": "A bowl for the cat, from Facilities", "headphones": "Headphones like Dexter's. Nothing is playing", "socks": "Wool socks. Nobody can see them, but you know", "slippers": "Slippers, from somebody who might be Kevin", "present": "A present that everybody signed", "card": "A card with a cat on it: \"Best colleague I've had in years. Don't tell the cat. D.\"", "gnome": "A gnome. He looks worried", "drawing": "A drawing by Mats (7): a warehouse with a heart on the roof", "cardboard": "A cardboard badge with glitter. It opens hearts", "valentine": "A card without a sender: \"Your joins are always right.\"", "box": "A box that says N. Blom, with a yellow note in it", "bread": "A bread, slightly burnt, from Kevin", "rose": "A rose in a glass of water. B-01-0003, reason: friend", "snake": "A very small wooden snake, from Dexter. It doesn't bite", "lunchbox": "A lunchbox with a diplodocus, from your mum", "cape": "A photo of you in a cape, from Aunt Rita", "triangle": "A triangle, from the band", "horn": "A horn that moos", "basket": "A lilac basket, from Bram's mother", "wrap": "A piece of bubble wrap, slept on once"},
+ "night": {"date": "2027-12-31", "time": "02:00", "from": "report-server", "subject": "Job finished", "body": ["report: storage_invoice_FINAL_2", "started by: nblom (user 19)", "status: OK", "sent to: 1 client"], "line": "It's after the count now."},
+ "end": {"date": "2028-01-03", "time": "08:42", "from": "noor", "text": "please come to my desk. please don't say anything", "think": ""},
+ "urgent": {"bonus": 25, "five": "Five minutes left for {who}. Shall I take it from here?", "one": "One minute. I have my fingers on the keyboard.", "offer": "I can finish this one for you. No drama. But the client will remember who solved it, and it won't be you.", "early": "Got it. Good that you said something in time. That's worth more than you think.", "out": "Time's up, so I've sent the answer myself. The client is fine. HR counts these, I'm afraid. Next time, shout a little earlier."},
+ "boards": true,
+ "deadline": 180
+}

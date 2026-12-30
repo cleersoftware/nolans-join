@@ -1,0 +1,281 @@
+{
+ "month": 11,
+ "name": "July",
+ "role": "Senior Analyst",
+ "days": [333, 362],
+ "payday": "2027-07-30",
+ "workdays": 19,
+ "salary": 3800,
+ "calendar": ["2027-07-01", "2027-07-02", "2027-07-05", "2027-07-06", "2027-07-07", "2027-07-08", "2027-07-09", "2027-07-12", "2027-07-13", "2027-07-14", "2027-07-15", "2027-07-16", "2027-07-19", "2027-07-20", "2027-07-22", "2027-07-23", "2027-07-26", "2027-07-27", "2027-07-28", "2027-07-29"],
+ "people": {"marit": "Marit Okafor, Operations", "dexter": "Dexter Lindgren, Senior Analyst", "bram": "Bram Visser, Floor", "noor": "Noor Haddad, Junior Analyst", "priya": "Priya Raman, Finance", "sander": "Sander de Wit, Sales", "facilities": "Facilities", "kevin": "Kevin, Normaal Brood", "everyone": "All staff (43 people)", "hr": "Human Resources, South-East", "milo": "Milo Brandt, milo.brandt@oat-and-anchor-foods.example.com", "femke": "Femke Aalders, femke.aalders@casa-morrow.example.com", "julien": "Julien Carpentier, julien.carpentier@verdel-cleaning.example.com", "ingrid": "Ingrid Solberg, ingrid.solberg@luma-nord-electronics.example.com", "boss": "Rutger van den Berg, Sales Director", "yusuf": "Yusuf Demir, IT", "callum": "Callum Reid, CTO", "canteen": "The canteen", "vos": "Margaret Vos, External Auditor", "pallet": "Pallet, Pest Control", "gerda": "Gerda Blume, gerda@gerdas-garden.example.com", "tilda": "Tilda Roos, tilda.roos@oat-and-anchor-foods.example.com", "henrik": "Henrik Dahl, henrik.dahl@luma-nord-electronics.example.com", "claes": "P. Claes, Food Safety Agency", "ines": "Ines Duarte, VP Operations", "intern": "Your intern, Intern"},
+ "items": [
+  {
+   "id": "b-train",
+   "app": "Chat",
+   "from": "yusuf",
+   "pop": true,
+   "subject": "Where are you??",
+   "if": {"ride": "train"},
+   "body": ["Where are you? The camera at the gate overwrites itself after eight hours. I can save one hour of it by hand, but I don't know which one. Only you can read that log.", "Dexter says that your train's cancelled. He heard it on the radio, he says. Between two whales."],
+   "steps": {
+    "start": [
+     {"say": "I'm taking a taxi. Don't touch anything. (€120)", "reply": ["You're the best. I'll stand in front of the camera until you're here.", "I'm now also on the camera."], "money": -120, "trust": {"marit": 2}, "to": "done"},
+     {"say": "There's a bus in fifty minutes. I'm sorry.", "reply": ["All right. Then it's gone. It overwrites itself while I'm watching. I can see the visitor's hour turning into a pigeon.", "Come quickly. We've still got the log."], "days": 1, "mins": -2, "flag": "nocamera", "note": "Came in late on the morning after the break-in. The train.", "to": "done"},
+     {"say": "Save the hour after three. I've got a feeling.", "reply": ["A feeling? You?", "All right. I've saved 03:00 to 04:00. If it's wrong, we'll never know, so that's nice."], "days": 1, "trust": {"dexter": 2}, "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "b-first",
+   "app": "Mail",
+   "from": "yusuf",
+   "subject": "We had visitors",
+   "main": true,
+   "file": "Look at the night",
+   "brief": "Between 02:30 and 04:00 on 1 July. The building was dark, so nobody could log in from inside. Who did log in?",
+   "starter": "SELECT l.*, u.first_name, u.last_name\nFROM logins l\nJOIN users u ON u.user_id = l.user_id\nWHERE l.logged_in_at >= '2027-07-01';",
+   "trust": {"marit": 3, "dexter": 2},
+   "asks": [
+    {"id": "b-howmany", "days": 2, "ask": "How many logins were there between 02:30 and 04:00?", "field": "Number", "kind": "int", "sql": "SELECT COUNT(*) FROM logins WHERE logged_in_at >= '2027-07-01 02:30' AND logged_in_at < '2027-07-01 04:00'", "yes": "\"Two. I was hoping for zero.\"", "no": "\"That's not only the night, I think.\"", "hints": ["logged_in_at has the date and the time.", "Use both limits: from '2027-07-01 02:30' to '2027-07-01 04:00'.", "SELECT COUNT(*) FROM logins WHERE logged_in_at >= '2027-07-01 02:30' AND logged_in_at < '2027-07-01 04:00';"], "label": "Logins in that time"},
+    {"id": "b-who", "days": 1, "ask": "One of them is Marit, at 03:09. Is she the visitor?", "kind": "choice", "options": [{"say": "Yes, it must be her", "no": "Marit turns pink. \"I look at my number,\" she says. \"The one on the board. I can't sleep without it.\" Look at how often she logs in at night, and from which address.", "note": "Suspected Marit of a break-in."}, {"say": "No, she does that all the time", "right": true}], "yes": "\"Of course,\" says Yusuf. \"The number on her fridge. Then it's the other one.\"", "hints": ["Has Marit logged in at that hour before?", "Look at all her logins from outside, and at the address.", "SELECT logged_in_at, place, address FROM logins WHERE user_id = 901 AND place = 'outside';"], "check": {"sql": "SELECT COUNT(*) < 3 FROM logins WHERE user_id = 901 AND address = (SELECT address FROM logins WHERE user_id = 901 AND logged_in_at > '2027-07-01')", "is": false}, "label": "Is it Marit?"}
+   ],
+   "done": "\"So it's the login at 03:12. I've been looking at that name for ten minutes, and I don't believe it.\"",
+   "body": ["{name},", "I'll keep it short, because my hands are shaking a bit. At 02:41 last night somebody cut the network of the building. It was down for an hour. And while it was down, somebody was in the database.", "I've saved everything we have: who logged in, from where, and what they asked. It's in two new tables, logins and query_log. I'm a network person. I can see that something happened, but I can't read it.", "You can. Please start with the night. Who was in between half past two and four?", "Yusuf"]
+  },
+  {
+   "id": "b-sander",
+   "app": "Mail",
+   "from": "yusuf",
+   "subject": "It says Sander",
+   "main": true,
+   "needs": ["b-first"],
+   "file": "Compare the addresses",
+   "brief": "Sander is user 905. From which address does he usually log in from outside, and which one was it that night?",
+   "starter": "SELECT logged_in_at, place, address\nFROM logins\nWHERE user_id = 905;",
+   "trust": {"sander": 3},
+   "asks": [
+    {"id": "b-address", "days": 2, "ask": "From which address did the visitor come?", "field": "0.0.0.0", "kind": "text", "sql": "SELECT address FROM logins WHERE user_id = 905 AND logged_in_at >= '2027-07-01'", "yes": "\"That's not in Belgium. That's not even in a building, I think.\"", "no": "\"That's Sander's own one, he sits in the train with it.\"", "hints": ["Look at the login of 03:12.", "The column is called address.", "SELECT address FROM logins WHERE user_id = 905 AND logged_in_at >= '2027-07-01';"], "label": "Address"},
+    {"id": "b-before", "days": 2, "ask": "How many times had this address been used before that night?", "field": "A number, or: never", "kind": "text", "sql": "SELECT CASE COUNT(*) WHEN 0 THEN 'never' ELSE COUNT(*) END FROM logins WHERE address = '203.0.113.19' AND logged_in_at < '2027-07-01'", "yes": "\"Never. Then it's not Sander. It's somebody with Sander's password.\"", "no": "\"Really? I can't find it anywhere else.\"", "hints": ["Count the logins from this address before 1 July.", "If there are none, write: never.", "SELECT COUNT(*) FROM logins WHERE address = '203.0.113.19' AND logged_in_at < '2027-07-01';"], "label": "Used before"}
+   ],
+   "done": "\"But how did they get it? He says that he's never told anybody. He says that it's very safe. He says that he's written it down.\"",
+   "body": ["{name},", "The login at 03:12 is Sander's account. Sander. He once called me because his screen was broken, and it was a sticker.", "He works from home sometimes, so logging in from outside isn't strange by itself. Is there something different about this one?", "Yusuf"]
+  },
+  {
+   "id": "b-note",
+   "app": "Chat",
+   "from": "sander",
+   "pop": true,
+   "subject": "I didn't do anything!!",
+   "needs": ["b-sander"],
+   "body": ["Hi. Without exclamation marks. Yusuf says that I broke into the building. I was asleep. I had a dream about a graph.", "Am I in trouble?"],
+   "steps": {
+    "start": [
+     {"say": "Where did you write down your password, Sander?", "reply": ["On a sticky note. On my screen. It's very safe, nobody ever comes to my desk", "Only the people who see my photos"], "to": "two"},
+     {"say": "No. But somebody has your password.", "reply": ["That's impossible. It's on my screen, where I can see it all day. Nobody ever comes to my desk", "Only the people who see my photos"], "trust": {"sander": 3}, "to": "two"}
+    ],
+    "two": [
+     {"say": "Which photos?", "reply": ["The one I posted last week! \"Working hard!\" 214 likes!!", "Oh", "Oh no"], "to": "three"}
+    ],
+    "three": [
+     {"say": "It can happen to anybody. Now we fix it.", "reply": ["You're not angry?", "I'm going to change it. I'm going to change it to something with a CAPITAL"], "trust": {"sander": 6}, "to": "done"},
+     {"say": "214 people know your password.", "reply": ["217 now. ... I've taken it down. I'm so sorry", "It was a nice photo as well"], "trust": {"sander": 2}, "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "b-took",
+   "app": "Mail",
+   "from": "marit",
+   "subject": "What did they take?",
+   "main": true,
+   "needs": ["b-sander"],
+   "file": "Read the log",
+   "brief": "query_log says what everybody asked. login_id tells you which questions belong to the visitor.",
+   "starter": "SELECT q.asked_at, q.asked, q.rows_returned\nFROM query_log q\nJOIN logins l ON l.login_id = q.login_id\nWHERE l.address = '203.0.113.19';",
+   "trust": {"marit": 4, "priya": 2},
+   "asks": [
+    {"id": "b-lines", "days": 3, "ask": "How many lines did the visitor take, all together?", "field": "Number", "kind": "int", "sql": "SELECT SUM(q.rows_returned) FROM query_log q JOIN logins l ON l.login_id = q.login_id WHERE l.address = '203.0.113.19'", "yes": "\"Every one of those is somebody.\" She sits down.", "no": "\"Have you added up all their questions?\"", "hints": ["The query shows every question of the visitor.", "Add up rows_returned.", "SELECT SUM(q.rows_returned) FROM query_log q JOIN logins l ON l.login_id = q.login_id WHERE l.address = '203.0.113.19';"], "label": "Lines taken"},
+    {"id": "b-people", "days": 1, "ask": "Did they also take names of customers, of people?", "kind": "choice", "options": [{"say": "Yes, some of them", "right": true}, {"say": "No, only numbers", "no": "\"There's a line that says customers,\" says Marit softly. \"Isn't there?\""}], "yes": "\"Then we'll call them. All of them, today. Noor has already put on her headset.\"", "hints": ["Look at what was asked. One of the tables has people in it.", "SELECT * FROM customers is about people.", "SELECT asked, rows_returned FROM query_log WHERE asked LIKE '%customers%';"], "check": {"sql": "SELECT COUNT(*) > 0 FROM query_log q JOIN logins l ON l.login_id = q.login_id WHERE l.address = '203.0.113.19' AND q.asked LIKE '%customers%' AND q.rows_returned > 0", "is": true}, "label": "Names of people?"}
+   ],
+   "done": "\"They were all from Luxembourg. One man asked if he'd won something. I said: 'In a way, sir.'\"",
+   "body": ["{name},", {"if": {"flag": "nocamera"}, "text": "The camera at the gate can't help us any more. Yusuf says that it shows eight hours of a pigeon now. So everything we'll ever know about this visitor is in that log."}, "Yusuf has closed all the doors. Now I have to know what we've lost, because if it's about customers, we have to call them. All of them. I'd rather know now than read it somewhere.", "What did this person look at, and how many lines did they take with them?", "Marit"]
+  },
+  {
+   "id": "b-alarm",
+   "app": "Mail",
+   "from": "yusuf",
+   "subject": "I want something that wakes me up",
+   "main": true,
+   "needs": ["b-took"],
+   "file": "Build an alarm",
+   "brief": "An alarm is a query that finds nothing on a good day. This one has to find logins from outside, in the last seven days, from an address that the same person has never used before. It has to ring for the visitor, and not for Marit or Sander at home.",
+   "starter": "WITH today AS (SELECT MAX(shift_date) AS d FROM shifts)\nSELECT l.user_id, l.logged_in_at, l.address\nFROM logins l, today\nWHERE l.place = 'outside'\n  AND l.logged_in_at >= date(d, '-7 days')\nORDER BY l.logged_in_at;",
+   "trust": {"marit": 4, "dexter": 2},
+   "asks": [
+    {"id": "b-strange", "days": 2, "ask": "Run it. If it only finds the visitor, set the alarm.", "kind": "alarm", "title": "Strange logins", "sql": "WITH today AS (SELECT MAX(shift_date) AS d FROM shifts)\nSELECT l.user_id, l.logged_in_at, l.address\nFROM logins l, today\nWHERE l.place = 'outside'\n  AND l.logged_in_at >= date(d, '-7 days')\n  AND NOT EXISTS (SELECT 1 FROM logins before\n                  WHERE before.user_id = l.user_id\n                    AND before.address = l.address\n                    AND before.logged_in_at < l.logged_in_at)\nORDER BY l.logged_in_at;", "yes": "\"One line,\" says Yusuf. \"Him. And Marit can go on looking at her number at night without waking me up.\"", "no": "\"It's ringing for the wrong people. Or it isn't ringing at all. It should find exactly one.\"", "hints": ["For every login: is there an earlier one of the same user, from the same address?", "NOT EXISTS (SELECT 1 FROM logins before WHERE the same user, the same address, and earlier).", "WITH today AS (SELECT MAX(shift_date) AS d FROM shifts)\nSELECT l.user_id, l.logged_in_at, l.address\nFROM logins l, today\nWHERE l.place = 'outside'\n  AND l.logged_in_at >= date(d, '-7 days')\n  AND NOT EXISTS (SELECT 1 FROM logins before\n                  WHERE before.user_id = l.user_id\n                    AND before.address = l.address\n                    AND before.logged_in_at < l.logged_in_at)\nORDER BY l.logged_in_at;"], "label": "The alarm"}
+   ],
+   "done": "\"I've put it on my phone, as loud as it goes,\" says Yusuf. \"I hope that I never hear it.\" You can see your alarms in Tools. Next month it should be quiet. That's the strange thing about alarms: if they're good, nobody ever thanks you for them.",
+   "body": ["{name},", "It bothers me that we only found out in the morning. Somebody was in there at 03:12, and I was asleep, and dreaming about cables.", "You've built forms and boards. A form waits until somebody asks. A board waits until somebody looks. I want something that comes to ME.", "So: an alarm. A query that runs every morning by itself. As long as it finds nothing, it keeps quiet. If it finds something, it rings. Can you make one for strange logins? From outside, from an address that this person has never used before.", "Yusuf"]
+  },
+  {
+   "id": "b-dexter",
+   "app": "Chat",
+   "from": "dexter",
+   "pop": true,
+   "subject": "The log",
+   "needs": ["b-took"],
+   "body": ["Yusuf says that you're reading the whole log. Every line."],
+   "steps": {
+    "start": [
+     {"say": "Every line. I can explain all of them except one.", "reply": ["Which one?"], "to": "two"},
+     {"say": "It's a good way to get to know people. Bram asks for the football results.", "reply": ["He thinks that nobody sees it. We all see it.", "Can you explain all of it?"], "trust": {"dexter": 1}, "to": "two"}
+    ],
+    "two": [
+     {"say": "02:00. User 19. storage_invoice_FINAL_2.", "reply": ["(Dexter is typing)", "(Dexter has stopped typing)", "That isn't the visitor. That's only the old report.", "I know that I said I'd sort it out. I will. You have enough on your plate."], "flag": "line19", "to": "done"},
+     {"say": "Almost.", "reply": ["Almost is very good, in a log.", "If there's something you can't explain, come to me first. All right?"], "flag": "line19", "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "b-kevin",
+   "app": "Mail",
+   "from": "kevin",
+   "subject": "I think I know who it is",
+   "needs": ["b-dexter"],
+   "choices": [
+    {"say": "\"Thank you. That's brave. Bring it to the police with me.\"", "reply": "You go together, before the dough. He has put on a tie. When you come out he takes a very deep breath. \"I have never been in that building through the front door,\" he says.", "trust": {"dexter": 4, "marit": 2}, "flag": "kevinwitness"},
+    {"say": "\"You don't have to do that.\"", "reply": "\"I know,\" he writes. \"That is why it is a good idea.\" He goes alone. He sends you a photo of the front door of the police station, from the inside.", "trust": {"dexter": 3}, "flag": "kevinwitness"},
+    {"say": "Ask Dexter first if you can trust him", "reply": "Dexter thinks about it. \"He's had more reasons than most of us to keep quiet,\" he says, \"and he didn't.\" He says it to his coffee, not to you.", "trust": {"dexter": 3}, "flag": "kevinwitness"}
+   ],
+   "body": ["Hello {name},", "Dexter was in the shop this morning. He looked tired, and he told me what happened. I hope that is all right.", "I know this address. I used to share an office with it. In the old days there were two of us, both called Kevin. I left. He did not. He finds photos with yellow notes in them. He has a folder.", "I can write down everything I know about him, with my own name under it. I am a bit afraid. But I also have a shop now, and I would like to be able to look at people.", "Regards,", "Kevin"]
+  },
+  {
+   "id": "b-sticky",
+   "app": "Mail",
+   "from": "everyone",
+   "subject": "RE: Passwords (was: Everybody)",
+   "needs": ["b-dexter"],
+   "choices": [
+    {"say": "Set a good example", "reply": "You take four random words. You remember them by making up a little story. In your head Bram is now for ever riding a purple bicycle through a library.", "trust": {"marit": 1, "dexter": 1}},
+    {"say": "Give a short course with {intern}", "reply": "It's called \"Yellow notes, and how to say goodbye to them\". Forty people come, because there's bread from Kevin. Sander gets a standing ovation when he throws his in the bin.", "days": 1, "trust": {"sander": 4, "intern": 4, "marit": 2}, "flag": "notes"},
+    {"say": "Suggest PALLET2", "reply": "It has 29 users by the evening. Yusuf has to go for a walk.", "trust": {"bram": 2, "noor": 1}}
+   ],
+   "body": ["<b>Yusuf:</b> From today everybody uses a real password. At least twelve characters. No birthdays. No cats.", "<b>Bram:</b> WHAT IS WRONG WITH CATS.", "<b>Yusuf:</b> Thirty-one of you have PALLET as a password.", "<b>Mila:</b> Thirty-one??", "<b>Hugo:</b> Mine is \"unsubscribe\". ... I'll change it."]
+  },
+  {
+   "id": "b-luma",
+   "app": "Mail",
+   "from": "henrik",
+   "subject": "Was our data in it?",
+   "needs": ["b-took"],
+   "choices": [
+    {"say": "\"Yes. Your prices were in it, and your invoices. I'm sorry.\"", "reply": "\"Thank you for not wrapping it up,\" he writes. \"Everybody else has sent me a page with the word 'potentially' on it.\" You wonder what's on his list.", "trust": {"priya": 3, "marit": 2}, "flag": "henrik_honest"},
+    {"say": "\"We're still looking into that.\"", "reply": "It's what the lawyer said that you should write. He answers with one word: \"Potentially?\"", "flag": "henrik_careful"},
+    {"say": "Ask him about his list", "reply": "\"After the holidays,\" he writes. \"I want to be fair. It's a rather large number, and I've checked it three times.\"", "trust": {"priya": 1}, "flag": "henrik_list"}
+   ],
+   "body": ["Hello,", "I read about it in the newspaper. Four newspapers, in fact. You're popular this summer.", "Was our contract in it? Our prices? I'd like to know what a stranger knows about us, preferably before our competitors do.", "By the way, I've finished checking our invoices. I have a list. I'll send it after the holidays, when I've found the right words for it.", "Best regards,", "Henrik"]
+  },
+  {
+   "id": "b-case",
+   "app": "Mail",
+   "from": "femke",
+   "subject": "Lake, sun, {left_order}",
+   "facts": true,
+   "needs": ["b-took"],
+   "file": "Check the log",
+   "brief": "Order {left_order}, {left_qty} x {left_sku}. A normal question, for once.",
+   "starter": "SELECT *\nFROM v_transactions\nWHERE sku = '{left_sku}'\nORDER BY transaction_at DESC\nLIMIT 20;",
+   "trust": {"marit": 1},
+   "asks": [
+    {"id": "b-case-right", "days": 0, "ask": "Was it left behind?", "kind": "choice", "options": [{"say": "Yes, it was left behind", "right": true}, {"say": "No, everything was in the box", "no": "\"Hm. I'd have sworn. Look again tomorrow, if you like.\""}], "yes": "\"Thank you. It's nice to talk about something normal.\"", "hints": ["What came in after the order went out?", "An ADJUST, same product, same quantity, a few days later.", "SELECT transaction_at, transaction_type, quantity, to_location FROM v_transactions WHERE sku = '{left_sku}' AND transaction_type = 'ADJUST' ORDER BY transaction_at DESC;"], "check": {"sql": "SELECT COUNT(*) > 0 FROM v_transactions t JOIN v_order_lines ol USING (sku) WHERE ol.order_number = '{left_order}' AND t.sku = '{left_sku}' AND t.transaction_type = 'ADJUST' AND t.to_location IS NOT NULL AND t.quantity = ol.qty_picked AND t.transaction_at > ol.shipped_at", "is": true}, "label": "Was it left behind?"},
+    {"id": "b-case-refund", "days": 1, "ask": "How much is the refund, in euros?", "field": "Amount", "kind": "money", "sql": "SELECT ROUND(qty_ordered * unit_price, 2) FROM v_order_lines WHERE order_number = '{left_order}' AND sku = '{left_sku}'", "yes": "\"Perfect. Now go home.\"", "no": "\"That's not quite right. You must be tired.\"", "hints": ["What does one piece cost on the order line?", "Times {left_qty}.", "SELECT qty_ordered * unit_price FROM v_order_lines WHERE order_number = '{left_order}' AND sku = '{left_sku}';"], "label": "Refund, in euros"}
+   ],
+   "done": "\"They used a big pan instead. It worked. They've sent a photo of a child in a pan.\"",
+   "taken": "Dear Femke, {intern} here. It was left behind, and I've sent you the amount. {name} is reading a very long log. I've put a biscuit next to it.",
+   "takenBy": "intern",
+   "body": ["Good morning {name},", "I hear that you've had a terrible week, so I'll be quick. {left_customer}, order {left_order}, {left_qty} x {left_name} ({left_sku}), they were for a holiday by the lake.", "Left behind? And the refund?", "You're allowed to answer tomorrow. Or on Monday.", "Femke", {"if": {"flag": "sharedtool"}, "text": "P.S. I've already asked your form. It says that it was left behind. But I'd still like to hear it from a person."}]
+  },
+  {
+   "id": "b-help",
+   "app": "Chat",
+   "from": "intern",
+   "pop": true,
+   "subject": "Femke",
+   "needs": ["read:b-case"],
+   "helps": "b-case",
+   "body": ["I'll do Femke. You look like a photo of yourself.", "There's a biscuit next to your keyboard. It's from Priya's secret cupboard. She gave it to me. I didn't even have to steal it."],
+   "steps": {
+    "start": [
+     {"say": "Thank you, {intern}.", "reply": ["You're welcome! Drink some water."], "trust": {"intern": 5}, "solves": "b-case", "to": "done"},
+     {"say": "I need something normal to do.", "reply": ["I understand. I'll leave the biscuit."], "trust": {"intern": 2}, "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "b-friend",
+   "app": "Mail",
+   "from": "facilities",
+   "subject": "The roof",
+   "needs": ["b-kevin"],
+   "choices": [
+    {"say": "Sit down next to them", "reply": "You sit there until the first stars come out. Nobody has to say anything clever. When you go down again the building smells of dust and summer, and a bit of bread.", "trust": {"noor": 2, "dexter": 2, "bram": 2, "priya": 2}, "flag": "roof"},
+    {"say": "Tell them about the line you can't explain", "reply": "It's quiet for a while. \"You'll find it,\" they say in the end. \"You're somebody who scrolls.\" It's a strange thing to say. It stays with you.", "trust": {"noor": 1, "dexter": 1, "bram": 1, "priya": 1}, "flag": "scroller"},
+    {"say": "Bring ice cream", "reply": "It's from the cold store. Officially it's a sample. It's the best sample you've ever had.", "trust": {"noor": 2, "dexter": 1, "bram": 2, "priya": 1}, "flag": "roof"}
+   ],
+   "body": [{"if": {"friend": "noor"}, "text": "<i>It's half past nine in the evening and still warm. Noor is on the roof, with her feet over the edge. \"i called 40 people from luxembourg today,\" she says. \"they were all so nice. i hate that somebody took them.\"</i>"}, {"if": {"friend": "dexter"}, "text": "<i>It's half past nine in the evening and still warm. Dexter is on the roof, without his headphones. \"I come here when I have to think,\" he says. \"I've been here quite often, this year.\"</i>"}, {"if": {"friend": "bram"}, "text": "<i>It's half past nine in the evening and still warm. Bram is on the roof, watering a rose. He has brought one up here. \"HIGHER IS BETTER FOR HER,\" he says, very quietly, in capitals.</i>"}, {"if": {"friend": "priya"}, "text": "<i>It's half past nine in the evening and still warm. Priya is on the roof with her shoes off. You've never seen her without shoes. \"I have checked every account twice,\" she says. \"I can't check whether people are sad.\"</i>"}]
+  },
+  {
+   "id": "b-pack",
+   "app": "Chat",
+   "from": "bram",
+   "pop": true,
+   "subject": "HALF THE FLOOR IS ON HOLIDAY",
+   "needs": ["b-sticky"],
+   "file": "Go down and help",
+   "rules": ["WET BOX: KEEP IT HERE. IT IS THE ICE", "OVER 20 KG: IRONROUTE", "EXPRESS: QUICKFOLD", "UNDER 1 KG: BLUEBARROW", "ALL THE REST: PARCELWING"],
+   "game": {"n": 20, "seconds": 50, "need": 15, "wet": true},
+   "trust": {"bram": 5},
+   "win": "\"THAT WAS TWENTY. I ONLY DID ELEVEN IN THAT TIME. I WAS LOOKING.\"",
+   "lose": "\"IT IS TOO HOT TO BE ANGRY. DRINK SOMETHING.\"",
+   "body": ["THE OTHER HALF IS HERE. THE OTHER HALF IS ME.", "COME. THERE IS ICE."]
+  },
+  {
+   "id": "b-report",
+   "app": "Mail",
+   "from": "ines",
+   "subject": "The report",
+   "main": true,
+   "crisis": true,
+   "snapshot": 2,
+   "minutes": 15,
+   "needs": ["b-first", "b-sander", "b-took"],
+   "clock": "The report is due",
+   "hush": "The report has to be in by five.",
+   "bonus": "the report was in on time",
+   "good": "The report is in",
+   "bad": "The report was late",
+   "call": "\"Who, when, from where, and how much. If you don't know something, write that you don't know it.\" It's the longest thing she has ever said to you.",
+   "friends": {"noor": "Noor has the list of everybody she called. With times.", "dexter": "Dexter knows the form. He has filled it in once before, he says, a long time ago.", "bram": "Bram stands in front of the server room. NOBODY COMES IN. NOBODY GOES OUT. YUSUF IS INSIDE.", "priya": "Priya calls the authority, to ask how they spell their own name. It takes a while."},
+   "brief": "Four facts for the authority: the time, the address, how long it took, and how many people were affected.",
+   "starter": "SELECT l.logged_in_at, l.address, q.asked_at, q.asked, q.rows_returned\nFROM logins l\nJOIN query_log q ON q.login_id = l.login_id\nWHERE l.logged_in_at >= '2027-07-01 02:30'\n  AND l.logged_in_at < '2027-07-01 04:00';",
+   "trust": {"marit": 6, "priya": 3, "dexter": 2},
+   "asks": [
+    {"id": "b-r1", "days": 0, "ask": "At what time did the stranger log in? Hours and minutes.", "field": "00:00", "kind": "text", "sql": "SELECT strftime('%H:%M', logged_in_at) FROM logins WHERE address = '203.0.113.19'", "yes": "\"Noted.\"", "no": "\"That's Marit.\"", "hints": ["Not Marit. The other one.", "The time is in logged_in_at.", "SELECT logged_in_at FROM logins WHERE address = '203.0.113.19';"]},
+    {"id": "b-r2", "days": 0, "ask": "How many seconds passed between the login and the last question?", "field": "Seconds", "kind": "int", "sql": "SELECT CAST(ROUND((julianday(MAX(q.asked_at)) - julianday(MIN(l.logged_in_at))) * 86400) AS INTEGER) FROM logins l JOIN query_log q ON q.login_id = l.login_id WHERE l.address = '203.0.113.19'", "yes": "\"Under four minutes. They knew what they were looking for.\"", "no": "\"Check that. Last question minus login.\"", "hints": ["Take the time of the last question, and take away the time of the login.", "In your head it also works: minutes times 60, plus the seconds. In SQL you can use julianday.", "SELECT (julianday(MAX(q.asked_at)) - julianday(MIN(l.logged_in_at))) * 86400 FROM logins l JOIN query_log q ON q.login_id = l.login_id WHERE l.address = '203.0.113.19';"]},
+    {"id": "b-r3", "days": 0, "ask": "Of how many people did they take the names?", "field": "People", "kind": "int", "sql": "SELECT q.rows_returned FROM query_log q JOIN logins l ON l.login_id = q.login_id WHERE l.address = '203.0.113.19' AND q.asked LIKE '%customers%'", "yes": "\"And all of them have been called?\" They have.", "no": "\"People. Not lines.\"", "hints": ["Only one of the questions was about people.", "It's the one with customers in it.", "SELECT rows_returned FROM query_log WHERE asked LIKE '%customers%';"]},
+    {"id": "b-r4", "days": 0, "ask": "The last question on the form: \"Is there anything in the log that you can't explain?\"", "kind": "choice", "options": [{"say": "\"Yes. One line. User 19, at 02:00.\"", "right": true, "trust": {"priya": 2}, "flag": "wrote19", "yes": "You write it down. Ines reads it, and for the first time she doesn't answer straight away. \"Leave that in,\" she says."}, {"say": "\"No.\"", "right": true, "flag": "hid19", "yes": "You write \"no\". It's one word. You've sent it before you've noticed that you were holding your breath."}], "yes": "Sent.", "hints": ["There's one line.", "You know which one.", "SELECT * FROM logins WHERE user_id = 19;"]}
+   ],
+   "made": "It's in at 16:58. Ten minutes later there's a mail from Ines Duarte. It has two lines. \"Good work. From August you lead the analysts.\" You read it out loud, because otherwise you wouldn't believe it. Somebody starts to clap. It's Dexter.",
+   "missed": "It's in at 17:20. The authority isn't angry, only very precise. Then there's a mail from Ines Duarte. It has two lines. \"It was late. It was also correct. From August you lead the analysts.\" You read it out loud, because otherwise you wouldn't believe it. Somebody starts to clap. It's Dexter.",
+   "body": ["The authority wants our report by five. One page.", "You write it. Facts only.", "I. Duarte"]
+  }
+ ],
+ "photos": {"marit": "marit.jpg", "callum": "callum.jpg", "dexter": "dexter.jpg", "noor": "noor.jpg", "priya": "priya.jpg", "sander": "sander.jpg", "pallet": "pallet.jpg", "astrid": "astrid.jpg", "femke": "femke.jpg", "ines": "ines.jpg", "ingrid": "ingrid.jpg", "julien": "julien.jpg", "vos": "vos.jpg", "nolan": "nolan.jpg", "yusuf": "yusuf.jpg"},
+ "gifts": {"plant": "A plant, from Noor", "coffee": "Good coffee, from Priya", "bowl": "A bowl for the cat, from Facilities", "headphones": "Headphones like Dexter's. Nothing is playing", "socks": "Wool socks. Nobody can see them, but you know", "slippers": "Slippers, from somebody who might be Kevin", "present": "A present that everybody signed", "card": "A card with a cat on it: \"Best colleague I've had in years. Don't tell the cat. D.\"", "gnome": "A gnome. He looks worried", "drawing": "A drawing by Mats (7): a warehouse with a heart on the roof", "cardboard": "A cardboard badge with glitter. It opens hearts", "valentine": "A card without a sender: \"Your joins are always right.\"", "box": "A box that says N. Blom, with a yellow note in it", "bread": "A bread, slightly burnt, from Kevin", "rose": "A rose in a glass of water. B-01-0003, reason: friend", "lunchbox": "A lunchbox with a diplodocus, from your mum", "cape": "A photo of you in a cape, from Aunt Rita", "triangle": "A triangle, from the band"},
+ "night": {"date": "2027-07-31", "time": "02:00", "from": "report-server", "subject": "Job finished", "body": ["report: storage_invoice_FINAL_2", "started by: nblom (user 19)", "status: OK", "sent to: 1 client"], "line": "You can explain every single line in the log, except this one."},
+ "end": {"date": "2027-08-02", "time": "08:42", "from": "marit", "text": "Good morning, boss! That sounds funny. It's going to be 36 degrees this week. The cold store is making a noise. It's a B flat.", "think": ""},
+ "urgent": {"bonus": 25, "five": "Five minutes left for {who}. Shall I take it from here?", "one": "One minute. I have my fingers on the keyboard.", "offer": "I can finish this one for you. No drama. But the client will remember who solved it, and it won't be you.", "early": "Got it. Good that you said something in time. That's worth more than you think.", "out": "Time's up, so I've sent the answer myself. The client is fine. HR counts these, I'm afraid. Next time, shout a little earlier."},
+ "promotion": {"role": "Analytics Lead", "text": "From August: €4,700 a month, and a team. It's called \"the analysts\", and it consists of Dexter, Noor, {intern} and a cat.", "button": "Put on your new badge"},
+ "boards": true,
+ "deadline": 1020
+}

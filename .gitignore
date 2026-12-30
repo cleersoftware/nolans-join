@@ -1,0 +1,11 @@
+__pycache__/
+node_modules/
+*.sqlite3
+.DS_Store
+build/
+dist/
+.venv/
+venv/
+.env
+*.zip
+*.tar.gz

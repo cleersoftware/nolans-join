@@ -1,0 +1,431 @@
+{
+ "month": 2,
+ "name": "October",
+ "role": "Intern, Data",
+ "days": [60, 89],
+ "payday": "2026-10-30",
+ "workdays": 20,
+ "salary": 900,
+ "calendar": ["2026-10-01", "2026-10-02", "2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09", "2026-10-12", "2026-10-13", "2026-10-14", "2026-10-15", "2026-10-16", "2026-10-19", "2026-10-20", "2026-10-21", "2026-10-22", "2026-10-23", "2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29"],
+ "people": {"marit": "Marit Okafor, Operations", "dexter": "Dexter Lindgren, Senior Analyst", "bram": "Bram Visser, Floor", "noor": "Noor Haddad, Intern", "priya": "Priya Raman, Finance", "sander": "Sander de Wit, Sales", "facilities": "Facilities", "kevin": "Kevin, Talent & Friendship, Also Normal Consultancy", "everyone": "All staff (43 people)", "hr": "Human Resources, South-East", "milo": "Milo Brandt, milo.brandt@oat-and-anchor-foods.example.com", "femke": "Femke Aalders, femke.aalders@casa-morrow.example.com", "julien": "Julien Carpentier, julien.carpentier@verdel-cleaning.example.com", "ingrid": "Ingrid Solberg, ingrid.solberg@luma-nord-electronics.example.com", "boss": "Rutger van den Berg, Sales Director", "pallet": "Pallet, Pest Control"},
+ "items": [
+  {
+   "id": "o-morning",
+   "app": "Chat",
+   "from": "dexter",
+   "pop": true,
+   "subject": "Good morning",
+   "body": [{"if": {"crisis": [1, "made"]}, "text": "Good morning! That truck left full. I've been here seven years, and I had to look up what that looks like."}, {"if": {"crisis": [1, "missed"]}, "text": "Good morning! Don't lie awake about that truck. The last one that left full, Pallet was still a kitten."}, "Second month. That makes you more experienced than most of our printers."],
+   "steps": {
+    "start": [
+     {"say": "Good morning! What are you listening to?", "reply": ["Whale sounds. Or the air conditioning. I've never checked if the plug is in."], "trust": {"dexter": 2}, "to": "two"},
+     {"say": "Is October a quiet month?", "reply": ["October is when everybody finds out that the year is almost over. So, no."], "trust": {"dexter": 1}, "to": "two"}
+    ],
+    "two": [
+     {"say": "Anything I should know?", "reply": ["Two things. The soup is pumpkin until further notice.", "And IT has opened Luma Nord for you, so you can see all the clients now. Sorry that took so long."], "to": "done"},
+     {"say": "Then I'd better get coffee.", "reply": ["Wise. Oh, and IT has opened Luma Nord for you, so you can see all the clients now.", "Take a mug with no name on it. We've lost people over mugs."], "trust": {"dexter": 1}, "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "o-nolan",
+   "main": true,
+   "app": "Mail",
+   "from": "marit",
+   "subject": "63 old queries",
+   "file": "Open nolan_saved.sql",
+   "body": ["Hi {name},", "You're officially not new any more, because there is somebody newer. He starts in the canteen on Monday.", "Could you tidy up the queries that Nolan saved? There are 63 of them. Keep what's useful and throw away the rest. I read some of his comments and had to laugh, and then I felt a bit bad about it.", "I've put the ones I didn't understand in the attachment. Number 14 is nearly right, he says so himself. Can you fix it?", "Marit"],
+   "brief": "Nolan's saved queries. Number 14 is still running, the rest is only comments. Read them, it's worth it.",
+   "starter": "-- 14: how many people work here? WRONG, I know.\n-- it also counts everybody who already left. N.\nSELECT COUNT(*)\nFROM users;\n\n-- 3: who took my lunch (unsolved)\n-- 27: this works. don't ask.\n-- 31: for Sander. he will ask again. he always asks again.\n-- 40: storage_invoice_FINAL (no longer used, see 41)\n-- 41: storage_invoice_FINAL_2 (you have no permission to open this)\n-- 52: SELECT 'go home, Nolan';",
+   "trust": {"marit": 4},
+   "asks": [
+    {"id": "o-active", "days": 1, "ask": "Fix number 14. How many accounts are active right now?", "field": "Number", "kind": "int", "sql": "SELECT COUNT(*) FROM users WHERE is_active = 1", "yes": "\"That sounds right. One of them is a cat, but the cat does work here.\"", "no": "\"Hm. HR has a different number, and for once I believe them.\"", "traps": [{"sql": "SELECT COUNT(*) FROM users", "say": "\"That's still Nolan's version. It counts the people who have left as well.\""}], "hints": ["Look at the columns of users. One of them says whether somebody still has an account.", "is_active is 1 for yes and 0 for no.", "SELECT COUNT(*) FROM users WHERE is_active = 1;"], "label": "Active accounts"},
+    {"id": "o-41", "days": 0, "ask": "And number 41, the one you can't open?", "kind": "choice", "options": [{"say": "Ask Dexter about it", "right": true, "flag": "asked41", "yes": "\"Good idea. They sat next to each other for years.\""}, {"say": "Leave it where it is", "right": true, "yes": "\"Fine by me. Finance will know what it is.\""}, {"say": "Throw it away", "right": true, "flag": "delete41", "yes": "A small window appears: \"You can't delete this report. It is in use.\""}], "yes": "\"OK.\"", "hints": ["There is no wrong answer here.", "Really.", "SELECT 'go home, {name}';"], "label": "Number 41"}
+   ],
+   "done": "\"Thank you! I kept number 52. That's a good one for Fridays.\""
+  },
+  {
+   "id": "o-kpi",
+   "main": true,
+   "app": "Chat",
+   "from": "sander",
+   "subject": "KPIs",
+   "needs": ["o-morning"],
+   "file": "Look up last month",
+   "body": ["Hi! It's me again! My boss wants KPIs. For Friday the 30th.", "Do you have those?"],
+   "steps": {
+    "start": [
+     {"say": "What do you mean?", "reply": "Well, just the data. On the monthly KPIs.", "to": "two"},
+     {"say": "Which KPIs?", "reply": "The normal ones!", "to": "two"},
+     {"say": "Do you know what a KPI is?", "reply": "Key... something. Performance? Please don't tell him I asked.", "trust": {"sander": 1}, "to": "two"}
+    ],
+    "two": [
+     {"say": "What will he use them for?", "reply": "It's for a slide. There's a box on the slide, and in the box it says KPI.", "to": "three"},
+     {"say": "Here is a file with every table we have.", "reply": ["WOW. Thank you!! I'm sending it to him right now!", "And which of these goes in the box? There's a box on the slide, it says KPI."], "trust": {"sander": 3}, "flag": "bigfile", "to": "three"}
+    ],
+    "three": [
+     {"say": "What colour is the box?", "reply": "Blue. Is that important??"},
+     {"say": "What was in the box last month?", "reply": "94%", "to": "four"}
+    ],
+    "four": [
+     {"say": "94% of what?", "reply": "Of the KPI."},
+     {"say": "Who worked out the 94?", "reply": "Nobody. It was in the box when I got it."},
+     {"say": "Is it the orders that left on time?", "reply": ["YES. On time! That sounds like something he would say.", "So how many was that, in September?"], "trust": {"sander": 3}, "to": "asks"}
+    ]
+   },
+   "brief": "After some digging: the box shows how many orders left on time. Sander needs the numbers for September to believe it himself.",
+   "starter": "SELECT order_number, ship_by, shipped_at\nFROM orders\nLIMIT 20;",
+   "trust": {"sander": 3},
+   "asks": [
+    {"id": "o-shipped", "days": 1, "ask": "How many orders did we ship in September?", "field": "Number", "kind": "int", "sql": "SELECT COUNT(*) FROM orders WHERE shipped_at >= '2026-09-01' AND shipped_at < '2026-10-01'", "yes": "\"That's so many!! Do people know this?\"", "no": "\"Is that all of September? And only September?\"", "traps": [{"sql": "SELECT COUNT(*) FROM orders WHERE order_status = 'SHIPPED'", "say": "\"Wow! Oh wait, is that since the beginning of time?\""}, {"sql": "SELECT COUNT(*) FROM orders WHERE created_at >= '2026-09-01' AND created_at < '2026-10-01'", "say": "\"Is that when people ordered, or when we sent it?\""}], "hints": ["shipped_at is the moment an order left.", "A month has a beginning and an end, so you need two conditions with AND: from 1 September, and before 1 October.", "SELECT COUNT(*) FROM orders WHERE shipped_at >= '2026-09-01' AND shipped_at < '2026-10-01';"]},
+    {"id": "o-late", "days": 1, "ask": "And how many of those left later than we promised?", "field": "Number", "kind": "int", "sql": "SELECT COUNT(*) FROM orders WHERE shipped_at >= '2026-09-01' AND shipped_at < '2026-10-01' AND shipped_at > ship_by", "yes": "\"That's all? But then it isn't 94 at all.\"", "no": "\"Hm, that doesn't feel right. When is something late?\"", "traps": [{"may_match": true, "sql": "SELECT COUNT(*) FROM orders WHERE shipped_at > ship_by", "say": "\"Is that only September?\""}], "hints": ["The promise is in ship_by.", "Late means that shipped_at comes after ship_by. You can compare two columns with >.", "... AND shipped_at > ship_by;"]}
+   ],
+   "done": "So the box has been wrong all year?? I'll tell my boss. Or not. I'll think about it."
+  },
+  {
+   "id": "o-boss",
+   "app": "Mail",
+   "from": "boss",
+   "subject": "WHO SENT ME 41,000 ROWS",
+   "needs": ["o-kpi"],
+   "if": {"flag": "bigfile"},
+   "body": ["Good morning,", "Sander has sent me a file with everything in it. I mean that literally. It has a table with every location in the building. My laptop made a sound I've never heard before.", "I asked for one number, in a box.", "Who is behind this?", "R. van den Berg"],
+   "choices": [
+    {"say": "\"That was me. I'm sorry, and here is the one number you need.\"", "reply": "He writes back within a minute. \"Honest and short. I like that. Who are you?\" You suspect this will be useful one day.", "trust": {"sander": 2}, "flag": "boss"},
+    {"say": "\"Sander asked for it.\"", "reply": "Which is true. Sander doesn't say hi! with an exclamation mark for three days. He says hi.", "trust": {"sander": -4}},
+    {"say": "\"Which location did you like best?\"", "reply": "A long silence. Then: \"004-01-0002.\" It turns out he started here as a picker.", "trust": {"sander": 2, "bram": 1}, "flag": "boss"}
+   ]
+  },
+  {
+   "id": "o-long",
+   "app": "Chat",
+   "from": "dexter",
+   "pop": true,
+   "subject": "Queries",
+   "needs": ["o-nolan"],
+   "body": ["Marit says you've been through Nolan's old queries. Was there anything nice in there?"],
+   "steps": {
+    "start": [
+     {"say": "What was he like?", "reply": ["Oh, that's a long story. We were both analysts back then.", "He was funny. He brought cake when it was somebody else's birthday."], "trust": {"dexter": 1}, "to": "two"},
+     {"say": "Who made that storage report?", "reply": ["That's more of a Finance thing. I wasn't involved in the details.", "Priya might know. How's your coffee?"], "to": "two"},
+     {"say": "Number 52 made me laugh.", "reply": ["\"Go home, Nolan.\" Yes. He had that on his screen on Fridays, and then he stayed until eight."], "trust": {"dexter": 2}, "to": "two"}
+    ],
+    "two": [
+     {"say": "Did you two get along?", "reply": ["Everybody got along with him. He made it easy.", "Shall we get lunch? It's pumpkin."], "trust": {"dexter": 1}, "to": "done"},
+     {"say": "Why did he leave?", "reply": ["That isn't really mine to tell. It was a difficult summer, for everybody.", "Shall we get lunch? It's pumpkin."], "to": "done"},
+     {"say": "Lunch?", "reply": ["I thought you'd never ask."], "trust": {"dexter": 2}, "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "o-lunch",
+   "app": "Chat",
+   "from": "noor",
+   "pop": true,
+   "subject": "lunch",
+   "needs": ["o-nolan"],
+   "body": ["hey. do you ever eat lunch or do you just look at your screen like Dexter", "there's a spot behind the pillar. it's warm and nobody finds you there. except Pallet"],
+   "steps": {
+    "start": [
+     {"say": "I'll bring soup.", "reply": ["bring two", "ok so. can i tell you something. i don't really know what a join is", "everybody talks about it like it's a person. \"ask the join\". \"it's in the join\""], "trust": {"noor": 2}, "to": "two"},
+     {"say": "I have to finish something.", "reply": ["ok!! no problem. i'll save you a chair. it's not a chair, it's a box", "can i ask you something then. do you know what a join is? everybody talks about it like it's a person"], "to": "two"}
+    ],
+    "two": [
+     {"say": "Me neither.", "reply": ["oh thank god", "let's not know it together"], "trust": {"noor": 4}, "flag": "teach", "to": "done"},
+     {"say": "I can show you what I know.", "reply": ["really?? this week? i'll bring the good biscuits. Priya's. she doesn't know yet"], "trust": {"noor": 4}, "flag": "teach", "to": "done"},
+     {"say": "You should probably tell Marit.", "reply": ["yeah. maybe", "forget i said it ok"], "trust": {"noor": -2}, "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "o-picker",
+   "main": true,
+   "app": "Mail",
+   "from": "bram",
+   "subject": "BEER",
+   "needs": ["o-41"],
+   "file": "Find the winner",
+   "body": ["I PROMISED A BEER TO WHOEVER PICKS THE MOST IN SEPTEMBER.", "NOW FOUR PEOPLE SAY IT WAS THEM. ONE OF THEM DRIVES A FORKLIFT AND PICKS NOTHING.", "THE LOG KNOWS. PIECES, NOT PICKS. LAST NAME ONLY.", "BRAM", "SENT FROM MY FORKLIFT"],
+   "brief": "Every pick is in the log, with the person who did it. Bram wants the last name of whoever picked the most pieces in September.",
+   "starter": "-- one number per person: that's what GROUP BY does\nSELECT user_id, COUNT(*) AS picks\nFROM transactions\nWHERE transaction_type = 'PICK'\nGROUP BY user_id\nORDER BY picks DESC;",
+   "trust": {"bram": 4},
+   "asks": [
+    {"id": "o-most", "days": 1, "ask": "WHO PICKED THE MOST PIECES IN SEPTEMBER", "field": "Last name", "kind": "text", "sql": "SELECT last_name FROM users WHERE user_id = (SELECT user_id FROM transactions WHERE transaction_type = 'PICK' AND transaction_at >= '2026-09-01' AND transaction_at < '2026-10-01' GROUP BY user_id ORDER BY SUM(quantity) DESC LIMIT 1)", "yes": "\"I KNEW IT. THE OTHERS ARE BUYING.\"", "no": "\"NO. THAT ONE WAS ON HOLIDAY. OR ASLEEP.\"", "hints": ["The query makes one line per person. Now add up the pieces instead of counting the picks: SUM(quantity).", "Keep only September, with two conditions on transaction_at. Then look up the user_id in users.", "SELECT user_id, SUM(quantity) AS pieces FROM transactions WHERE transaction_type = 'PICK' AND transaction_at >= '2026-09-01' AND transaction_at < '2026-10-01' GROUP BY user_id ORDER BY pieces DESC;"], "label": "Most pieces picked in September"}
+   ],
+   "done": "\"BEER DELIVERED. HE CRIED A LITTLE. DON'T TELL ANYBODY.\""
+  },
+  {
+   "id": "o-fork",
+   "app": "Chat",
+   "from": "bram",
+   "pop": true,
+   "subject": "COME DOWN",
+   "needs": ["o-picker"],
+   "body": ["YOU SIT TOO MUCH. COME DOWN.", "BRING SHOES THAT CLOSE."],
+   "steps": {
+    "start": [
+     {"say": "What happens down there?", "reply": "WORK."},
+     {"say": "On my way. (takes a workday)", "reply": ["OK. THAT IS THE FORKLIFT. THAT IS THE BRAKE. THAT WAS THE PILLAR.", "NOOR SAYS HI. SHE WAS BEHIND IT.", "NOT BAD FOR A FIRST TIME. I WAS WORSE. I NEVER TOLD ANYBODY THAT."], "trust": {"bram": 5, "noor": 1}, "days": 1, "flag": "forklift", "to": "done"},
+     {"say": "I'm too busy today.", "reply": ["EVERYBODY IS BUSY.", "THE OFFER STANDS. THE PILLAR ALSO."], "trust": {"bram": -1}, "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "cs5",
+   "main": true,
+   "facts": true,
+   "app": "Mail",
+   "from": "ingrid",
+   "subject": "A small thing, order {left2_order}",
+   "needs": ["o-morning"],
+   "file": "Check the log",
+   "body": ["Hi there!", "I don't think we've met. A customer of ours, {left2_customer}, is missing {left2_qty} x {left2_name} ({left2_sku}) from order {left2_order}. They're very relaxed about it. They wrote a poem.", "Were they left behind? And if so, what do we owe them?", "Have a lovely day,", "Ingrid Solberg<br>Customer Happiness", "P.S. We really like working with you. My colleague in accounting says you're not exactly cheap, but I never look at the invoices."],
+   "brief": "Ingrid's customer misses {left2_qty} x {left2_sku} from order {left2_order}. You know this trick by now.",
+   "starter": "SELECT *\nFROM v_order_lines\nWHERE order_number = '{left2_order}';",
+   "trust": {"marit": 2, "dexter": 1},
+   "asks": [
+    {"id": "cs5-right", "days": 0, "ask": "Was it left behind?", "kind": "choice", "check": {"sql": "SELECT COUNT(*) > 0 FROM v_transactions t JOIN v_order_lines ol USING (sku) WHERE ol.order_number = '{left2_order}' AND t.sku = '{left2_sku}' AND t.transaction_type = 'ADJUST' AND t.to_location IS NOT NULL AND t.quantity = ol.qty_picked AND t.transaction_at > ol.shipped_at", "is": true}, "options": [{"say": "Yes, it was left behind", "right": true}, {"say": "No, everything was in the box", "no": "\"Oh! The poem was quite specific, though. Could you have one more look?\""}], "yes": "\"The poem was right! It usually is.\"", "hints": ["What happened to this product in the days after the order was shipped?", "Look for an ADJUST with the same quantity, where stock comes in.", "SELECT transaction_at, transaction_type, quantity, to_location FROM v_transactions WHERE sku = '{left2_sku}' AND transaction_type = 'ADJUST';"], "label": "Was it left behind?"},
+    {"id": "cs5-refund", "days": 1, "ask": "What do we owe them, in euros?", "field": "Amount", "kind": "money", "sql": "SELECT ROUND(qty_ordered * unit_price, 2) FROM v_order_lines WHERE order_number = '{left2_order}' AND sku = '{left2_sku}'", "yes": "\"Perfect. I'm sending it with a small poem back.\"", "no": "\"Hmm, that isn't what's on their receipt.\"", "traps": [{"sql": "SELECT unit_price FROM items WHERE sku = '{left2_sku}'", "say": "\"That's for one, I think? They're missing {left2_qty}.\""}], "hints": ["unit_price is the price of one piece.", "Multiply it by the number of pieces.", "SELECT qty_ordered * unit_price FROM v_order_lines WHERE order_number = '{left2_order}' AND sku = '{left2_sku}';"], "label": "Refund, in euros"}
+   ],
+   "done": "\"They wrote another poem. You're in it. It rhymes with warehouse, which I didn't know was possible.\""
+  },
+  {
+   "id": "o-tools",
+   "app": "Chat",
+   "from": "dexter",
+   "pop": true,
+   "subject": "I can hear you typing",
+   "needs": ["cs5"],
+   "facts": true,
+   "file": "Build your first tool",
+   "trust": {"dexter": 5, "marit": 2},
+   "brief": "One query for all of these cases. It needs three fields: :order_number, :sku and :quantity. It has to say \"left behind\" if the pieces came back into stock after the order had left, and something else if they didn't. Fill in the fields at the top and press Run to try it out.",
+   "starter": "-- :order_number, :sku and :quantity get filled in later\nWITH line AS (\n  SELECT * FROM v_order_lines\n  WHERE order_number = :order_number AND sku = :sku\n)\nSELECT t.transaction_at, t.transaction_type, t.quantity, t.to_location\nFROM v_transactions t, line\nWHERE t.sku = :sku\n  AND t.transaction_at > line.shipped_at\nORDER BY t.transaction_at;",
+   "asks": [
+    {"id": "o-form", "days": 2, "ask": "Make a form of it. I'll try it with two orders: one was left behind, and one wasn't.", "kind": "tool", "tool": "case", "title": "Was it left behind?", "inputs": ["order_number", "sku", "quantity"], "sql": "WITH line AS (\n  SELECT * FROM v_order_lines\n  WHERE order_number = :order_number AND sku = :sku\n), found AS (\n  -- came back into stock after the order had left\n  SELECT t.transaction_at, t.to_location\n  FROM v_transactions t, line\n  WHERE t.sku = :sku\n    AND t.transaction_type = 'ADJUST'\n    AND t.to_location IS NOT NULL\n    AND t.quantity = :quantity\n    AND t.transaction_at > line.shipped_at\n)\nSELECT CASE WHEN EXISTS (SELECT 1 FROM found)\n            THEN 'Left behind'\n            ELSE 'It went out with the order' END AS answer,\n       (SELECT to_location FROM found LIMIT 1) AS place,\n       line.shipped_at,\n       ROUND(line.unit_price * :quantity, 2) AS refund\nFROM line;", "tests": [{"put": {"order_number": "{left2_order}", "sku": "{left2_sku}", "quantity": "{left2_qty}"}, "want": ["left behind"]}, {"put": {"order_number": "{fine2_order}", "sku": "{fine2_sku}", "quantity": "{fine2_qty}"}, "not": ["left behind"]}], "yes": "\"Both right. And it took one second each. I'm going to miss the rhythm a bit.\"", "no": "", "hints": ["What did you always look for? An ADJUST after the order had left, with a to_location, and with the same quantity. Put exactly that into a second WITH, and call it found.", "Then let the query speak: CASE WHEN EXISTS (SELECT 1 FROM found) THEN 'Left behind' ELSE 'It went out with the order' END.", "CASE WHEN EXISTS (SELECT 1 FROM found) THEN 'Left behind' ELSE 'It went out with the order' END"], "show": "WITH line AS (\n  SELECT * FROM v_order_lines\n  WHERE order_number = :order_number AND sku = :sku\n), found AS (\n  -- came back into stock after the order had left\n  SELECT t.transaction_at, t.to_location\n  FROM v_transactions t, line\n  WHERE t.sku = :sku\n    AND t.transaction_type = 'ADJUST'\n    AND t.to_location IS NOT NULL\n    AND t.quantity = :quantity\n    AND t.transaction_at > line.shipped_at\n)\nSELECT CASE WHEN EXISTS (SELECT 1 FROM found)\n            THEN 'Left behind'\n            ELSE 'It went out with the order' END AS answer,\n       (SELECT to_location FROM found LIMIT 1) AS place,\n       line.shipped_at,\n       ROUND(line.unit_price * :quantity, 2) AS refund\nFROM line;", "label": "My first tool"}
+   ],
+   "done": "You'll find it in Tools, and next to every case under \"My tools\". You can change it whenever you like. A tool's never finished. That's also what my mother said about the garden.",
+   "body": ["That's the fourth time that you've typed the same query.", "I can hear it. It always has the same rhythm. I've started to nod along."],
+   "steps": {
+    "start": [
+     {"say": "They keep coming. Order, product, was it left behind.", "reply": ["And in a few weeks it's Black Friday. Last year we had two hundred of these in one weekend.", "If you do something three times, you should build something."], "to": "two"},
+     {"say": "I find it calming, in a way.", "reply": ["You won't in November. Last year we had two hundred of these in one weekend. I still dream about it.", "If you do something three times, you should build something."], "to": "two"}
+    ],
+    "two": [
+     {"say": "Build what?", "reply": ["A form. I've switched on Tools for you, it's next to Query.", "You write the query once. Where a value has to go, you write a name with a colon in front: :order_number, :sku, :quantity. Every name becomes a field.", "Next time you only fill in the fields, and it gives you the answer. Build it, and I'll try it out with two cases that I already know."], "flag": "tools", "to": "asks"}
+    ]
+   }
+  },
+  {
+   "id": "o-remove",
+   "app": "Mail",
+   "from": "everyone",
+   "subject": "RE: RE: RE: RE: RE: Please remove me from this list",
+   "needs": ["cs5"],
+   "body": ["<b>Hugo:</b> Good morning. I am still on this list.", {"if": {"choice": ["replyall", 2]}, "text": "<b>Mila:</b> Is there a new photo of the cat?"}, {"if": {"choice": ["replyall", 2]}, "text": "<b>Leo:</b> +1 for the cat."}, {"if": {"choice": ["replyall", 1]}, "text": "<b>Mila:</b> Isn't that {name}, who also wanted to be removed?"}, "<b>Anna:</b> What is this list even for?", "<b>Hugo:</b> That is what I have been asking since 2024."],
+   "choices": [
+    {"say": "Do nothing", "reply": "It goes quiet by itself. You feel it breathing, though."},
+    {"say": "Make a new list that has only Hugo on it", "reply": "Hugo now gets one mail a day, from himself. People say they've seen him smile.", "trust": {"dexter": 2, "noor": 2}, "flag": "hugo"},
+    {"say": "Send a photo of Pallet on a forklift", "reply": "Forty-one hearts. Bram asks for a calendar with twelve of these. He isn't joking. It takes you a day, and everybody knows your name now.", "days": 1, "trust": {"noor": 2, "marit": 2, "bram": 3, "priya": 2, "sander": 2, "dexter": 1}, "flag": "calendar"}
+   ]
+  },
+  {
+   "id": "cs6",
+   "facts": true,
+   "app": "Mail",
+   "from": "femke",
+   "subject": "Return, order {good_order}",
+   "needs": ["cs5"],
+   "file": "Check the return",
+   "body": ["Good morning,", "{good_customer} returned {good_qty} x {good_name} ({good_sku}) from order {good_order}. This time I'm asking before I say anything to the customer. I've learned from last month.", "Did it arrive, and can it be sold again? If so, how much do I refund?", "Kind regards,", "Femke Aalders<br>Customer Care"],
+   "brief": "{good_customer} returned {good_sku} from order {good_order}. Did it survive the trip?",
+   "starter": "SELECT *\nFROM v_transactions\nWHERE sku = '{good_sku}'\nORDER BY transaction_at DESC\nLIMIT 20;",
+   "trust": {"marit": 2},
+   "asks": [
+    {"id": "cs6-good", "days": 0, "ask": "What happened to the return?", "kind": "choice", "check": {"sql": "SELECT COUNT(*) > 0 FROM v_transactions WHERE sku = '{good_sku}' AND transaction_type = 'ADJUST' AND transaction_at >= '2026-09-01' AND transaction_at < '2026-09-30'", "is": false}, "options": [{"say": "It never arrived", "no": "\"The customer has a receipt again. They're getting good at receipts.\""}, {"say": "It arrived in good condition", "right": true}, {"say": "It arrived damaged", "no": "\"Oh dear. What does it say in the log? I'd like to tell them exactly.\""}], "yes": "\"Wonderful. I can finally send somebody good news.\"", "hints": ["Find the RETURN for this product in September.", "A broken return is written off a minute later, with an ADJUST. Is there one?", "SELECT transaction_at, transaction_type, quantity, reason_code FROM v_transactions WHERE sku = '{good_sku}' AND transaction_type IN ('RETURN', 'ADJUST');"], "label": "What happened to the return"},
+    {"id": "cs6-refund", "days": 1, "ask": "How much is the refund, in euros?", "field": "Amount", "kind": "money", "sql": "SELECT ROUND({good_qty} * unit_price, 2) FROM v_order_lines WHERE order_number = '{good_order}' AND sku = '{good_sku}' LIMIT 1", "yes": "\"Thank you. You're my favourite person at South-East. Please don't tell the others.\"", "no": "\"That's not the price they paid.\"", "hints": ["They returned {good_qty}. What did one cost?", "unit_price on the order line is what the customer paid for one.", "SELECT unit_price, {good_qty} * unit_price FROM v_order_lines WHERE order_number = '{good_order}' AND sku = '{good_sku}';"], "label": "Refund, in euros"}
+   ],
+   "done": "\"The customer says thank you, and asks if we also take back a sofa. We never sold them a sofa.\""
+  },
+  {
+   "id": "o-coffee",
+   "app": "Mail",
+   "from": "priya",
+   "subject": "Coffee, if you like",
+   "needs": ["cs6"],
+   "body": ["Dear {name},", "The good machine is free at ten. If you have time, you're welcome to join me. I have a new kind from Ethiopia, and nobody here who can appreciate it.", "Kind regards,", "Priya"],
+   "choices": [
+    {"say": "Go for a coffee", "reply": "She explains the machine as if it were an annual report. \"Nolan always paid for his cup,\" she says. \"People forget that about him.\" Then she looks at a pile of storage invoices, a little longer than she needs to.", "trust": {"priya": 4}, "flag": "coffee"},
+    {"say": "Ask if Dexter can come too", "reply": "\"That's kind of you,\" she says. \"But Dexter doesn't come to Finance any more. Not since the summer.\" You ask why. She offers you a biscuit. One is missing, and you know who has it.", "trust": {"priya": 2, "dexter": 1}, "flag": "coffee"},
+    {"say": "\"Sorry, no time today.\"", "reply": "\"Of course,\" she writes. Somehow that's worse than if she had been angry.", "trust": {"priya": -1}}
+   ]
+  },
+  {
+   "id": "o-join",
+   "app": "Chat",
+   "from": "noor",
+   "pop": true,
+   "subject": "the join",
+   "needs": ["o-lunch", "cs5"],
+   "if": {"flag": "teach"},
+   "file": "Work it out with Noor",
+   "body": ["ok i'm at your desk in 2 min. i have biscuits", "Dexter gave us one to try. he said \"two tables, one thing they both know\". then he put his headphones back on"],
+   "brief": "orders knows a client_id. clients knows what that number is called. A join puts them next to each other. Noor is holding the biscuits.",
+   "starter": "-- two tables, one thing they both know: client_id\nSELECT o.order_number, c.client_name\nFROM orders o\nJOIN clients c ON c.client_id = o.client_id\nLIMIT 20;",
+   "trust": {"noor": 5, "dexter": 2},
+   "asks": [
+    {"id": "o-joined", "days": 1, "ask": "how many orders did Verdel Cleaning have so far? but with the name in the query, not the number!!", "field": "Number", "kind": "int", "sql": "SELECT COUNT(*) FROM orders o JOIN clients c ON c.client_id = o.client_id WHERE c.client_name = 'Verdel Cleaning'", "yes": "\"wait. WAIT. that's it?? that's a join?? why does everybody make that face then\"", "no": "\"hmm. i counted on my fingers and it's not that. it was a lot of fingers\"", "traps": [{"sql": "SELECT COUNT(*) FROM orders", "say": "\"i think that's all of them. where does it say Verdel?\""}], "hints": ["The query already puts the name next to every order. Now keep only one name, and count.", "Add a WHERE on c.client_name, and use COUNT(*) instead of the columns.", "SELECT COUNT(*) FROM orders o JOIN clients c ON c.client_id = o.client_id WHERE c.client_name = 'Verdel Cleaning';"]}
+   ],
+   "done": "i'm going to join everything now. thank you. really"
+  },
+  {
+   "id": "cs7",
+   "facts": true,
+   "app": "Mail",
+   "from": "julien",
+   "subject": "Photo of a wet box, order {fine2_order}",
+   "needs": ["cs5", "o-picker"],
+   "file": "Check the log",
+   "body": ["Hi,", "New one. The customer didn't write much, but there's a photo. It shows a wet box, a wet hand and half a dog.", "<q>ONLY PAPER IN BOX. MUCH PAPER. WHERE IS {fine2_name}. {fine2_customer}</q>", "It's {fine2_qty} x {fine2_sku}, order {fine2_order}. The customer also says the box was \"already open, probably by you\". What do I tell them?", "Julien"],
+   "brief": "Order {fine2_order}, {fine2_qty} x {fine2_sku}. Only paper, much paper. Is that our fault?",
+   "starter": "SELECT *\nFROM v_order_lines\nWHERE order_number = '{fine2_order}';",
+   "trust": {"marit": 2},
+   "asks": [
+    {"id": "cs7-right", "days": 1, "ask": "Was it left out of the box?", "kind": "choice", "check": {"sql": "SELECT COUNT(*) > 0 FROM v_transactions WHERE sku = '{fine2_sku}' AND transaction_type = 'ADJUST' AND transaction_at >= '2026-09-01' AND transaction_at < '2026-09-30'", "is": false}, "options": [{"say": "Yes, it was left behind", "no": "\"OK, refunding. ... Hm, my system asks when you found the extra ones. When did you find them?\"", "note": "Blamed the warehouse for something that left in good order."}, {"say": "No, it left with the order", "right": true}], "yes": "\"Then I'll ask about the dog.\"", "hints": ["Look at what happened to the product after the order left.", "If it had stayed behind, somebody would have counted too many. That gives an ADJUST.", "SELECT transaction_at, transaction_type, quantity FROM v_transactions WHERE sku = '{fine2_sku}' AND transaction_at >= '2026-09-01';"], "label": "Was it left out?"}
+   ],
+   "done": "\"It was the dog.\""
+  },
+  {
+   "id": "cs8",
+   "facts": true,
+   "app": "Mail",
+   "from": "milo",
+   "subject": "Quick one: order {other_order}",
+   "needs": ["cs6"],
+   "file": "Look up the order",
+   "body": ["Hello,", "Can you send me everything you have on order {other_order}? Name, address, what was in it. My manager is standing behind me, so the faster the better.", "Thanks!", "Milo<br>Customer Service"],
+   "brief": "Milo wants everything about order {other_order}. That's quickly done. Whose order is it, actually?",
+   "starter": "SELECT *\nFROM orders\nWHERE order_number = '{other_order}';",
+   "trust": {"dexter": 3, "marit": 2},
+   "asks": [
+    {"id": "cs8-whose", "days": 1, "ask": "What do you send Milo?", "kind": "choice", "check": {"sql": "SELECT client_id <> 2 FROM orders WHERE order_number = '{other_order}'", "is": true}, "options": [{"say": "Everything, as asked", "no": "Dexter leans over. \"Hold on. Look at the client_id. Does Milo work for them?\"", "note": "Nearly sent one client's customer data to another."}, {"say": "\"This order isn't yours, so I can't share it.\"", "right": true}], "yes": "\"Oh! I mixed up two digits. My manager says you passed the test. There wasn't a test. She just says that.\"", "hints": ["Before you send anything about an order, check whose it is.", "Look at client_id on the order, and at which client Milo works for.", "SELECT o.order_number, c.client_name FROM orders o JOIN clients c ON c.client_id = o.client_id WHERE o.order_number = '{other_order}';"], "label": "About order {other_order}"}
+   ],
+   "done": "\"Found the right one myself. Thank you for being annoying. In the good way.\""
+  },
+  {
+   "id": "o-badge",
+   "app": "Mail",
+   "from": "facilities",
+   "subject": "A problem with the cat's badge",
+   "needs": ["o-picker"],
+   "body": ["Dear colleague,", "The very small badge for Pallet has arrived. Unfortunately something went wrong when we ordered it. The cat now has access to every door in the building, including the cold store, the server room and the office of the CTO.", "<img class=\"shot\" src=\"people/pallet-photo.jpg\" alt=\"Pallet, an orange cat with a badge that says PALLET, looks into the camera\">", "This is more than you have. It's more than we have.", "What should we do?", "Facilities"],
+   "choices": [
+    {"say": "Block the badge", "reply": "The badge is blocked. The next morning it works again. Nobody knows how. Pallet looks at you for a long time.", "trust": {"marit": 1}},
+    {"say": "Ask for the same rights as the cat", "reply": "\"You would have to be a cat,\" writes Facilities. They have clearly thought about it.", "trust": {"marit": 1, "dexter": 1}},
+    {"say": "Borrow the badge for a day", "reply": "You see the cold store at last. It's cold. In the server room there's a chair with a blanket, and one screen that is on. It says: storage_invoice_FINAL_2, next run 02:00. Pallet wants the badge back.", "days": 1, "note": "Used the badge of a cat.", "trust": {"noor": 2}, "flag": "serverroom"}
+   ]
+  },
+  {
+   "id": "urgent3",
+   "facts": true,
+   "minutes": 15,
+   "app": "Mail",
+   "from": "milo",
+   "subject": "They are not angry. That's the problem.",
+   "needs": ["cs8", "o-picker"],
+   "file": "Take the case",
+   "body": ["Our biggest shop is on the line: {whole_customer}. They always shout. Today they don't. The manager speaks very slowly.", "<q>We are not angry. We are just counting. We would like to know how many orders you have shipped to us since August. And when the last one left. We will wait. We have a chair.</q>", "If your number isn't the same as theirs, I think they'll leave us. Please hurry. I can hear the chair.", "Milo"],
+   "brief": "{whole_customer} is counting. So should you. Shops and people are in the table customers.",
+   "starter": "SELECT *\nFROM customers\nWHERE customer_name = '{whole_customer}';",
+   "trust": {"dexter": 2, "marit": 3},
+   "asks": [
+    {"id": "u3-count", "days": 0, "ask": "How many orders have we shipped to them?", "field": "Number", "kind": "int", "sql": "SELECT COUNT(*) FROM orders WHERE order_status = 'SHIPPED' AND customer_id = (SELECT customer_id FROM customers WHERE customer_name = '{whole_customer}')", "yes": "\"They have the same number. The chair creaked. I think that's good.\"", "no": "\"They said 'interesting'. Please check again.\"", "traps": [{"may_match": true, "sql": "SELECT COUNT(*) FROM orders WHERE customer_id = (SELECT customer_id FROM customers WHERE customer_name = '{whole_customer}')", "say": "\"That's what they ordered, I think. How many have really left?\""}], "hints": ["Find the customer_id of the shop first. Orders only knows that number.", "Count the orders with that customer_id and the status SHIPPED.", "SELECT COUNT(*) FROM orders WHERE customer_id = ... AND order_status = 'SHIPPED';"], "label": "Orders shipped to them"},
+    {"id": "u3-last", "days": 0, "ask": "On which date did the last one leave?", "field": "2026-09-30", "kind": "text", "sql": "SELECT date(MAX(shipped_at)) FROM orders WHERE customer_id = (SELECT customer_id FROM customers WHERE customer_name = '{whole_customer}')", "yes": "\"Correct, they say. They're standing up. They're... thanking us?\"", "no": "\"They have a different date. They wrote it down on paper. With a pen.\"", "hints": ["shipped_at has the moment. You need the latest one.", "MAX gives you the highest value, and for dates that's the last one. Write it like 2026-09-30.", "SELECT MAX(shipped_at) FROM orders WHERE customer_id = ...;"], "label": "The last one left on"}
+   ],
+   "done": "\"They hung up. And then they ordered twice as much. I have no idea what just happened, but do it again.\"",
+   "taken": "Milo, Dexter here. I've sent them the number and the date, and both match. Tell them they can keep the chair."
+  },
+  {
+   "id": "o-kevin",
+   "app": "Mail",
+   "from": "kevin",
+   "subject": "Exciting career opportunity (not a trick)",
+   "needs": ["o-badge"],
+   "body": ["Hello dear {name},", {"if": {"choice": ["kevin", 0]}, "text": "My old address stopped working, very strange. So this is a new one, and I am also a new Kevin."}, {"if": {"choice": ["kevin", 1]}, "text": "You did not answer my last mail about the gift card, but I am not hurt."}, "I work in recruitment now. You have been selected for a top position. To apply, please send me your CV, your password and a short text about your dreams.", "Normal regards,", "Kevin"],
+   "choices": [
+    {"say": "Report it to Dexter", "reply": "\"Normal regards,\" reads Dexter. \"He's back. I almost missed him.\" He blocks the address and writes the date on a list. It's a long list.", "trust": {"dexter": 3}},
+    {"say": "Send him only the text about your dreams", "reply": "Three paragraphs. He answers: \"This is beautiful. I also wanted to be a baker.\" He doesn't ask for the password again.", "trust": {"noor": 2}, "flag": "baker"},
+    {"say": "Send him your CV", "danger": "Your CV goes to a man who may not be a recruiter.", "reply": "He sends it on to everybody he knows, and that includes everybody at South-East. Marit has corrected a spelling mistake.", "trust": {"marit": -2}, "note": "Applied for a job with Kevin."}
+   ]
+  },
+  {
+   "id": "o-drinks",
+   "app": "Mail",
+   "from": "marit",
+   "subject": "Friday drinks!",
+   "needs": ["o-kpi", "cs6", "o-picker"],
+   "body": ["Hi all,", "It's the last Friday before the busy season, so the drinks are on me. One each. I've seen what happens with two.", "There are four tables and one plant. Sit wherever you like!", "Marit"],
+   "choices": [
+    {"say": "Sit with Noor", "reply": "Noor has saved you half a chair. You make up a life story for everybody in the room. Yours is that you were raised by pallets. At the end Noor says: \"i was going to quit in week two. glad i didn't.\"", "trust": {"noor": 6}, "friend": "noor"},
+    {"say": "Sit with Dexter", "reply": "Without the headphones he's a different person. He does a very good impression of a printer. Somebody at the next table mentions Nolan, and Dexter smiles politely and gets everybody a glass of water.", "trust": {"dexter": 6}, "friend": "dexter"},
+    {"say": "Sit with Bram", "reply": "HE ALSO SPEAKS LIKE THAT. He tells you about the winter of 2012, when the roof came down and nobody lost their job, because he counted everybody twice. You're allowed to use his mug.", "trust": {"bram": 6}, "friend": "bram"},
+    {"say": "Sit with Priya", "reply": "She drinks tea and sees everything. \"That man laughs too loudly when Callum is in the room,\" she says. \"And you don't laugh at all. Good.\" You didn't know who Callum was. Now you do: the tall one who didn't say hello.", "trust": {"priya": 6}, "friend": "priya"}
+   ]
+  },
+  {
+   "id": "o-wall",
+   "app": "Chat",
+   "from": "noor",
+   "pop": true,
+   "subject": "shhh",
+   "needs": ["o-drinks"],
+   "body": ["are you at your desk", "don't type so loud. listen to the wall"],
+   "steps": {
+    "start": [
+     {"say": "What am I listening to?", "reply": ["Marit is in there with HR", "she just said \"I don't care what the budget says, I've seen what happens when somebody's good at this and we don't look after them\"", "i think she means you. the first part"], "to": "two"},
+     {"say": "We shouldn't listen.", "reply": ["ok but it's a very thin wall", "she said your name. she said it loud"], "to": "two"}
+    ],
+    "two": [
+     {"say": "And what about you?", "reply": ["i asked her this morning. she said \"one at a time\"", "it's fine. it's fine!!", "no really. go be a junior something. i'll be the one behind the pillar"], "trust": {"noor": 3}, "to": "done"},
+     {"say": "What did HR say?", "reply": ["\"fine.\" and then something fell. i think it was a happy cup"], "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "o-slide",
+   "main": true,
+   "crisis": true,
+   "app": "Mail",
+   "from": "sander",
+   "subject": "THE BOX IS EMPTY",
+   "needs": ["o-nolan", "o-kpi", "o-picker", "cs5"],
+   "snapshot": 2,
+   "minutes": 15,
+   "clock": "Sander presents in",
+   "hush": "THE BOX!! PLEASE!!",
+   "bonus": "the box was full",
+   "good": "There is a number in the box",
+   "bad": "The box stayed empty",
+   "body": ["I'm in the meeting room. Everybody is here. My boss is here. HIS boss is here.", "I have the slide. It's a beautiful slide. The box is empty.", "CALL ME"],
+   "call": "\"It's in FIFTEEN MINUTES and the box is EMPTY and they are all LOOKING at it!!\"",
+   "friends": {"noor": "Noor walks in with biscuits and asks everybody how they are.", "dexter": "Dexter goes in and does the printer.", "bram": "Bram is standing in front of the door. NOBODY GOES IN YET.", "priya": "Priya asks for a point of order. There is no such thing, but nobody dares to say it."},
+   "brief": "October, up to this afternoon. How many orders left on time, in percent? One decimal, because Sander's boss likes decimals.",
+   "starter": "SELECT COUNT(*)\nFROM orders\nWHERE shipped_at >= '2026-10-01';",
+   "trust": {"sander": 6, "marit": 3},
+   "asks": [
+    {"id": "o-s1", "days": 0, "ask": "How many orders have left since 1 October?", "field": "Number", "kind": "int", "sql": "SELECT COUNT(*) FROM orders WHERE shipped_at >= '2026-10-01'", "yes": "\"OK OK OK. That's the big one. Next!\"", "no": "\"That's not it, is it? Since the FIRST!\"", "hints": ["The query is already there. Did you run it?", "shipped_at is when an order left. October starts on the 1st.", "SELECT COUNT(*) FROM orders WHERE shipped_at >= '2026-10-01';"]},
+    {"id": "o-s2", "days": 0, "ask": "And how many of those left on time?", "field": "Number", "kind": "int", "sql": "SELECT COUNT(*) FROM orders WHERE shipped_at >= '2026-10-01' AND shipped_at <= ship_by", "yes": "\"That's almost all of them!\"", "no": "\"On TIME! Not late! The other way round?\"", "traps": [{"sql": "SELECT COUNT(*) FROM orders WHERE shipped_at >= '2026-10-01' AND shipped_at > ship_by", "say": "\"Is that the late ones?? I need the good ones!\""}], "hints": ["On time means that it left before the promise, or exactly then.", "The promise is ship_by.", "... AND shipped_at <= ship_by;"]},
+    {"id": "o-s3", "days": 0, "ask": "So what goes in the box? In percent, with one decimal.", "field": "Percent", "kind": "percent", "sql": "SELECT ROUND(100.0 * SUM(shipped_at <= ship_by) / COUNT(*), 1) FROM orders WHERE shipped_at >= '2026-10-01'", "yes": "\"...Really?? Last month it was 94!\"", "no": "\"My boss's boss has a calculator. He's shaking his head.\"", "hints": ["Divide the ones on time by all of them, and multiply by 100.", "In SQL, write 100.0 and not 100. Otherwise it throws away everything behind the point.", "SELECT 100.0 * SUM(shipped_at <= ship_by) / COUNT(*) FROM orders WHERE shipped_at >= '2026-10-01';"]},
+    {"id": "o-s4", "days": 0, "ask": "\"But that's too good! Nobody will believe it. Can it be 95?\"", "kind": "choice", "options": [{"say": "No. It's the real number, and I can show them where it comes from.", "right": true}, {"say": "Fine. Make it 95.", "no": "\"Thank you thank you!! ... Oh no. Priya is asking where the 95 comes from. She's looking at me. Now she's looking at the door. She's looking at YOU.\"", "warn": "Changed a number because somebody asked nicely"}], "yes": "\"OK. OK! I'm putting it in the box. Wish me luck.\"", "hints": ["You know this one.", "What would you say if somebody asked you next month?", "SELECT 'the real number';"]}
+   ],
+   "made": "Sander puts the real number in the box. His boss looks at it for a long time. \"So we're actually good at this?\" he says. In all those years, nobody had ever told him.",
+   "missed": "Sander shows the slide with an empty box. His boss's boss calls it \"very modern\". They talk about it for an hour, and nobody asks for the number."
+  }
+ ],
+ "photos": {"marit": "marit.jpg", "callum": "callum.jpg", "dexter": "dexter.jpg", "noor": "noor.jpg", "priya": "priya.jpg", "sander": "sander.jpg", "pallet": "pallet.jpg", "astrid": "astrid.jpg", "femke": "femke.jpg", "ines": "ines.jpg", "ingrid": "ingrid.jpg", "julien": "julien.jpg", "vos": "vos.jpg", "nolan": "nolan.jpg", "yusuf": "yusuf.jpg"},
+ "gifts": {"plant": "A plant, from Noor", "coffee": "Good coffee, from Priya", "bowl": "A bowl for the cat, from Facilities", "headphones": "Headphones like Dexter's. Nothing is playing"},
+ "night": {"date": "2026-10-31", "time": "02:00", "from": "report-server", "subject": "Job finished", "body": ["report: storage_invoice_FINAL_2", "started by: nblom (user 19)", "status: OK", "sent to: 1 client"], "line": "Marit said in September that she would close that account. She has a lot on her list."},
+ "promotion": {"role": "Junior Analyst", "text": "Marit won. From 1 November you have a real contract: €2,300 a month, and a chair that goes up <i>and</i> down.", "button": "Put on your new badge"},
+ "end": {"date": "2026-11-02", "time": "06:00", "from": "bram", "text": "BLACK FRIDAY IS IN 25 DAYS. FROM TODAY YOU ARE ON THE FLOOR. WEAR SHOES.", "think": ""},
+ "urgent": {"bonus": 25, "five": "Five minutes left for {who}. Shall I take it from here?", "one": "One minute. I have my fingers on the keyboard.", "offer": "I can finish this one for you. No drama. But the client will remember who solved it, and it won't be you.", "early": "Got it. Good that you said something in time. That's worth more than you think.", "out": "Time's up, so I've sent the answer myself. The client is fine. HR counts these, I'm afraid. Next time, shout a little earlier."}
+}

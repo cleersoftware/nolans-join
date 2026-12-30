@@ -1,0 +1,265 @@
+{
+ "month": 20,
+ "name": "April",
+ "role": "Head of Data",
+ "days": [610, 635],
+ "payday": "2028-04-28",
+ "workdays": 17,
+ "salary": 7000,
+ "calendar": ["2028-04-03", "2028-04-04", "2028-04-05", "2028-04-06", "2028-04-07", "2028-04-10", "2028-04-11", "2028-04-12", "2028-04-13", "2028-04-14", "2028-04-18", "2028-04-19", "2028-04-20", "2028-04-21", "2028-04-24", "2028-04-25", "2028-04-26", "2028-04-27"],
+ "people": {"marit": "Marit Okafor, Operations", "dexter": "Dexter Lindgren, Senior Analyst", "bram": "Bram Visser, Floor", "noor": "Noor Haddad, Analyst", "priya": "Priya Raman, Finance", "sander": "Sander de Wit, Sales", "facilities": "Facilities", "kevin": "Kevin, Normaal Brood", "everyone": "All staff (43 people)", "hr": "Human Resources, South-East", "milo": "Milo Brandt, milo.brandt@oat-and-anchor-foods.example.com", "femke": "Femke Aalders, femke.aalders@casa-morrow.example.com", "julien": "Julien Carpentier, julien.carpentier@verdel-cleaning.example.com", "ingrid": "Ingrid Solberg, ingrid.solberg@luma-nord-electronics.example.com", "boss": "Rutger van den Berg, Sales Director", "yusuf": "Yusuf Demir, IT", "callum": "Callum Reid, CTO", "canteen": "The canteen", "vos": "Margaret Vos, External Auditor", "pallet": "Pallet, Pest Control", "gerda": "Gerda Blume, gerda@gerdas-garden.example.com", "tilda": "Tilda Roos, tilda.roos@oat-and-anchor-foods.example.com", "henrik": "Henrik Dahl, henrik.dahl@luma-nord-electronics.example.com", "claes": "P. Claes, Food Safety Agency", "ines": "Ines Duarte, VP Operations", "intern": "Your intern, Junior Analyst", "astrid": "Astrid Holm, Norrgate Group", "nolan": "Nolan Blom", "suitcases": "Norrgate Internal Audit, Three people", "lawyer": "Prof. Dr. A. Van Acker, Attorney at law", "analyst": "An analyst, analyst@havik-logistics.example.com"},
+ "items": [
+  {
+   "id": "ap-box",
+   "app": "Mail",
+   "from": "yusuf",
+   "subject": "The mailbox",
+   "main": true,
+   "file": "Open the mailbox",
+   "brief": "The table old_mails. Look for the mails from Nolan to Callum that are about the storage invoice, and for the one that came back.",
+   "starter": "SELECT sent_at, sender, receiver, subject, body\nFROM old_mails\nORDER BY sent_at;",
+   "trust": {"marit": 3, "priya": 3},
+   "asks": [
+    {"id": "ap-warned", "days": 1, "ask": "How many mails did Nolan write to Callum with \"storage invoice\" in the subject?", "field": "Number", "kind": "int", "sql": "SELECT COUNT(*) FROM old_mails WHERE sender = 'Nolan Blom' AND receiver = 'Callum Reid' AND subject LIKE '%storage invoice%'", "yes": "\"Three,\" says Yusuf. \"I'd have given up after one. No, that isn't true. I'd have gone up there and pulled out a plug.\"", "no": "\"Only from Nolan, only to Callum.\"", "hints": ["Filter on sender and receiver.", "subject LIKE '%storage invoice%'", "SELECT COUNT(*) FROM old_mails WHERE sender = 'Nolan Blom' AND receiver = 'Callum Reid' AND subject LIKE '%storage invoice%';"], "label": "Warnings"},
+    {"id": "ap-answer", "days": 1, "ask": "On which date did Callum answer?", "field": "2025-01-01", "kind": "text", "sql": "SELECT date(sent_at) FROM old_mails WHERE sender = 'Callum Reid' AND receiver = 'Nolan Blom' AND subject LIKE '%storage invoice%'", "yes": "\"Three words,\" says Yusuf. \"Clients paid double for another year because of three words.\"", "no": "\"That's a different one. The answer to the invoice mails.\"", "hints": ["Now the other way round: from Callum to Nolan.", "It's a RE: to the third mail.", "SELECT sent_at, body FROM old_mails WHERE sender = 'Callum Reid' AND receiver = 'Nolan Blom' AND subject LIKE '%storage invoice%';"], "label": "The answer came on"}
+   ],
+   "done": "\"There's something odd, though,\" says Yusuf. \"Between the end of March 2026 and the day he left there's nothing. Four months. Somebody's cut it out, very neatly. It wasn't me. I can't do anything neatly.\"",
+   "body": ["{name},", "Here it is. Nolan's mailbox. \"To be deleted\", since August 2026. It's on my list between \"new batteries\" and \"find out what this cable does\". I've never been so glad about a list that I didn't finish.", "I haven't read it. All right, I've read the ones about the stapler.", "Ines wants to know: how often did he warn Callum about the invoice? And on which day did he get an answer?", "Yusuf"]
+  },
+  {
+   "id": "ap-read",
+   "app": "Chat",
+   "from": "intern",
+   "pop": true,
+   "subject": "I've read all of it",
+   "needs": ["ap-box"],
+   "body": ["I've read the whole mailbox. I hope that was allowed.", "I laughed about the jelly, and then I got to August. Now I miss somebody whom I've never met."],
+   "steps": {
+    "start": [
+     {"say": "What struck you?", "reply": ["He's nice to everybody. Until the very end.", "And the whale has a name. Did you see that? Henrietta."], "trust": {"intern": 4}, "to": "two"},
+     {"say": "Me too.", "reply": ["He sat at your desk. Did you know that he looked for pens on his second day?"], "trust": {"intern": 3}, "to": "two"}
+    ],
+    "two": [
+     {"say": "Is there anything that you don't understand?", "reply": ["One thing. Why did he ask Dexter to lunch about it? \"You know that one better than anybody.\"", "It's probably nothing. Dexter knows all the reports better than anybody."], "flag": "betterthan", "to": "done"},
+     {"say": "Write down what you'd have done in his place.", "reply": ["I've already done that. It's one line. \"Go to Marit's office and don't leave.\""], "trust": {"intern": 4}, "flag": "dontleave", "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "ap-27",
+   "app": "Mail",
+   "from": "intern",
+   "subject": "Number 27",
+   "main": true,
+   "needs": ["ap-read"],
+   "file": "Solve number 27",
+   "brief": "Run it, and then read it from the inside out. What does a count? What does b keep? And who'd want to know that, every morning at ten past ten?",
+   "starter": "-- 27: this works. don't ask. N.\nWITH a AS (\n  SELECT strftime('%w', transaction_at) AS d, strftime('%H', transaction_at) AS h, COUNT(*) AS n\n  FROM transactions\n  WHERE transaction_type = 'PICK' AND transaction_at < '2028-04-01'\n  GROUP BY d, h\n), b AS (\n  SELECT d, h, RANK() OVER (PARTITION BY d ORDER BY n DESC) AS r\n  FROM a\n  WHERE h BETWEEN '11' AND '14'\n)\nSELECT d, h\nFROM b\nWHERE r = 1 AND d BETWEEN '1' AND '5'\nORDER BY d;",
+   "trust": {"intern": 6, "marit": 2},
+   "asks": [
+    {"id": "ap-rank", "days": 2, "ask": "What stays in b with r = 1?", "kind": "choice", "options": [{"say": "The first pick of every day", "no": "There's no first and no last in it. It's all about how many."}, {"say": "For every weekday, the hour around lunchtime in which the most is picked", "right": true}, {"say": "The hour with the fewest picks", "no": "It says DESC. So it's the other way round. That's exactly what's strange about it."}], "yes": "\"The BUSIEST hour,\" says {intern}. \"But why would he want to know that?\"", "hints": ["PARTITION BY d starts again at 1 for every weekday.", "ORDER BY n DESC: the highest number gets place 1.", "SELECT strftime('%w', transaction_at) AS d, strftime('%H', transaction_at) AS h, COUNT(*) FROM transactions WHERE transaction_type = 'PICK' GROUP BY 1, 2 HAVING h BETWEEN '11' AND '14' ORDER BY 1, 3 DESC;"], "label": "It finds"},
+    {"id": "ap-wed", "days": 1, "ask": "Which hour does it give for Wednesday? 0 is Sunday.", "field": "Hour", "kind": "int", "sql": "SELECT CAST(h AS INTEGER) FROM (SELECT h, RANK() OVER (ORDER BY n DESC) AS r FROM (SELECT strftime('%H', transaction_at) AS h, COUNT(*) AS n FROM transactions WHERE transaction_type = 'PICK' AND transaction_at < '2028-04-01' AND strftime('%w', transaction_at) = '3' GROUP BY h) WHERE h BETWEEN '11' AND '14') WHERE r = 1", "yes": "\"So on Wednesdays he always disappeared at that time,\" says {intern}. \"Marit remembers it. She thought that he had a dentist.\"", "no": "\"Which number is Wednesday?\"", "hints": ["Sunday is 0, Monday is 1.", "Look at the line with d = 3.", "SELECT CAST(h AS INTEGER) FROM (SELECT h, RANK() OVER (ORDER BY n DESC) AS r FROM (SELECT strftime('%H', transaction_at) AS h, COUNT(*) AS n FROM transactions WHERE transaction_type = 'PICK' AND transaction_at < '2028-04-01' AND strftime('%w', transaction_at) = '3' GROUP BY h) WHERE h BETWEEN '11' AND '14') WHERE r = 1;"], "label": "On Wednesdays at"},
+    {"id": "ap-for", "days": 0, "ask": "So what's number 27 for?", "kind": "choice", "options": [{"say": "To check if Bram's people are working", "no": "Nolan? He'd rather have eaten the stapler. With the jelly."}, {"say": "To plan the trucks", "no": "The trucks leave in the afternoon. And he'd have told somebody about it."}, {"say": "When the whole floor is picking, there's no queue in the canteen", "right": true}], "yes": "It's quiet for three seconds. Then {intern} laughs so loudly that Pallet falls off the printer.", "hints": ["It's lunchtime. Everybody's busy in the hall. Where is nobody?", "Think of soup.", "SELECT 'no queue';"], "label": "It's for"}
+   ],
+   "done": "\"It still works,\" writes {intern} the next day. \"I was all alone there. The cook gave me two bowls. I asked if anybody else ever came at that time. He said: 'Not since August 2026.'\"",
+   "body": ["Hi {name},", "You once told me about Nolan's 63 saved queries. I've gone through all of them. Only one is left that nobody understands. It's number 27, and it says: \"this works. don't ask.\"", "It gives five lines with two numbers in each. It isn't used in any report. But he ran it every single day, at ten past ten in the morning. I've checked.", "I'm asking. What is it for?", "{intern}"]
+  },
+  {
+   "id": "ap-half",
+   "app": "Mail",
+   "from": "ines",
+   "subject": "Timeline",
+   "main": true,
+   "needs": ["ap-box"],
+   "file": "Build the timeline",
+   "brief": "Everything that was paid too much, per month, and added up month after month. In which period does the total reach half of everything?",
+   "starter": "WITH per_month AS (\n  SELECT i.period, SUM(i.amount - i.places_used * 30 * r.storage_rate) AS extra\n  FROM invoices i\n  JOIN client_rates r ON r.client_id = i.client_id\n    AND i.period || '-01' >= r.valid_from\n    AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to)\n  WHERE i.report_name = 'storage_invoice_FINAL_2'\n  GROUP BY i.period\n)\nSELECT period, extra\nFROM per_month\nORDER BY period;",
+   "trust": {"priya": 4, "marit": 2},
+   "asks": [
+    {"id": "ap-when", "days": 3, "ask": "In which month was half of all the money already gone? Like 2026-01.", "field": "2026-00", "kind": "text", "sql": "WITH m AS (SELECT i.period, SUM(i.amount - i.places_used * 30 * r.storage_rate) AS extra FROM invoices i JOIN client_rates r ON r.client_id = i.client_id AND i.period || '-01' >= r.valid_from AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to) WHERE i.report_name = 'storage_invoice_FINAL_2' GROUP BY i.period), t AS (SELECT period, SUM(extra) OVER (ORDER BY period) AS total, SUM(extra) OVER () AS everything FROM m) SELECT MIN(period) FROM t WHERE total >= everything / 2", "yes": "\"So half of it came after everybody could have known.\" It's a long sentence, for her.", "no": "\"No. Add it up, month after month.\"", "hints": ["SUM(extra) OVER (ORDER BY period) gives you the running total.", "SUM(extra) OVER () gives you everything. Look for the first month in which the running total is at least half of that.", "WITH m AS (SELECT i.period, SUM(i.amount - i.places_used * 30 * r.storage_rate) AS extra FROM invoices i JOIN client_rates r ON r.client_id = i.client_id AND i.period || '-01' >= r.valid_from AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to) WHERE i.report_name = 'storage_invoice_FINAL_2' GROUP BY i.period), t AS (SELECT period, SUM(extra) OVER (ORDER BY period) AS total, SUM(extra) OVER () AS everything FROM m) SELECT MIN(period) FROM t WHERE total >= everything / 2;"], "label": "Half of it was gone by"}
+   ],
+   "done": "\"Good.\" After a minute there's a second mail. She's never done that before. \"Thank you.\"",
+   "body": ["I need a timeline.", "In which month had half of the damage already been done? This building.", "Then I know what waiting cost.", "I. Duarte"]
+  },
+  {
+   "id": "ap-sorry",
+   "app": "Mail",
+   "from": "marit",
+   "subject": "Who was kind to him?",
+   "main": true,
+   "needs": ["ap-read"],
+   "python": true,
+   "file": "Count the sorries",
+   "brief": "body.lower().count('sorry') counts how often the word is in a text. The dictionary sorry has the total per sender.",
+   "starter": "mails = ask('SELECT sender, body FROM old_mails')\n\nsorry = {}\nfor sender, body in mails:\n    sorry[sender] = sorry.get(sender, 0) + body.lower().count('sorry')\n\nprint(sorry)\n\n# who said it the most?\n",
+   "trust": {"marit": 6},
+   "asks": [
+    {"id": "ap-who", "days": 1, "ask": "Who says sorry the most?", "field": "First and last name", "kind": "text", "sql": "SELECT sender FROM old_mails GROUP BY sender ORDER BY SUM((LENGTH(body) - LENGTH(REPLACE(LOWER(body), 'sorry', ''))) / 5) DESC LIMIT 1", "yes": "\"Dexter,\" says Marit. \"I thought so. He says it when somebody else steps on his foot.\" She looks out of the window. \"But that's rather a lot of sorry, for somebody who hadn't done anything.\"", "no": "\"No, somebody says it far more often.\"", "hints": ["Print the dictionary and have a look.", "max(sorry, key=sorry.get)", "print(max(sorry, key=sorry.get))"], "py": "mails = ask('SELECT sender, body FROM old_mails')\n\nsorry = {}\nfor sender, body in mails:\n    sorry[sender] = sorry.get(sender, 0) + body.lower().count('sorry')\nprint(max(sorry, key=sorry.get))", "label": "Says sorry the most"},
+    {"id": "ap-many", "days": 0, "ask": "And how often?", "field": "Number", "kind": "int", "sql": "SELECT SUM((LENGTH(body) - LENGTH(REPLACE(LOWER(body), 'sorry', ''))) / 5) AS n FROM old_mails GROUP BY sender ORDER BY n DESC LIMIT 1", "yes": "\"I'm going to bring him a cup of tea,\" says Marit. \"A warm one.\"", "no": "\"Count again. The word can be in one mail twice.\"", "hints": ["It's in the dictionary.", "max(sorry.values())", "print(max(sorry.values()))"], "py": "mails = ask('SELECT sender, body FROM old_mails')\n\nsorry = {}\nfor sender, body in mails:\n    sorry[sender] = sorry.get(sender, 0) + body.lower().count('sorry')\nprint(max(sorry.values()))", "label": "How often"}
+   ],
+   "done": "You see her standing at his desk, a bit later. She puts down the cup. He says sorry.",
+   "body": ["Hi {name},", "I've read the mail in which he asks me how often you have to say something. I answered that I was in Hamburg. And on Monday I'd forgotten about it. I've been sitting here with that for an hour.", "I'd like to know something that has nothing to do with money. Somebody in there says sorry all the time. Who is it? I've got a feeling, but I'd like to be sure.", "Marit"]
+  },
+  {
+   "id": "ap-hint",
+   "app": "Mail",
+   "from": "analyst",
+   "subject": "(no subject)",
+   "needs": ["ap-sorry"],
+   "choices": [
+    {"say": "\"Then whose report is it?\"", "reply": "\"i know it,\" comes the answer. \"but if i tell you, it's gossip. if you find it, it's a fact.\"", "flag": "whose"},
+    {"say": "\"The other end. You mean Callum's mailbox.\"", "reply": "\"i didn't say anything,\" it says. And then: \"you were always quick.\" You read that word again. Always?", "flag": "whose"},
+    {"say": "\"Is he all right? Nolan?\"", "reply": "It takes a while. \"he's fine,\" it says. \"he brings cake on fridays. he asked me what you're like. i said: like somebody who asks if other people are all right.\"", "flag": "whose"}
+   ],
+   "body": ["hello again", "you've got his mailbox now. good. i know somebody who's very relieved about that", "read his last mail once more, the one to everybody. \"the report isn't mine, but the comment is.\" it's the truest sentence in the whole story, and forty-three people thought he was being funny", "and there are four months missing. they're still somewhere. a mail always has two ends"],
+   "if": {"not": "noor_lost"}
+  },
+  {
+   "id": "ap-callum",
+   "app": "Mail",
+   "from": "callum",
+   "subject": "Off the record",
+   "needs": ["ap-half"],
+   "choices": [
+    {"say": "Forward it to Ines", "reply": "It takes four seconds. You read the answer standing up. \"Noted.\" In the afternoon Callum's assistant carries a plant out of his office, very carefully, as if it could fall asleep.", "trust": {"priya": 5, "marit": 4, "bram": 3}, "flag": "forwarded"},
+    {"say": "Go and see him", "reply": "He looks tired up close. \"I was going to repair it,\" he says. \"Then it was already so big. You think: next month it'll be easier.\" You believe him. That's the worst thing about it. \"I'm not going to be less thorough,\" you say. \"No,\" he says. \"I thought so.\"", "trust": {"marit": 2, "dexter": 3}, "flag": "sawcallum"},
+    {"say": "\"It's Alan, isn't it?\"", "reply": "He doesn't get it. Then he does. It's the only time that you've ever seen him laugh. It doesn't help him, but it's a nice laugh.", "trust": {"noor": 2, "priya": 2}, "flag": "itsalan"}
+   ],
+   "body": ["{name},", "I hear that there's a mailbox. Old mails can be misunderstood. People write things in a hurry.", "I've always seen something in you. When I go up at Norrgate, I'll need somebody here. CTO. It's a nice office, there's a plant.", "You only have to be a little bit less thorough. Just this once.", "Callum"]
+  },
+  {
+   "id": "ap-letters",
+   "app": "Mail",
+   "from": "priya",
+   "subject": "The envelopes",
+   "main": false,
+   "needs": ["ap-half"],
+   "choices": [
+    {"say": "\"Now.\"", "reply": "She puts on her good coat. You walk there together. She posts them one by one, and after each one she waits until she's heard it fall. \"So,\" she says. She takes your arm on the way back. She's never done that before.", "trust": {"priya": 12, "marit": 3}, "flag": "clients_told"},
+    {"say": "\"I'm going to Ines first. Today.\"", "reply": "Ines listens. \"If they hear it from us, they may stay. If they hear it from the newspaper, they won't,\" you say. She looks at you for a long time. \"Send them,\" she says. Priya is already wearing her coat.", "trust": {"priya": 9, "marit": 4}, "flag": "clients_told"},
+    {"say": "\"After the signature.\"", "reply": "\"All right,\" says Priya. She closes the drawer. She doesn't slam it, she never slams anything. But from that day on she calls you by your surname.", "trust": {"priya": -12}, "flag": "clients_wait"}
+   ],
+   "body": ["Dear {name},", "The letters are still lying in my drawer. One for each client, with the amount, and with \"we're sorry\" in it. Without \"potentially\".", "Ines is waiting for Norrgate. Norrgate is waiting for its lawyers. The lawyers are waiting for each other. I've been in this company for ten years, and I know what waiting looks like.", "You're Head of Data. It's your number in the letters. If you say \"now\", I'll walk to the letterbox myself.", "Priya"]
+  },
+  {
+   "id": "ap-henrik",
+   "app": "Chat",
+   "from": "ingrid",
+   "pop": true,
+   "subject": "Henrik got a letter",
+   "needs": ["ap-letters"],
+   "if": {"flag": "clients_told"},
+   "body": ["Hi. Henrik got your letter this morning. He opened it with a ruler.", "He read it three times. Then he went outside, in the snow, without a coat. We were a bit worried."],
+   "steps": {
+    "start": [
+     {"say": "Is he angry?", "reply": ["He came back in and said: \"The amount is correct.\"", "For Henrik that's crying."], "to": "two"},
+     {"say": "I'm sorry, Ingrid.", "reply": ["I know. It said so in the letter. Nobody ever writes that. He's put it in a frame, next to the comma."], "trust": {"marit": 1}, "to": "two"}
+    ],
+    "two": [
+     {"say": "Are you going to stay with us?", "reply": ["He says: \"We'll stay. I now know somebody there who can count.\"", "I think that's you!"], "flag": "luma_stays", "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "ap-law",
+   "app": "Mail",
+   "from": "lawyer",
+   "subject": "Formal notice regarding order {fine_order}",
+   "facts": true,
+   "needs": ["ap-box"],
+   "file": "Check the log",
+   "brief": "Order {fine_order}, {fine_qty} x {fine_sku}. The log isn't impressed by titles.",
+   "starter": "SELECT *\nFROM v_transactions\nWHERE sku = '{fine_sku}'\nORDER BY transaction_at DESC\nLIMIT 20;",
+   "trust": {"marit": 2},
+   "asks": [
+    {"id": "ap-law-right", "days": 1, "ask": "Was it left out of the box?", "kind": "choice", "options": [{"say": "Yes, it was left behind", "no": "\"Thank you for this confession.\" You look at the log again, and get a bit warm.", "note": "Blamed the warehouse for something that left in good order."}, {"say": "No, it left with the order", "right": true}], "yes": "\"Hm,\" writes the professor. It's a heavy \"hm\".", "hints": ["Look at what happened to the product after the order left.", "If it had stayed behind, a count would have found too many. Is there an ADJUST?", "SELECT transaction_at, transaction_type, quantity FROM v_transactions WHERE sku = '{fine_sku}' AND transaction_at >= '2028-03-01';"], "check": {"sql": "SELECT COUNT(*) > 0 FROM v_transactions WHERE sku = '{fine_sku}' AND transaction_type = 'ADJUST' AND transaction_at >= '2028-03-01' AND transaction_at < '2028-04-01'", "is": false}, "label": "Was it left out?"}
+   ],
+   "done": "\"My client has found the article in his car. My client is my brother-in-law. I'd be grateful if this could stay between us. The heavy paper is no longer necessary.\"",
+   "taken": "Dear Professor, Dexter Lindgren here. The article left our building with the order. I've attached the log. I'm sorry about the distress.",
+   "takenBy": "dexter",
+   "body": ["Dear Sir or Madam,", "I represent {fine_customer}. My client declares that {fine_qty} x {fine_name} ({fine_sku}) from order {fine_order} was never delivered, and that this has caused considerable emotional distress.", "My client demands an answer within the day, a refund, and an apology in writing on heavy paper.", "Was the article left behind in your warehouse, yes or no?", "Prof. Dr. A. Van Acker<br>Attorney at law"]
+  },
+  {
+   "id": "ap-dex",
+   "app": "Chat",
+   "from": "dexter",
+   "pop": true,
+   "subject": "Thank you",
+   "needs": ["ap-callum"],
+   "body": ["Ines told me that I'm not in trouble. Callum had written that it was my team, and she's read the mails.", "I wanted to thank you. You've put it right. For Nolan as well."],
+   "steps": {
+    "start": [
+     {"say": "We've put it right. You helped.", "reply": ["(Dexter is typing)", "(Dexter has stopped typing)", "(Dexter is typing)", "There's something that I'd like to"], "to": "two"},
+     {"if": {"flag": "betterthan"}, "say": "Why did he want to have lunch with you about it?", "reply": ["(Dexter is typing)", "(Dexter has stopped typing)", "(Dexter is typing)", "Because I"], "flag": "askedlunch", "to": "two"}
+    ],
+    "two": [
+     {"say": "Yes?", "reply": ["Sorry, the phone. It's Norrgate. I have to take this.", "Later."], "flag": "phonerang", "to": "done"}
+    ]
+   }
+  },
+  {
+   "id": "ap-list",
+   "app": "Mail",
+   "from": "everyone",
+   "subject": "Everybody: the cold store door",
+   "needs": ["ap-sorry"],
+   "choices": [
+    {"say": "Put a label on the cable", "reply": "It says: \"This cable does something.\" It's the best documentation that this building has ever had.", "trust": {"marit": 2, "bram": 1}, "flag": "cablelabel"},
+    {"say": "Follow the cable", "reply": "You and {intern} follow it for forty minutes, through three rooms and a cupboard. It ends behind the vending machine, in a lamp shaped like a goose. The goose has been glowing there since 2011. You leave it on.", "trust": {"intern": 4}, "flag": "goose"},
+    {"say": "Invite Astrid for coffee", "reply": "It takes nine hours by train. She comes anyway. She looks at everything: the cat, the soup, the wall with the drawings. \"It isn't in any of my 114 questions,\" she says. \"I should have asked something else.\"", "trust": {"marit": 2}, "flag": "astridvisit"}
+   ],
+   "body": ["<b>Yusuf:</b> I've found a cable that does nothing. I've unplugged it. If something stops working, that was the cable.", "<b>Mila:</b> The coffee machine is out.", "<b>Bram:</b> PLUG IT IN. PLUG IT IN.", "<b>Astrid:</b> Up north, too.", "<b>Hugo:</b> ... How long is that cable?"]
+  },
+  {
+   "id": "ap-eggs",
+   "app": "Chat",
+   "from": "bram",
+   "pop": true,
+   "subject": "EGGS",
+   "needs": ["ap-list"],
+   "file": "Look for the eggs",
+   "game": {"type": "count", "n": 10, "seconds": 60, "need": 8},
+   "trust": {"bram": 4},
+   "win": "\"ALL OF THEM. ONE HAD BEEN EATEN. IT WAS THE CAT. IT WAS ME.\"",
+   "lose": "\"THEN WE WILL SMELL THEM IN MAY.\"",
+   "body": ["IT IS EASTER. I HAVE HIDDEN EGGS IN THE SHELVES. I DO NOT KNOW WHERE ANY MORE. OR HOW MANY.", "COUNT THEM BEFORE THE SCANNERS FIND THEM. LAST TIME ONE WAS SHIPPED TO PORTUGAL."]
+  },
+  {
+   "id": "ap-board",
+   "app": "Mail",
+   "from": "ines",
+   "subject": "Board meeting, three o'clock",
+   "main": true,
+   "crisis": true,
+   "snapshot": 2,
+   "minutes": 15,
+   "needs": ["ap-box", "ap-half", "ap-sorry"],
+   "clock": "The board meeting begins",
+   "hush": "Ines is already standing at the door.",
+   "bonus": "Ines went in with all the facts",
+   "good": "She had everything",
+   "bad": "She had to begin without you",
+   "call": "\"Callum's going to say that nobody told him,\" says Ines Duarte. \"I'm going to say that somebody did. Give me dates.\"",
+   "friends": {"noor": "Your phone buzzes. It's that number again. \"three mails,\" it says. \"look how they get shorter.\"", "dexter": "Dexter has written down everything that he remembers about that summer. It's four pages. The last one is empty.", "bram": "Bram is standing next to the lift. If anybody wants to leave early, HE KNOWS HOW TO STOP A LIFT.", "priya": "Priya has checked every number twice. She has put on her pearls."},
+   "brief": "The facts are in old_mails and in invoices. When was Callum told, how long did it go on afterwards, and what did that cost, here in this building?",
+   "starter": "SELECT sent_at, sender, receiver, subject, body\nFROM old_mails\nWHERE sent_at >= '2025-08-01'\nORDER BY sent_at;",
+   "trust": {"priya": 5, "marit": 5, "bram": 3},
+   "asks": [
+    {"id": "ap-x1", "days": 0, "ask": "On which date was Callum told for the very first time?", "field": "2025-01-01", "kind": "text", "sql": "SELECT date(MIN(sent_at)) FROM old_mails WHERE sender = 'Nolan Blom' AND receiver = 'Callum Reid' AND subject LIKE '%storage invoice%'", "yes": "\"Noted.\"", "no": "\"Earlier or later. Look again.\"", "hints": ["The first mail from Nolan to Callum about the invoice.", "MIN(sent_at)", "SELECT MIN(sent_at) FROM old_mails WHERE sender = 'Nolan Blom' AND receiver = 'Callum Reid' AND subject LIKE '%storage invoice%';"]},
+    {"id": "ap-x2", "days": 0, "ask": "It was repaired on 1 August 2026, for most clients. How many days after that first mail?", "field": "Days", "kind": "int", "sql": "SELECT CAST(julianday('2026-08-01') - julianday(date(MIN(sent_at))) AS INTEGER) FROM old_mails WHERE sender = 'Nolan Blom' AND receiver = 'Callum Reid' AND subject LIKE '%storage invoice%'", "yes": "\"Almost a year.\" She writes it down, and underlines it.", "no": "\"Count the days.\"", "hints": ["julianday() turns a date into a number.", "Take the date of the mail away from 1 August 2026.", "SELECT julianday('2026-08-01') - julianday('2025-08-14');"]},
+    {"id": "ap-x3", "days": 0, "ask": "And what did our clients pay too much after his answer, so from period 2025-09 on? This building.", "field": "Euros", "kind": "money", "sql": "SELECT ROUND(SUM(i.amount - i.places_used * 30 * r.storage_rate), 2) FROM invoices i JOIN client_rates r ON r.client_id = i.client_id AND i.period || '-01' >= r.valid_from AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to) WHERE i.report_name = 'storage_invoice_FINAL_2' AND i.period >= '2025-09'", "yes": "\"That's what three words cost. In one building.\"", "no": "\"From September 2025. Only that report.\"", "hints": ["The same sum as in your timeline, but from a certain month on.", "AND i.period >= '2025-09'", "SELECT ROUND(SUM(i.amount - i.places_used * 30 * r.storage_rate), 2) FROM invoices i JOIN client_rates r ON r.client_id = i.client_id AND i.period || '-01' >= r.valid_from AND (r.valid_to IS NULL OR i.period || '-01' <= r.valid_to) WHERE i.report_name = 'storage_invoice_FINAL_2' AND i.period >= '2025-09';"]},
+    {"id": "ap-x4", "days": 0, "ask": "\"And one sentence,\" says Ines. \"What do I say about Nolan Blom?\"", "kind": "choice", "options": [{"say": "\"He told us three times, and we gave him a box.\"", "right": true, "trust": {"marit": 4, "dexter": -1}, "flag": "nolan_cleared", "yes": "She's quiet for a moment. \"I signed that box,\" she says. She writes the sentence down exactly the way you said it."}, {"say": "\"That we owe him a letter too.\"", "right": true, "trust": {"priya": 4}, "flag": "nolan_letter", "yes": "\"With an amount?\" asks Ines. \"With a name under it,\" you say. She nods. \"Mine,\" she says."}, {"say": "\"That it's a long time ago.\"", "no": "\"It's still in the system,\" says Ines. \"User 19. He still logs in every night.\""}], "yes": "The door closes behind her.", "hints": ["Who told the truth, and what happened to them?", "Read his last mail to everybody.", "SELECT body FROM old_mails WHERE subject = 'Bye';"]}
+   ],
+   "made": "The meeting takes 50 minutes. Then the door opens, and Callum comes out alone. That evening there's a mail to all staff. It's one and a half pages long. It's about \"new challenges\", \"a journey\", and \"the mountains\". It takes four minutes before somebody dares to answer. It's Bram. He replies to all. \"OK.\" And then there's a mail from Ines Duarte, only to you. \"VP Technology. From May. I'm not asking.\"",
+   "missed": "Ines goes in without you, and has to say \"I'll come back to that\" twice. It's enough all the same. After 50 minutes the door opens, and Callum comes out alone. That evening there's a mail to all staff. It's one and a half pages long. It's about \"new challenges\", \"a journey\", and \"the mountains\". It takes four minutes before somebody dares to answer. It's Bram. He replies to all. \"OK.\" And then there's a mail from Ines Duarte, only to you. \"VP Technology. From May. Be on time.\"",
+   "body": ["The board is in the building. All of them. They've brought sandwiches.", "I'm going in at three. I need three facts and one sentence.", "I. Duarte"]
+  }
+ ],
+ "photos": {"marit": "marit.jpg", "callum": "callum.jpg", "dexter": "dexter.jpg", "noor": "noor.jpg", "priya": "priya.jpg", "sander": "sander.jpg", "pallet": "pallet.jpg", "astrid": "astrid.jpg", "femke": "femke.jpg", "ines": "ines.jpg", "ingrid": "ingrid.jpg", "julien": "julien.jpg", "vos": "vos.jpg", "nolan": "nolan.jpg", "yusuf": "yusuf.jpg"},
+ "gifts": {"plant": "A plant, from Noor", "coffee": "Good coffee, from Priya", "bowl": "A bowl for the cat, from Facilities", "headphones": "Headphones like Dexter's. Nothing is playing", "socks": "Wool socks. Nobody can see them, but you know", "slippers": "Slippers, from somebody who might be Kevin", "present": "A present that everybody signed", "card": "A card with a cat on it: \"Best colleague I've had in years. Don't tell the cat. D.\"", "gnome": "A gnome. He looks worried", "drawing": "A drawing by Mats (7): a warehouse with a heart on the roof", "cardboard": "A cardboard badge with glitter. It opens hearts", "valentine": "A card without a sender: \"Your joins are always right.\"", "box": "A box that says N. Blom, with a yellow note in it", "bread": "A bread, slightly burnt, from Kevin", "rose": "A rose in a glass of water. B-01-0003, reason: friend", "snake": "A very small wooden snake, from Dexter. It doesn't bite", "napkin": "A napkin: two tables, one thing they both know", "lunchbox": "A lunchbox with a diplodocus, from your mum", "cape": "A photo of you in a cape, from Aunt Rita", "triangle": "A triangle, from the band", "horn": "A horn that moos", "basket": "A lilac basket, from Bram's mother", "wrap": "A piece of bubble wrap, slept on once", "curtains": "Curtains with dinosaurs"},
+ "night": {"date": "2028-04-29", "time": "02:00", "from": "report-server", "subject": "Job finished", "body": ["report: storage_invoice_FINAL_2", "started by: nblom (user 19)", "status: OK", "sent to: 1 client"], "line": "Callum has gone. The amount is right. Nolan's name has been cleared, everywhere except here. And there's still a button that says \"older\"."},
+ "end": {"date": "2028-05-02", "time": "08:42", "from": "bram", "text": "THERE ARE NO TRUCKS. NOT ONE. IT IS SO QUIET THAT I CAN HEAR THE BOXES.", "think": ""},
+ "urgent": {"bonus": 25, "five": "Five minutes left for {who}. Shall I take it from here?", "one": "One minute. I have my fingers on the keyboard.", "offer": "I can finish this one for you. No drama. But the client will remember who solved it, and it won't be you.", "early": "Got it. Good that you said something in time. That's worth more than you think.", "out": "Time's up, so I've sent the answer myself. The client is fine. HR counts these, I'm afraid. Next time, shout a little earlier."},
+ "promotion": {"role": "VP Technology", "text": "From May: €9,000 a month, the whole of IT, and a budget that's suddenly yours. The plant comes with the office.", "button": "Put on your new badge"},
+ "boards": true
+}

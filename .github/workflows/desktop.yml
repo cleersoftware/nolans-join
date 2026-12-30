@@ -1,0 +1,112 @@
+# Push a tag like v0.1.0: this builds the game for every system and publishes them as one release.
+# install.sh and install.ps1 download from the latest release. Needs no secrets.
+# "Run workflow" on the Actions page builds and tests without publishing.
+name: Desktop app
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, name: NolansJoin-windows.zip }
+          - { os: macos-15, name: NolansJoin-macos-arm64.zip }
+          - { os: macos-15-intel, name: NolansJoin-macos-intel.zip }
+          - { os: ubuntu-22.04, name: NolansJoin-linux.tar.gz }   # an older system, so it also runs on older Linux
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq xvfb libegl1 libopengl0 libnss3 libxcomposite1 libxdamage1 libxrandr2 libxkbfile1 libasound2 \
+            libxcb-cursor0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0 libxcb-xinerama0 libxkbcommon-x11-0
+      - run: python -m unittest discover tests
+        env:
+          MONTHS: "1,17,24"      # the job below checks all of them
+      - run: pip install -r desktop/requirements.txt
+      - run: pyinstaller --noconfirm desktop/nolans-join.spec
+      - if: runner.os == 'Windows'
+        run: Compress-Archive -Path dist/NolansJoin -DestinationPath ${{ matrix.name }}
+      - if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent dist/NolansJoin.app ${{ matrix.name }}
+      - if: runner.os == 'Linux'
+        run: tar -czf ${{ matrix.name }} -C dist NolansJoin
+
+      # Install it the way a player does, then let the game answer a real query in its own window.
+      - name: Install and play (macOS, Linux)
+        if: runner.os != 'Windows'
+        env:
+          NOLANS_JOIN_DOWNLOADS: http://127.0.0.1:8111
+          NOLANS_JOIN_NO_OPEN: "1"
+        run: |
+          python -m http.server 8111 --bind 127.0.0.1 >/dev/null 2>&1 &
+          sleep 2
+          sh install.sh
+          if [ "$RUNNER_OS" = macOS ]; then
+            app=$(ls -d "/Applications/Nolan's Join.app" "$HOME/Applications/Nolan's Join.app" 2>/dev/null | head -1)
+            "$app/Contents/MacOS/NolansJoin" --check
+          else
+            xvfb-run -a "$HOME/.local/bin/nolans-join" --check
+          fi
+          sh install.sh --uninstall
+      - name: Install and play (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        env:
+          NOLANS_JOIN_DOWNLOADS: http://127.0.0.1:8111
+          NOLANS_JOIN_NO_OPEN: "1"
+        run: |
+          Start-Process python -ArgumentList '-m','http.server','8111','--bind','127.0.0.1' -WindowStyle Hidden
+          Start-Sleep 3
+          Get-Content -Raw install.ps1 | Invoke-Expression
+          $game = Start-Process -FilePath "$env:LOCALAPPDATA\Programs\Nolans Join\NolansJoin.exe" -ArgumentList '--check' -Wait -PassThru
+          if ($game.ExitCode -ne 0) { Get-ChildItem $env:TEMP -Recurse -Filter game.log -ErrorAction SilentlyContinue | Get-Content; exit 1 }
+          $env:NOLANS_JOIN_UNINSTALL = 1
+          Get-Content -Raw install.ps1 | Invoke-Expression
+          if (Test-Path "$env:LOCALAPPDATA\Programs\Nolans Join") { exit 1 }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.name }}
+
+  story:                  # a whole career of 24 months, once in every branch
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [Antwerp, Beringen, Lille, Hamburg, Gdansk, Porto]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest tests.test_story -k ${{ matrix.branch }}
+
+  release:
+    needs: [build, story]          # only when every system worked, so an installer never finds half a release
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: files
+          merge-multiple: true
+      - run: gh release create "$GITHUB_REF_NAME" files/* --title "Nolan's Join $GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
